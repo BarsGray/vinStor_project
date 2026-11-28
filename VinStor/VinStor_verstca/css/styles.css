@@ -370,6 +370,7 @@ body {font-family: 'Onest';line-height: 1.4;}
 .footer_contact {font-size: var(--text_size_small); color: #161616; line-height: 1.4; transition: color var(--transition_02s);}
 .footer_right {display: grid; gap: 30px;align-content: space-between;}
 .footer_copy_inner {border-top: 1px solid #C3C3C3;}
+
 .footer_copy_inner .container {display: flex;justify-content: space-between;align-items: center;padding-top: 20px; padding-bottom: 20px;}
 .footer_copy_inner .company_copy {font-size: var(--text_size_small);}
 
