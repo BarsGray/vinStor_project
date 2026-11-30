@@ -52,6 +52,12 @@ body {font-family: 'Onest';line-height: 1.4;}
   color: var(--akcent_color);
   font-weight: 500;
 }
+.polit {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--text_color_main);
+}
 /* ============================================= header ==================================================== */
 .header_top_row .container {padding-top: 12px;padding-bottom: 12px;display: flex;justify-content: space-between;}
 .top_row_right {display: flex;gap: 24px;align-items: center;}
@@ -342,16 +348,9 @@ body {font-family: 'Onest';line-height: 1.4;}
 .xit_mark svg {width: 16px;height: 16px;}
 
 /* ================================================== footer ====================================================== */
-/* footer {height: 1000px;} */
 .footer {background-color: #F7F7F7;}
 .footer .logo {display: block;max-height: 80px;margin-bottom: 20px;}
-.footer_top_inner .container {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding-top: 40px;
-  padding-bottom: 38px;
-  gap: var(--footer_inner_gap);
-}
+.footer_top_inner {display: grid;grid-template-columns: repeat(4, 1fr);padding-top: 40px;padding-bottom: 38px;gap: var(--footer_inner_gap);}
 .footer_mid {grid-column: 2/4;}
 .footer_mid nav>ul {display: flex;gap: var(--footer_inner_gap);}
 .footer_mid nav>ul li,.footer_mid nav>ul li ul {display: flex; flex-direction: column; gap: 20px;}
@@ -360,19 +359,40 @@ body {font-family: 'Onest';line-height: 1.4;}
 .footer_mid nav>ul li a {font-size: var(--text_size_small);color: var(--text_color_main);transition: color var(--transition_02s);}
 .footer_mid nav>ul>li.menu-item-has-children>a {font-size: 20px;}
 .footer_subtext {color: var(--text_color_main);font-size: var(--text_size_small);}
+.footer_copy_inner {display: grid;gap: 20px;grid-template-columns: repeat(2,1fr);padding-top: 40px;padding-bottom: 40px;border-top: 1px solid #CACACA;}
+.company_copy {font-size: var(--text_size_small);color: var(--text_color_main);}
+.footer_copy_dev {font-size: var(--text_size_small);color: var(--text_color_main);justify-self: end;}
+.polit {grid-column: 1/-1;}
+.footer_contacts_title {font-size: 20px;color: var(--text_color_main);}
+.footer_right,.footer_right ul {display: flex; flex-direction: column; gap: 20px;}
+.footer_right {gap: 30px;}
+.footer_tel_link,.footer_mail_link {transition: var(--transition_02s);}
+.footer_tel_link,.footer_mail_link,.footer_adress,.footer_times {padding-left: 24px;color: var(--text_color_main);position: relative;}
+.footer_tel_link::before,.footer_mail_link::before,.footer_adress::before,.footer_times::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+}
+.footer_tel_link::before {background: url('../img/phone.svg') center / contain no-repeat;}
+.footer_mail_link::before {background: url('../img/mail.svg') center / contain no-repeat;}
+.footer_adress::before {background: url('../img/map_marker.svg') center / contain no-repeat;}
+.footer_times::before {background: url('../img/time.svg') center / contain no-repeat;}
+.footer_socials {display: flex;gap: 12px;margin-top: 40px;}
+.footer_social_item a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0px 4px 12px rgba(33, 95, 219, 0.08);
+}
 
-
-
-
-
-.footer_contact_label {font-size: 20px; color: var(--text_color_main); line-height: 1.4; margin-bottom: 12px;}
-
-.footer_contact {font-size: var(--text_size_small); color: #161616; line-height: 1.4; transition: color var(--transition_02s);}
-.footer_right {display: grid; gap: 30px;align-content: space-between;}
-.footer_copy_inner {border-top: 1px solid #C3C3C3;}
-
-.footer_copy_inner .container {display: flex;justify-content: space-between;align-items: center;padding-top: 20px; padding-bottom: 20px;}
-.footer_copy_inner .company_copy {font-size: var(--text_size_small);}
 
 @media (hover: hover) {
   .footer_mid nav>ul li:not(.menu-item-has-children) a:hover {color: var(--akcent_color_hover);}
@@ -380,7 +400,7 @@ body {font-family: 'Onest';line-height: 1.4;}
 }
 
 /* ================================================== footer ====================================================== */
-@media (max-width: 1000px) {
+@media (max-width: 800px) {
   /* :root {
     --footer_padding_top: 20px;
   }
