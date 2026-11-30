@@ -266,7 +266,6 @@ body {font-family: 'Onest';line-height: 1.4;}
   font-size: var(--text_size_small);
   padding: 10px 12px;
 }
-.multi_select_option:hover {background-color: #F8F8F8;}
 .multi_select_option:last-child {margin-bottom: 0;}
 .multi_select_option::after,
 .multi_select_option::before {content: '';position: absolute;top: 50%;transform: translateY(-50%);}
@@ -288,7 +287,6 @@ body {font-family: 'Onest';line-height: 1.4;}
   background-color: #F5F5F5;
   transition: background-color var(--transition_02s);
 }
-.multi_select_option:hover::before {background-color: #fff;}
 .multi_select_option.active::before {background-color: #fff;}
 /* Firefox */
 @supports (-moz-appearance: none) {
@@ -299,6 +297,10 @@ body {font-family: 'Onest';line-height: 1.4;}
   .multi_select_list::-webkit-scrollbar {width: 4px;}
   .multi_select_list::-webkit-scrollbar-thumb {background-color: #D9D9D9;border-radius: 4px;}
   .multi_select_list::-webkit-scrollbar-track {background: #F8F8F8;border-radius: 10px;}
+}
+@media (hover: hover) {
+  .multi_select_option:hover {background-color: #F8F8F8;}
+  .multi_select_option:hover::before {background-color: #fff;}
 }
 /* ============================================== carusel_avto ==================================================== */
 .section_carusel {margin-top: 80px;margin-bottom: 100px;}
@@ -348,7 +350,7 @@ body {font-family: 'Onest';line-height: 1.4;}
 .xit_mark svg {width: 16px;height: 16px;}
 
 /* ================================================== footer ====================================================== */
-.footer {background-color: #F7F7F7;}
+.footer {background-color: #F7F7F7;border-radius: 30px 30px 0 0;}
 .footer .logo {display: block;max-height: 80px;margin-bottom: 20px;}
 .footer_top_inner {display: grid;grid-template-columns: repeat(4, 1fr);padding-top: 40px;padding-bottom: 38px;gap: var(--footer_inner_gap);}
 .footer_mid {grid-column: 2/4;}
