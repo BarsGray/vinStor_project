@@ -206,8 +206,9 @@ body {font-family: 'Onest';line-height: 1.4;}
   font-size: var(--text_size_small);
   position: relative;
   background-color: #FBFBFB;
+  transition: background-color var(--transition_02s);
 }
-.multi_select_input input {background-color: #FBFBFB;visibility: hidden;}
+.multi_select_input input {background-color: #FBFBFB;visibility: hidden;transition: background-color var(--transition_02s);}
 .multi_select_input input::placeholder {color: var(--text_color_main);}
 .multi_select_input span {
   position: absolute;
@@ -219,7 +220,10 @@ body {font-family: 'Onest';line-height: 1.4;}
 }
 .multi_select_input.full input,.multi_select_input.active input {visibility: visible;}
 .multi_select_input.full span,.multi_select_input.active span {top: 8px;font-size: 12px;color: #888888;}
-.multi_select_input::placeholder {color: var(--text_color_main);}
+
+.multi_select_input.active,.multi_select_input.active input {background-color: #F4F4F4;border-color: #5B5B5B;}
+.multi_select_input.full,.multi_select_input.full input {background-color: #E1E9F0;border-color: #E1E9F0;}
+
 .multi_select_input::before {
   content: '';
   position: absolute;
