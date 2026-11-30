@@ -208,6 +208,7 @@ body {font-family: 'Onest';line-height: 1.4;}
   background-color: #FBFBFB;
 }
 .multi_select_input input {background-color: #FBFBFB;visibility: hidden;}
+.multi_select_input input::placeholder {color: var(--text_color_main);}
 .multi_select_input span {
   position: absolute;
   top: 16px;
@@ -216,10 +217,8 @@ body {font-family: 'Onest';line-height: 1.4;}
   line-height: 1;
   transition: all var(--transition_02s);
 }
-.multi_select_input.active input {visibility: visible;}
-.multi_select_input.active span {top: 8px;font-size: 12px;}
-.multi_select_input.full input {visibility: visible;}
-.multi_select_input.full span {top: 8px;font-size: 12px;}
+.multi_select_input.full input,.multi_select_input.active input {visibility: visible;}
+.multi_select_input.full span,.multi_select_input.active span {top: 8px;font-size: 12px;color: #888888;}
 .multi_select_input::placeholder {color: var(--text_color_main);}
 .multi_select_input::before {
   content: '';
