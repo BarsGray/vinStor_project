@@ -268,7 +268,7 @@ body {font-family: 'Onest';line-height: 1.4;}
 .select_button path {transition: stroke var(--transition_02s);}
 .multi_select_list_wrap {
   border-radius: 16px;
-  height: 195px;
+  /* height: 195px; */
   padding: 8px;
   box-shadow: 2px 4px 20px rgba(0, 0, 0, 0.13);
   position: absolute;
@@ -282,7 +282,7 @@ body {font-family: 'Onest';line-height: 1.4;}
   z-index: 3;
 }
 .multi_select_input.active + .multi_select_list_wrap {visibility: visible;opacity: 1;}
-.multi_select_list {height: 100%;overflow-y: auto;padding-right: 8px;}
+.multi_select_list {max-height: 180px;overflow-y: auto;padding-right: 8px;}
 .select_input_clear,.multi_select_option {
   position: relative;
   cursor: pointer;
