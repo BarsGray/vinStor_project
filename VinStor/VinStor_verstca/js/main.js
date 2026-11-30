@@ -14,18 +14,22 @@ const bunner_slider = new Swiper('.bunner_slider', {
 });
 // ===================================== filter =====================================
 const filetrOnMain = document.querySelector('.filetr_on_main');
-const multiSelectList = document.querySelectorAll('.multi_select_input');
+const multiSelectInput = document.querySelectorAll('.multi_select_input');
+const multi_select_elem = document.querySelectorAll('.multi_select_elem');
 
-document.querySelectorAll('.multi_select_elem').forEach(selectElem => {
+multi_select_elem.forEach(selectElem => {
   let selected = [];
 
   selectElem.addEventListener('click', (e) => {
 
-    const input = e.target.closest('.multi_select_input');
-    if (input) {
-      const isActive = input.classList.contains('active');
+    const inputBox = e.target.closest('.multi_select_input');
+    if (inputBox) {
+      const input = inputBox.querySelector('input[type="text"]');
+      const isActive = inputBox.classList.contains('active');
       closeMultiSelectList();
-      input.classList.toggle('active', !isActive);
+      inputBox.classList.toggle('active', !isActive);
+      if (isActive) input.blur();
+      else input.focus();
       return;
     }
 
@@ -41,13 +45,48 @@ document.querySelectorAll('.multi_select_elem').forEach(selectElem => {
       }
       inputNow.value = selected.join(',');
     }
+
+    const search = e.currentTarget.querySelector('input[type="text"]');
+    search.addEventListener('input', () => {
+      const query = search.value.toLowerCase().trim();
+      console.log(query);
+    });
+
+    // const options_list = option.closest('.multi_select_list');
+    // console.log(options_list);
+
   });
 });
+
+
+
+// const search = select.querySelector('.custom-select__search');
+// // Поиск
+
+// Фильтрация
+function filterItems() {
+  const query = search.value.toLowerCase().trim();
+  // let visibleCount = 0;
+
+  items.forEach(item => {
+    const text = item.textContent.toLowerCase();
+    const match = text.includes(query);
+    item.hidden = !match;
+    // if (match) {
+    //   visibleCount++;
+    // }
+  });
+  // empty.classList.toggle('visible', visibleCount === 0);
+  // selectedIndex = -1;
+  updateHighlight();
+}
+
+
 
 document.addEventListener('click', (e) => {if (!e.target.closest('.multi_select_elem')) closeMultiSelectList();});
 
 function closeMultiSelectList() {
-  multiSelectList.forEach((e) => {e.classList.remove('active');});
+  multiSelectInput.forEach((e) => {e.classList.remove('active');});
 }
 // ===================================== carusel_avto =====================================
 // const mediaQuery = window.matchMedia('(min-width: 768px)');
