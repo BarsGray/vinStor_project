@@ -40,6 +40,7 @@ multi_select_elem.forEach(selectElem => {
     const clickedInputBox = e.target.closest('.multi_select_input');
     if (clickedInputBox) {
       const input = clickedInputBox.querySelector('input[type="text"]');
+
       const isActive = clickedInputBox.classList.contains('active');
 
       closeMultiSelectList();
@@ -48,6 +49,13 @@ multi_select_elem.forEach(selectElem => {
         clickedInputBox.classList.add('active');
         input.focus();
       }
+
+      // if (!clickedInputBox.classList.contains('active')) {
+      //   closeMultiSelectList();
+      //   clickedInputBox.classList.add('active');
+      // }
+      // input.focus();
+
       return;
     }
     // Выбор опции
