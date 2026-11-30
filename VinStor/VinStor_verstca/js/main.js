@@ -36,7 +36,6 @@ multi_select_elem.forEach(selectElem => {
     const option = e.target.closest('.multi_select_option');
     if (option) {
       option.classList.toggle('active');
-      
       const inputNow = option.closest('.multi_select_elem').querySelector('input[type="hidden"]');
       if (option.classList.contains('active')) {
         if (!selected.includes(option.dataset.value)) selected.push(option.dataset.value);
@@ -47,9 +46,14 @@ multi_select_elem.forEach(selectElem => {
     }
 
     const search = e.currentTarget.querySelector('input[type="text"]');
+    const items = e.currentTarget.querySelectorAll('.multi_select_option');
     search.addEventListener('input', () => {
-      const query = search.value.toLowerCase().trim();
-      console.log(query);
+    const query = search.value.toLowerCase().trim();
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const match = text.includes(query);
+        item.hidden = !match;
+      });
     });
 
     // const options_list = option.closest('.multi_select_list');
