@@ -12,9 +12,9 @@ const bunner_slider = new Swiper('.bunner_slider', {
   //   // pauseOnMouseEnter: true // Пауза при наведении
   // },
 });
-// ===============================================================================================================
+// ================================================================================
 //  filter
-// ===============================================================================================================
+// ================================================================================
 const multiSelectInput = document.querySelectorAll('.multi_select_input');
 const multi_select_elem = document.querySelectorAll('.multi_select_elem');
 // Закрытие всех селектов
@@ -34,7 +34,7 @@ multi_select_elem.forEach(selectElem => {
   const items = selectElem.querySelectorAll('.multi_select_option');
   const hiddenInput = selectElem.querySelector('input[type="hidden"]');
   const selectedValues = selectElem.querySelector('.selected_values');
-  // ================================================ click =============================================================
+  // ===== click =============================================================
   selectElem.addEventListener('click', (e) => {
     // Открытие / закрытие селекта
     const clickedInputBox = e.target.closest('.multi_select_input');
@@ -72,7 +72,7 @@ multi_select_elem.forEach(selectElem => {
       search.placeholder = selected.length ? selected.slice(0, 3).map(value => value.length > 12 ? value.slice(0, 12) + '...' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
     }
   });
-  // ================================================ search =============================================================
+  //  ===== search =============================================================
   search.addEventListener('input', () => {
     const query = search.value.toLowerCase().trim();
     items.forEach(item => {
@@ -81,13 +81,13 @@ multi_select_elem.forEach(selectElem => {
     });
   });
 });
-// ================================================ click_outside ===============================================================
+// ===== click_outside =========================================================
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.multi_select_elem')) {closeMultiSelectList();}
 });
-// ==============================================================================================================================
+// ================================================================================
 //  filter
-// ==============================================================================================================================
+// ================================================================================
 
 
 // ===================================== carusel_avto =====================================
