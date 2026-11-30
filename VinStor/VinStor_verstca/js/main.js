@@ -33,9 +33,26 @@ multi_select_elem.forEach(selectElem => {
   const search = selectElem.querySelector('input[type="text"]');
   const items = selectElem.querySelectorAll('.multi_select_option');
   const hiddenInput = selectElem.querySelector('input[type="hidden"]');
-  const selectedValues = selectElem.querySelector('.selected_values');
   // ===== click =============================================================
   selectElem.addEventListener('click', (e) => {
+    // Очистка селекта
+    const clearBtn = e.target.closest('.select_input_clear');
+    if (clearBtn) {
+      selected = [];
+
+      hiddenInput.value = '';
+      search.value = '';
+      search.placeholder = '';
+
+      inputBox.classList.remove('full');
+
+      items.forEach(item => {
+          item.classList.remove('active');
+          item.hidden = false;
+      });
+
+      return;
+    }
     // Открытие / закрытие селекта
     const clickedInputBox = e.target.closest('.multi_select_input');
     if (clickedInputBox) {
@@ -44,17 +61,14 @@ multi_select_elem.forEach(selectElem => {
       const isActive = clickedInputBox.classList.contains('active');
 
       closeMultiSelectList();
-      
-      if (!isActive) {
+
+      function clickedBoxActivation() {
         clickedInputBox.classList.add('active');
         input.focus();
       }
-
-      // if (!clickedInputBox.classList.contains('active')) {
-      //   closeMultiSelectList();
-      //   clickedInputBox.classList.add('active');
-      // }
-      // input.focus();
+      
+      if (!isActive) clickedBoxActivation();
+      else if (e.target.tagName === 'INPUT') clickedBoxActivation();
 
       return;
     }
@@ -71,14 +85,14 @@ multi_select_elem.forEach(selectElem => {
       }
 
       if (selected.length !== 0) inputBox.classList.add('full');
-      else inputBox.closest('.multi_select_input').classList.remove('full');
+      else inputBox.classList.remove('full');
 
       hiddenInput.value = selected.join(',');
 
-      const visibleValues = selected.slice(0, 3);
       const remaining = selected.length - 3;
       search.placeholder = selected.length ? selected.slice(0, 3).map(value => value.length > 12 ? value.slice(0, 12) + '...' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
     }
+
   });
   //  ===== search =============================================================
   search.addEventListener('input', () => {
