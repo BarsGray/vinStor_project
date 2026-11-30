@@ -1,3 +1,61 @@
+// // ===================================== old_filter =====================================
+// // const filetrOnMain = document.querySelector('.filetr_on_main');
+// const multiSelectInput = document.querySelectorAll('.multi_select_input');
+// const multi_select_elem = document.querySelectorAll('.multi_select_elem');
+
+// multi_select_elem.forEach(selectElem => {
+//   let selected = [];
+
+//   selectElem.addEventListener('click', (e) => {
+
+//     const inputBox = e.target.closest('.multi_select_input');
+//     if (inputBox) {
+//       const input = inputBox.querySelector('input[type="text"]');
+//       const isActive = inputBox.classList.contains('active');
+//       closeMultiSelectList();
+//       inputBox.classList.toggle('active', !isActive);
+//       if (isActive) input.blur();
+//       else input.focus();
+//       return;
+//     }
+
+//     const option = e.target.closest('.multi_select_option');
+//     if (option) {
+//       option.classList.toggle('active');
+//       const inputNow = option.closest('.multi_select_elem').querySelector('input[type="hidden"]');
+//       if (option.classList.contains('active')) {
+//         if (!selected.includes(option.dataset.value)) selected.push(option.dataset.value);
+//       } else {
+//         selected = selected.filter(i => i !== option.dataset.value);
+//       }
+//       inputNow.value = selected.join(',');
+//     }
+
+//     const search = e.currentTarget.querySelector('input[type="text"]');
+//     const items = e.currentTarget.querySelectorAll('.multi_select_option');
+//     search.addEventListener('input', () => {
+//     const query = search.value.toLowerCase().trim();
+//       items.forEach(item => {
+//         const text = item.textContent.toLowerCase();
+//         const match = text.includes(query);
+//         item.hidden = !match;
+//       });
+//     });
+
+//     // const options_list = option.closest('.multi_select_list');
+//     // console.log(options_list);
+
+//   });
+// });
+
+// document.addEventListener('click', (e) => {if (!e.target.closest('.multi_select_elem')) closeMultiSelectList();});
+
+// function closeMultiSelectList() {
+//   multiSelectInput.forEach((e) => {e.classList.remove('active');});
+// }
+
+// ===============================================================================================
+
 const filetrOnMain = document.querySelector('.filetr_on_main');
   const multiSelectList = document.querySelectorAll('.multi_select_input');
 

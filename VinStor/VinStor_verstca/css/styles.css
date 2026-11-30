@@ -218,6 +218,8 @@ body {font-family: 'Onest';line-height: 1.4;}
 }
 .multi_select_input.active input {visibility: visible;}
 .multi_select_input.active span {top: 8px;font-size: 12px;}
+.multi_select_input.full input {visibility: visible;}
+.multi_select_input.full span {top: 8px;font-size: 12px;}
 .multi_select_input::placeholder {color: var(--text_color_main);}
 .multi_select_input::before {
   content: '';

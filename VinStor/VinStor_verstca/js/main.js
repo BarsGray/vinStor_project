@@ -12,86 +12,84 @@ const bunner_slider = new Swiper('.bunner_slider', {
   //   // pauseOnMouseEnter: true // Пауза при наведении
   // },
 });
-// ===================================== filter =====================================
-const filetrOnMain = document.querySelector('.filetr_on_main');
+// ===============================================================================================================
+//  filter
+// ===============================================================================================================
 const multiSelectInput = document.querySelectorAll('.multi_select_input');
 const multi_select_elem = document.querySelectorAll('.multi_select_elem');
-
+// Закрытие всех селектов
+function closeMultiSelectList() {
+  multiSelectInput.forEach(inputBox => {
+    inputBox.classList.remove('active');
+    const input = inputBox.querySelector('input[type="text"]');
+    input.blur();
+    input.value = '';
+  });
+  document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
+}
 multi_select_elem.forEach(selectElem => {
   let selected = [];
-
+  const inputBox = selectElem.querySelector('.multi_select_input');
+  const search = selectElem.querySelector('input[type="text"]');
+  const items = selectElem.querySelectorAll('.multi_select_option');
+  const hiddenInput = selectElem.querySelector('input[type="hidden"]');
+  const selectedValues = selectElem.querySelector('.selected_values');
+  // ================================================ click =============================================================
   selectElem.addEventListener('click', (e) => {
+    // Открытие / закрытие селекта
+    const clickedInputBox = e.target.closest('.multi_select_input');
+    if (clickedInputBox) {
+      const input = clickedInputBox.querySelector('input[type="text"]');
+      const isActive = clickedInputBox.classList.contains('active');
 
-    const inputBox = e.target.closest('.multi_select_input');
-    if (inputBox) {
-      const input = inputBox.querySelector('input[type="text"]');
-      const isActive = inputBox.classList.contains('active');
       closeMultiSelectList();
-      inputBox.classList.toggle('active', !isActive);
-      if (isActive) input.blur();
-      else input.focus();
+      
+      if (!isActive) {
+        clickedInputBox.classList.add('active');
+        input.focus();
+      }
       return;
     }
-
+    // Выбор опции
     const option = e.target.closest('.multi_select_option');
     if (option) {
       option.classList.toggle('active');
-      const inputNow = option.closest('.multi_select_elem').querySelector('input[type="hidden"]');
+      const value = option.dataset.value;
+
       if (option.classList.contains('active')) {
-        if (!selected.includes(option.dataset.value)) selected.push(option.dataset.value);
+        if (!selected.includes(value)) selected.push(value);
       } else {
-        selected = selected.filter(i => i !== option.dataset.value);
+        selected = selected.filter(item => item !== value);
       }
-      inputNow.value = selected.join(',');
+
+      if (selected.length !== 0) inputBox.classList.add('full');
+      else inputBox.closest('.multi_select_input').classList.remove('full');
+
+      hiddenInput.value = selected.join(',');
+
+      const visibleValues = selected.slice(0, 3);
+      const remaining = selected.length - 3;
+      search.placeholder = selected.length ? selected.slice(0, 3).map(value => value.length > 12 ? value.slice(0, 12) + '...' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
     }
-
-    const search = e.currentTarget.querySelector('input[type="text"]');
-    const items = e.currentTarget.querySelectorAll('.multi_select_option');
-    search.addEventListener('input', () => {
+  });
+  // ================================================ search =============================================================
+  search.addEventListener('input', () => {
     const query = search.value.toLowerCase().trim();
-      items.forEach(item => {
-        const text = item.textContent.toLowerCase();
-        const match = text.includes(query);
-        item.hidden = !match;
-      });
+    items.forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.hidden = !text.includes(query);
     });
-
-    // const options_list = option.closest('.multi_select_list');
-    // console.log(options_list);
-
   });
 });
+// ================================================ click_outside ===============================================================
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.multi_select_elem')) {closeMultiSelectList();}
+});
+// ==============================================================================================================================
+//  filter
+// ==============================================================================================================================
 
 
-
-// const search = select.querySelector('.custom-select__search');
-// // Поиск
-
-// Фильтрация
-function filterItems() {
-  const query = search.value.toLowerCase().trim();
-  // let visibleCount = 0;
-
-  items.forEach(item => {
-    const text = item.textContent.toLowerCase();
-    const match = text.includes(query);
-    item.hidden = !match;
-    // if (match) {
-    //   visibleCount++;
-    // }
-  });
-  // empty.classList.toggle('visible', visibleCount === 0);
-  // selectedIndex = -1;
-  updateHighlight();
-}
-
-
-
-document.addEventListener('click', (e) => {if (!e.target.closest('.multi_select_elem')) closeMultiSelectList();});
-
-function closeMultiSelectList() {
-  multiSelectInput.forEach((e) => {e.classList.remove('active');});
-}
 // ===================================== carusel_avto =====================================
 // const mediaQuery = window.matchMedia('(min-width: 768px)');
 // let swiper;
