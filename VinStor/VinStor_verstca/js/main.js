@@ -90,7 +90,8 @@ multi_select_elem.forEach(selectElem => {
       hiddenInput.value = selected.join(',');
 
       const remaining = selected.length - 3;
-      search.placeholder = selected.length ? selected.slice(0, 3).map(value => value.length > 12 ? value.slice(0, 12) + '...' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
+      const sliceChers = inputBox.clientWidth > 300 ? 8 : 5;
+      search.placeholder = selected.length ? selected.slice(0, 3).map(value => value.length > sliceChers ? value.slice(0, sliceChers) + '…' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
     }
 
   });
