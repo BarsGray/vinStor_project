@@ -91,7 +91,7 @@ multi_select_elem.forEach(selectElem => {
 
       const remaining = selected.length - 3;
       const sliceChers = inputBox.clientWidth > 300 ? 8 : 5;
-      search.placeholder = selected.length ? selected.slice(0, 3).map(value => value.length > sliceChers ? value.slice(0, sliceChers) + '…' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
+      search.placeholder = selected.length ? selected.slice(0, 3).map(value => value.length > sliceChers ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
     }
 
   });
