@@ -40,6 +40,20 @@ a{color:inherit;}
 /* ============================================= other ===================================================== */
 body {font-family: 'Onest';line-height: 1.4;}
 .container {max-width: calc(1410px + var(--container_padding) * 2);padding: 0 var(--container_padding);margin: 0 auto;}
+.overlay {
+	position: fixed;
+	z-index: 99;
+	background: rgba(0, 0, 0, 0.3);
+	opacity: 0;
+	top: 0;
+	left: 0;
+	width: 150%;
+	height: 150%;
+	visibility: hidden;
+	transition: all .3s ease-in-out;
+	backdrop-filter: blur(5px);
+}
+/* .overlay--visible {visibility: visible;opacity: 1;} */
 .main_btn {
   border: 2px solid var(--akcent_color);
   display: block;
@@ -59,7 +73,27 @@ body {font-family: 'Onest';line-height: 1.4;}
   line-height: 1.4;
   color: var(--text_color_main);
 }
-.polit a {color: var(--text_color_main);}
+.polit a {color: var(--text_color_main);transition: color var(--transition_02s);}
+/* ===================================== menu_btn ========================================================= */
+.ham {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 400ms;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.hamRotate.active {transform: rotate(45deg);}
+.hamRotate180.active {transform: rotate(180deg);}
+.line {fill:none;transition: stroke-dasharray 400ms, stroke-dashoffset 400ms;stroke: var(--akcent_color);stroke-width:6;stroke-linecap:round;}
+.ham8 .top {stroke-dasharray: 40 160;}
+.ham8 .middle {stroke-dasharray: 40 142;transform-origin: 50%;transition: transform 400ms;}
+.ham8 .bottom {stroke-dasharray: 40 85;transform-origin: 50%;transition: transform 400ms, stroke-dashoffset 400ms;}
+.ham8.active .top {stroke-dashoffset: -64px;}
+.ham8.active .middle {transform: rotate(90deg);}
+.ham8.active .bottom {stroke-dashoffset: -64px;}
+/* ======================================================================================================== */
 /* ============================================= header ==================================================== */
 .header_top_row .container {padding-top: 12px;padding-bottom: 12px;display: flex;justify-content: space-between;}
 .top_row_right {display: flex;gap: 24px;align-items: center;}
@@ -103,6 +137,18 @@ body {font-family: 'Onest';line-height: 1.4;}
 .h_menu_row {display: flex;align-items: center;gap: 30px;}
 .h_menu_row nav ul {display: flex;gap: 30px;}
 .top_row_right a,.h_menu_row nav a {transition: color var(--transition_02s);}
+.menu_btn {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--akcent_color);
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff99;
+  transition: background-color var(--transition_02s);
+  display: none;
+}
 /* ============================================= bunner ==================================================== */
 .main_bunner .container {padding-bottom: 100px;display: flex;justify-content: space-between;gap: 15px;}
 .main_bunner_cont {flex: 1 1 0; display: flex;flex-direction: column;gap: 20px;max-width: 585px;padding-top: 36px;}
@@ -533,6 +579,41 @@ body {font-family: 'Onest';line-height: 1.4;}
   .main_bunner_cont,.bunner_slider {width: 100%;}
   .bunner_slider {max-height: unset;}
   .main_bunner_cont,.bunner_slider {flex: unset;}
+  .h_menu_row {gap: 12px;}
+  .menu_btn {display: flex;}
+
+
+  nav.menu {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background: url('../img/bg.jpg') center top / cover no-repeat;
+    border-radius: 20px;
+    max-height: 0;
+    transition: max-height var(--transition_03s), padding var(--transition_03s);
+    overflow: hidden;
+    height: 100dvh;
+  }
+  nav.menu.header_menu--active {
+    max-height: 100dvh;
+  }
+  nav.menu ul {
+    padding-top: 108px;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    text-align: end;
+  }
+
+
+  
+  nav.menu ul li {
+    padding-right: var(--container_padding);
+  }
+  .h_nav_row {position: relative;z-index: 9;}
+
   .footer_top_inner {grid-template-columns: 1fr;gap: 30px;}
   .footer_mid {grid-column: unset;}
 

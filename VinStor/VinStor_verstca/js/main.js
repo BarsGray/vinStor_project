@@ -12,6 +12,42 @@ const bunner_slider = new Swiper('.bunner_slider', {
   //   // pauseOnMouseEnter: true // Пауза при наведении
   // },
 });
+// ===================================== menu =====================================
+  const menuButton = document.querySelector('.menu_btn');
+  const svgMenuButton = document.querySelector('.menu_btn .ham');
+  const headerMenu = document.querySelector('nav.menu');
+  const overlay = document.querySelector('.overlay');
+
+  function openMenu() {
+    document.querySelector('body').classList.toggle('scroll-nane');
+
+    menuButton.classList.toggle('menu_btn--active');
+    svgMenuButton.classList.toggle('active');
+    headerMenu.classList.toggle('header_menu--active');
+
+    // if(headerMenu.classList.contains('header_menu--active'))
+    //   headerMenu.setAttribute('style', 'max-height:' + headerMenu.scrollHeight + 'px;');
+    // else
+    //   headerMenu.setAttribute('style', '');
+    
+    overlay.classList.toggle('overlay--visible');
+  }
+
+  menuButton.addEventListener('click', (e) => {e.preventDefault(); openMenu();});
+  overlay.addEventListener('click', (e) => {e.preventDefault(); openMenu();});
+
+  let isExecuted = false;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 850) {
+      // if (!isExecuted && headerMenu.classList.contains('header_menu--active')) {
+      if (!isExecuted) {
+        openMenu();
+        isExecuted = true;
+      }
+    } else {
+      isExecuted = false;
+    }
+  });
 // ================================================================================
 //  filter
 // ================================================================================
