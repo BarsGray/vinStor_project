@@ -24,11 +24,6 @@ const bunner_slider = new Swiper('.bunner_slider', {
     menuButton.classList.toggle('menu_btn--active');
     svgMenuButton.classList.toggle('active');
     headerMenu.classList.toggle('header_menu--active');
-
-    // if(headerMenu.classList.contains('header_menu--active'))
-    //   headerMenu.setAttribute('style', 'max-height:' + headerMenu.scrollHeight + 'px;');
-    // else
-    //   headerMenu.setAttribute('style', '');
     
     overlay.classList.toggle('overlay--visible');
   }
@@ -39,8 +34,7 @@ const bunner_slider = new Swiper('.bunner_slider', {
   let isExecuted = false;
   window.addEventListener('resize', () => {
     if (window.innerWidth >= 850) {
-      // if (!isExecuted && headerMenu.classList.contains('header_menu--active')) {
-      if (!isExecuted) {
+      if (!isExecuted && headerMenu.classList.contains('header_menu--active')) {
         openMenu();
         isExecuted = true;
       }

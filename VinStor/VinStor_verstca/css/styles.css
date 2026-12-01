@@ -39,6 +39,7 @@ a{color:inherit;}
 }
 /* ============================================= other ===================================================== */
 body {font-family: 'Onest';line-height: 1.4;}
+.scroll-nane {overflow: hidden;}
 .container {max-width: calc(1410px + var(--container_padding) * 2);padding: 0 var(--container_padding);margin: 0 auto;}
 .overlay {
 	position: fixed;
@@ -498,43 +499,6 @@ body {font-family: 'Onest';line-height: 1.4;}
   .footer_mid nav>ul li:not(.menu-item-has-children) a:hover {color: var(--akcent_color);}
   a.footer_contact:hover {color: var(--akcent_color);}
 }
-
-/* ================================================== footer ====================================================== */
-@media (max-width: 800px) {
-  /* :root {
-    --footer_padding_top: 20px;
-  }
-  .footer_top_inner .container {flex-direction: column-reverse;position: relative;}
-  .footer_right {grid-template-columns: repeat(2, 1fr);row-gap: 60px;margin-bottom: 30px;max-width: unset;}
-  .footer_main_btn {grid-column: 2;padding: 12px 39px;margin-left: auto;width: fit-content;}
-  .footer_left {position: absolute;top: var(--footer_padding_top);left: var(--container_padding);}
-  .footer_mid nav>ul {flex-direction: column;gap: 30px;}
-  .footer_mid nav>ul>li {max-width: 100%;border-bottom: 1px solid #AEAEAE;gap: 16px;}
-  .footer_mid nav>ul>li.menu-item-has-children ul {max-height: 0;overflow-y: hidden;transition: max-height var(--transition_03s);}
-  .footer_mid nav>ul>li.menu-item-has-children>a {display: flex;justify-content: space-between;flex-direction: row-reverse;}
-  .footer_mid nav>ul>li.menu-item-has-children>a::before {
-    content: '';
-    width: 16px;
-    height: 16px;
-    background: url('../img/chevron.svg');
-    transition: transform var(--transition_03s);
-  }
-  .footer_mid nav>ul li.menu-item-has-children ul {gap: 0;}
-  .footer_mid nav>ul li.menu-item-has-children ul li {margin-bottom: 20px;}
-  .footer_mid nav>ul>li.menu-item-has-children>a.active::before {transform: rotate(-180deg);}
-  .footer_top_inner .container {padding-bottom: 100px;} */
-}
-@media (max-width: 750px) {
-  /* .footer{margin-top: 120px;} */
-}
-@media (max-width: 610px) {
-  /* .footer_left {text-align: center;right: var(--container_padding);}
-  .footer_right {padding-top: 60px;grid-template-columns: 1fr;row-gap: 30px;}
-  .footer_main_btn {width: 100%; grid-column: 1;margin-bottom: 30px;}
-  .footer_top_inner .container {padding-bottom: 70px;}
-  .footer_copy_inner .container {flex-direction: column-reverse; gap: 36px;} */
-}
-/* ================================================== footer ====================================================== */
 @media (max-width: 1210px) {
   .footer_copy_inner {
     display: grid;
@@ -581,8 +545,6 @@ body {font-family: 'Onest';line-height: 1.4;}
   .main_bunner_cont,.bunner_slider {flex: unset;}
   .h_menu_row {gap: 12px;}
   .menu_btn {display: flex;}
-
-
   nav.menu {
     position: absolute;
     width: 100%;
@@ -596,9 +558,7 @@ body {font-family: 'Onest';line-height: 1.4;}
     overflow: hidden;
     height: 100dvh;
   }
-  nav.menu.header_menu--active {
-    max-height: 100dvh;
-  }
+  nav.menu.header_menu--active {max-height: 100dvh;}
   nav.menu ul {
     padding-top: 108px;
     padding-bottom: 20px;
@@ -606,12 +566,7 @@ body {font-family: 'Onest';line-height: 1.4;}
     flex-direction: column;
     text-align: end;
   }
-
-
-  
-  nav.menu ul li {
-    padding-right: var(--container_padding);
-  }
+  nav.menu ul li {padding-right: var(--container_padding);}
   .h_nav_row {position: relative;z-index: 9;}
 
   .footer_top_inner {grid-template-columns: 1fr;gap: 30px;}
@@ -638,7 +593,11 @@ body {font-family: 'Onest';line-height: 1.4;}
   :root {
     --container_padding: 20px;
   }
-  .filter_on_form {padding: 20px;gap: 12px;}
+  .bunner_cat {padding: 8px 12px 8px 32px;border-radius: 12px;}
+  .bunner_cat::before {left: 8px;}
+  .main_bunner .container {padding-bottom: 96px;}
+  .main_bunner_cats {gap: 12px;}
+  .filter_on_form {padding: 20px;column-gap: 12px;row-gap: 16px;margin-top: -75px;}
   .footer_copy_inner {padding-bottom: 30px;padding-top: 30px;}
   .footer_top_inner {padding-top: 20px;padding-bottom: 30px;}
   .footer_socials {margin-top: 20px;}
