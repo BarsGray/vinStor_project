@@ -608,6 +608,8 @@ body {font-family: 'Onest';line-height: 1.4;}
     --container_padding: 13px;
   }
   .filter_on_form {grid-template-columns: 1fr;}
+  .main_bunner .container {padding-bottom: 133px;}
+  .filter_on_form {margin-top: -113px;}
 }
 @media (max-width: 480px) {
   .section_filter_on_main .container {padding: 0;}
