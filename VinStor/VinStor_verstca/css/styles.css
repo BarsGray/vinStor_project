@@ -524,7 +524,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   top: 4px;
   width: 7px;
   height: 11px;
-  border: 1px solid var(--text_color_main);
+  border: 1px solid #161616;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) scale(0);
   transition: all 0.2s ease;
