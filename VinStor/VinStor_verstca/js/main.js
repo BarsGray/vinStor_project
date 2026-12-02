@@ -143,7 +143,7 @@ document.addEventListener('click', (e) => {
 // ================================================================================
 
 // ===================================== carusel_avto =====================================
-const mediaQuery = window.matchMedia('(min-width: 610px)');
+const mediaQuery = window.matchMedia('(min-width: 611px)');
 let autopark_swiper;
 function handleBreakpoint(e) {
   if (e.matches) { // Desktop — создаём Swiper
