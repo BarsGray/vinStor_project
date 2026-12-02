@@ -6,11 +6,11 @@ const bunner_slider = new Swiper('.bunner_slider', {
     el: ".bunner_pagination",
     clickable: true,
   },
-  // autoplay: {
-  //   delay: 3000, // Интервал 3 секунды
-  //   // disableOnInteraction: false, // Не останавливать после взаимодействия
-  //   // pauseOnMouseEnter: true // Пауза при наведении
-  // },
+  autoplay: {
+    delay: 3000, // Интервал 3 секунды
+    // disableOnInteraction: false, // Не останавливать после взаимодействия
+    // pauseOnMouseEnter: true // Пауза при наведении
+  },
 });
 // ===================================== menu =====================================
   const menuButton = document.querySelector('.menu_btn');
@@ -142,41 +142,35 @@ document.addEventListener('click', (e) => {
 //  filter
 // ================================================================================
 
-
 // ===================================== carusel_avto =====================================
-// const mediaQuery = window.matchMedia('(min-width: 768px)');
-// let swiper;
-// function handleBreakpoint(e) {
-//   if (e.matches) {
-//     // Desktop — создаём Swiper
-//     if (!swiper) {
-//       swiper = new Swiper('.swiper', {
-//         slidesPerView: 3,
-//         spaceBetween: 20,
-//       });
-//     }
-//   } else {
-//     // Mobile — уничтожаем Swiper
-//     if (swiper) {
-//       swiper.destroy(true, true);
-//       swiper = null;
-//     }
-//   }
-// }
-// mediaQuery.addEventListener('change', handleBreakpoint);
-// // Проверяем при первой загрузке
-// handleBreakpoint(mediaQuery);
-const autopark_swiper = new Swiper('.carusel', {
-  slidesPerView: 3,
-  spaceBetween: 12,
-  normalizeSlideIndex: false,
-  navigation: {nextEl: ".carusel_btn_right",prevEl: ".carusel_btn_left"},
-  scrollbar: {el: ".carusel .swiper-scrollbar"},
-  breakpoints: {
-    1100: {slidesPerView: 4,spaceBetween: 30,scrollbar: {enabled: false}},
-    740: {scrollbar: {enabled: false}}
-  },
-});
+const mediaQuery = window.matchMedia('(min-width: 610px)');
+let autopark_swiper;
+function handleBreakpoint(e) {
+  if (e.matches) { // Desktop — создаём Swiper
+    if (!autopark_swiper) {
+      autopark_swiper = new Swiper('.carusel', {
+        loop:true,
+        slidesPerView: 2,
+        spaceBetween: 12,
+        normalizeSlideIndex: false,
+        navigation: {nextEl: ".carusel_btn_right",prevEl: ".carusel_btn_left"},
+        scrollbar: {el: ".carusel .swiper-scrollbar"},
+        breakpoints: {
+          1100: {slidesPerView: 4,spaceBetween: 30,scrollbar: {enabled: false}},
+          840: {slidesPerView: 3,scrollbar: {enabled: false}}
+        },
+      });
+    }
+  } else { // Mobile — уничтожаем Swiper
+    if (autopark_swiper) {
+      autopark_swiper.destroy(true, true);
+      autopark_swiper = null;
+    }
+  }
+}
+mediaQuery.addEventListener('change', handleBreakpoint);
+// Проверяем при первой загрузке
+handleBreakpoint(mediaQuery);
 // ======================= footer_menu ==========================
 const footerMenuLinkList = document.querySelectorAll('.footer_mid nav>ul>li.menu-item-has-children a');
 
