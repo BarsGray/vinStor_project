@@ -418,11 +418,10 @@ body {font-family: 'Onest';line-height: 1.4;}
 .carusel_btn_left.swiper-button-disabled path,.carusel_btn_right.swiper-button-disabled path {stroke: #787878;}
 .carusel_btn_more {margin-left: auto;display: flex;align-items: center;gap: 8px;transition: color var(--transition_02s);}
 .carusel_btn_more path {transition: stroke var(--transition_02s);}
-.carusel_item {width: 25%;}
-.carusel_item {padding: 8px;}
+.carusel_item {width: 25%;padding: 8px;}
 .carusel_item_foto,.carusel_item_title,.carusel_item_desc,.carusel_item_specs {margin-bottom: 8px;}
-.carusel_item_foto {width: 100%;overflow: hidden;border-radius: 20px;margin-bottom: 8px;}
-.carusel_item_foto img {width: 100%;height: 100%;object-fit: cover;}
+.carusel_item_foto {width: 100%;overflow: hidden;border-radius: 20px;margin-bottom: 8px;transition: box-shadow var(--transition_02s)}
+.carusel_item_foto img {width: 100%;height: 100%;object-fit: cover;transition: transform .3s ease-in-out;aspect-ratio: 156/119;}
 .carusel_item_title {font-size: var(--text_size_medium);color: var(--text_color_main);margin-bottom: 8px;}
 .carusel_item_desc {font-size: var(--text_size_small);margin-bottom: 8px;color: #787878;}
 .carusel_item_specs {display: flex;gap: 14px;align-items: center;margin-bottom: 8px;}
@@ -512,7 +511,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   color: inherit;
   width: 22px;
   height: 22px;
-  border: 2px solid #C4CBD9;
+  border: 1px solid #C4CBD9;
   border-radius: 8px;
   background: #fff;
   transition: all 0.2s ease;
@@ -629,6 +628,8 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .carusel_btn_more:hover {color: var(--akcent_color);}
   .carusel_btn_more:hover path {stroke: var(--akcent_color);}
   .carusel_item_link:hover .carusel_item_title {color: var(--akcent_color);}
+  .carusel_item_link:hover .carusel_item_foto {box-shadow: 0px 10px 20px #00000014;}
+  .carusel_item_link:hover .carusel_item_foto img {transform: scale(1.1);}
   .tg_preview_btn:hover path {stroke: #fff;fill: #fff;}
   .form_box button[type="submit"]:hover {background-color: var(--akcent_color); color: #fff;}
   .form_box button[type="submit"]:hover path {stroke: #fff;}
@@ -663,6 +664,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .main_bunner_cats {gap: 16px;}
   .section_carusel {margin-bottom: 80px;}
   .carusel_item_title,.carusel_item_specs,.carusel_item_desc {margin-bottom: 6px;}
+  .carusel_item_foto img {aspect-ratio: 140/96;}
   .filter_on_form {grid-template-columns: repeat(2,1fr);padding: 30px;margin-top: -88px;}
   .tg_preview_blok {margin-top: 97px;}
   .tg_preview_img {height: 123px;width: 32%;}
@@ -765,6 +767,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .filter_on_form {padding: 20px;column-gap: 12px;row-gap: 16px;margin-top: -75px;}
   .section_carusel {margin-bottom: 80px;}
   .carusel_top_row {gap: 20px;}
+  .carusel_item_foto img {aspect-ratio: 140/91;}
   .footer {margin-top: 160px;}
   .footer_copy_inner {padding-bottom: 30px;padding-top: 30px;}
   .footer_top_inner {padding-top: 20px;padding-bottom: 30px;}
