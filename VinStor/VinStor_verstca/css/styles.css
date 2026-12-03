@@ -11,13 +11,14 @@ button{cursor: pointer;}
 button::-moz-focus-inner{padding:0;border:0;}
 a,a:visited{text-decoration: none;}
 a:hover{text-decoration: none;}
-ul li{list-style: none;}
+ol li,ul li{list-style: none;}
 img{vertical-align: top;}
 h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight: inherit;}
 a{color:inherit;}
 /* ===================================== fonts ========================================================= */
 @font-face {font-family: 'Onest';font-weight: 500;font-style: normal;src: local('AlumniSans'),url('../fonts/Onest-Medium.woff') format('woff'),url('../fonts/Onest-Medium.woff2') format('woff2');font-display: swap;}
-@font-face {font-family: 'Onest';font-weight: 400;font-style: normal;src: local('AlumniSans'),url('../fonts/Onest-Regular.woff') format('woff'),url('../fonts/Onest-Regular.woff2') format('woff2');font-display: swap;}
+@font-face {font-family: 'Onest';font-weight: 400;font-style: normal;src: local('Onest'), url('../fonts/Onest-Regular.woff') format('woff'), url('../fonts/Onest-Regular.woff2') format('woff2');font-display: swap;}
+@font-face {font-family: 'Unbounded';font-weight: 400;font-style: normal;src: local('Unbounded'), url('../fonts/Unbounded-Regular.woff') format('woff'), url('../fonts/Unbounded-Regular.woff2') format('woff2');font-display: swap;}
 /* ===================================================================================================== */
 :root {
   --container_padding: 26px;
@@ -520,6 +521,29 @@ body {font-family: 'Onest';line-height: 1.4;}
   font-size: var(--text_size_small);
   color: #161616;
 }
+/* =================================================== how_it_work ====================================================== */
+.section_how_it_work {margin: 140px 0;}
+.how_it_work_title {font-size: var(--title_size_h2);color: #161616;margin-bottom: 40px;}
+.how_it_work_item {
+  padding: 40px 40px 96px 40px;
+  border-radius: 20px;
+  position: relative;
+  background-color: #215FDB;
+  overflow: hidden;
+}
+.how_it_work_item::before {
+  content: '0'counter(num);
+  counter-increment: num;
+  font-family: 'Unbounded';
+  font-size: 84px;
+  color: #A7C2F7;
+  bottom: -42px;
+  left: 40px;
+  position: absolute;
+}
+.how_it_work_list {display: grid;grid-template-columns: repeat(3,1fr);gap: 30px;counter-reset: num;}
+.how_it_work_item_title {font-size: 20px;color: #fff;margin-bottom: 16px;}
+.how_it_work_item_text {font-size: var(--text_size_small);color: #DDE8FF;}
 /* ================================================== section_form ====================================================== */
 .section_form {margin: 100px 0;}
 .section_form .form_box {padding: 60px;border-radius: 20px;background-color: #EAEDF5;display: flex;gap: 60px;justify-content: space-between;}
@@ -762,6 +786,12 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .delivery_title {margin-bottom: 0;}
   .delivery_list {display: grid;grid-template-columns: repeat(2,1fr);column-gap: 20px;}
   .delivery_img {height: 400px;}
+  .section_how_it_work {margin: 120px 0;}
+  .how_it_work_item {padding: 20px 20px 96px 20px;}
+  .how_it_work_item_title {margin-bottom: 16px;}
+  .how_it_work_item::before {bottom: -44px;left: 20px;}
+  .how_it_work_item_title {font-size: 18px;}
+  .how_it_work_list {gap: 12px;}
   .section_form .action_title {font-size: 30px;}
   .section_form .action_text {font-size: 18px;}
   .section_form {margin: 80px 0;}
@@ -822,6 +852,10 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .section_delivery .container {gap: 30px;}
   .delivery_list {grid-template-columns: 1fr;column-gap: 20px;}
   .delivery_img {height: 320px;border-radius: 20px;}
+  .how_it_work_title {margin-bottom: 20px;}
+  .how_it_work_item::before {bottom: -42px;}
+  .how_it_work_list {grid-template-columns: 1fr;gap: 20px;}
+  .how_it_work_item_title {margin-bottom: 8px;}
   .section_form .form_box {flex-direction: column;gap: 20px;padding: 20px;}
   .section_form .action_box {max-width: unset;}
   .form_box form {gap: 16px;max-width: unset;}
@@ -867,6 +901,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .section_title {margin-top: 20px;}
   .section_reviews {margin: 20px 0 100px;}
   .map {height: 280px;}
+  .section_how_it_work {margin: 100px 0;}
   .footer {margin-top: 160px;}
   .footer_copy_inner {padding-bottom: 30px;padding-top: 30px;}
   .footer_top_inner {padding-top: 20px;padding-bottom: 30px;}
@@ -897,6 +932,8 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .map {height: 240px;}
   .delivery_img {height: 200px;border-radius: 12px;}
   .delivery_item_title {flex-direction: column; gap: 14px;align-items: normal;}
+  .how_it_work_item {padding: 20px 20px 89px 20px;}
+  .how_it_work_item_title {margin-bottom: 20px;}
 }
 @media (max-width: 480px) {
   .h_social_link {width: 16px;height: 16px;padding: 0;}
