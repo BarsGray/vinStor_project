@@ -16,7 +16,7 @@ const bunner_slider = new Swiper('.bunner_slider', {
   const menuButton = document.querySelector('.menu_btn');
   const svgMenuButton = document.querySelector('.menu_btn .ham');
   const headerMenu = document.querySelector('nav.menu');
-  const overlay = document.querySelector('.overlay');
+  // const overlay = document.querySelector('.overlay');
 
   function openMenu() {
     document.querySelector('body').classList.toggle('scroll-nane');
@@ -25,11 +25,11 @@ const bunner_slider = new Swiper('.bunner_slider', {
     svgMenuButton.classList.toggle('active');
     headerMenu.classList.toggle('header_menu--active');
     
-    overlay.classList.toggle('overlay--visible');
+    // overlay.classList.toggle('overlay--visible');
   }
 
   menuButton.addEventListener('click', (e) => {e.preventDefault(); openMenu();});
-  overlay.addEventListener('click', (e) => {e.preventDefault(); openMenu();});
+  // overlay.addEventListener('click', (e) => {e.preventDefault(); openMenu();});
 
   let isExecuted = false;
   window.addEventListener('resize', () => {

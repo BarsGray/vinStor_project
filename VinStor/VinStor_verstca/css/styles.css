@@ -55,6 +55,7 @@ body {font-family: 'Onest';line-height: 1.4;}
 	backdrop-filter: blur(5px);
 }
 /* .overlay--visible {visibility: visible;opacity: 1;} */
+.main_title {font-size: var(--title_size_h2);color: var(--text_color_main);}
 .main_btn {
   border: 2px solid var(--akcent_color);
   display: flex;
@@ -566,6 +567,49 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   margin-top: -3px;
 }
 .wpcf7 form.wpcf7-form .wpcf7-response-output {border: none;padding: 0;margin: 0;line-height: 1.2;color: #dc3232;}
+/* ============================================= section_reviews ================================================== */
+.section_reviews {margin: 30px 0 140px;}
+.section_reviews .main_title {font-size: var(--title_size_h2);margin-bottom: 40px;color: var(--text_color_main);}
+.reviews_list {display: grid;grid-template-columns: repeat(3,1fr);gap: 30px;}
+.reviews_item {border-radius: 20px;padding: 20px;border: 1px solid #7FA4ED;display: flex;gap: 20px;flex-direction: column;box-shadow: 2px 4px 16px #215fdb1a;}
+.rewiews_item_name {font-size: var(--text_size_medium);}
+.rewiews_item_text {color: #828282;display: flex;flex-direction: column;gap: 20px;font-size: var(--text_size_small);}
+.reviews_item_bottom_row {display: grid;grid-template-columns: repeat(2,1fr);margin-top: auto;}
+.rewiews_item_name_car {color: var(--text_color_main);font-size: small;}
+.rewiews_item_date {color: var(--text_color_main);font-size: var(--text_size_small);display: flex;flex-direction: column;align-items: end;justify-content: end;}
+/* ============================================= section_contacts ================================================== */
+.section_contacts {margin: 30px 0 80px;}
+.section_contacts .main_title {margin-bottom: 40px;}
+.contacts_list {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  margin-top: 60px;
+  margin-bottom: 80px;
+  gap: 30px;
+}
+.contacts_link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.contacts_link .contacts_value {transition: color var(--transition_02s);}
+.contacts_icon {width: 52px;height: 52px;background-color: var(--akcent_color);border-radius: 20px;position: relative;}
+.contacts_icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%,-50%);
+}
+.cont_phone .contacts_icon::before {background: url('../img/icon52/cont_phone.svg') center / contain no-repeat;}
+.cont_adress .contacts_icon::before {background: url('../img/icon52/cont_adress.svg') center / contain no-repeat;}
+.cont_email .contacts_icon::before {background: url('../img/icon52/cont_mail.svg') center / contain no-repeat;}
+.contacts_time .contacts_icon::before {background: url('../img/icon52/cont_time.svg') center / contain no-repeat;}
+.map {height: 400px;border-radius: 20px;overflow: hidden;}
+.map iframe {width: 100%;height: 100%;}
+
 /* ================================================== footer ====================================================== */
 .footer {background-color: #F7F7F7;border-radius: 30px 30px 0 0;margin-top: 200px;}
 .footer .logo {display: block;max-height: 80px;margin-bottom: 20px;width: fit-content;}
@@ -631,6 +675,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .carusel_item_link:hover .carusel_item_foto {box-shadow: 0px 10px 20px #00000014;}
   .carusel_item_link:hover .carusel_item_foto img {transform: scale(1.1);}
   .tg_preview_btn:hover path {stroke: #fff;fill: #fff;}
+  a.contacts_link:hover .contacts_value {color: var(--akcent_color);}
   .form_box button[type="submit"]:hover {background-color: var(--akcent_color); color: #fff;}
   .form_box button[type="submit"]:hover path {stroke: #fff;}
   .form_box label a:hover {color: var(--text_color_main);}
@@ -652,6 +697,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
     --text_size_medium: 18px;
     --text_size_small: 14px;
     --footer_inner_gap: 12px;
+    --title_size_h2: 30px;
   }
   .h_nav_row .container {padding-top: 20px;padding-bottom: 20px;}
   .h_logo {height: 68px;}
@@ -670,6 +716,12 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .tg_preview_img {height: 123px;width: 32%;}
   .tg_preview_text {font-size: 22px;}
   .tg_preview_inner {padding: 22px 29px 22px 33%;}
+  .section_reviews {margin: 30px 0 120px;}
+  .section_reviews .main_title {margin-bottom: 30px;}
+  .reviews_list {gap: 12px;}
+  .contacts_list {margin-top: 40px;}
+  .map {height: 320px;}
+  .contacts_list {row-gap: 40px;column-gap: 12px;}
   .section_form .action_title {font-size: 30px;}
   .section_form .action_text {font-size: 18px;}
   .section_form {margin: 80px 0;}
@@ -726,6 +778,8 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
     height: 176px;
     width: 40%;
   }
+  .reviews_list {grid-template-columns: repeat(2,1fr);}
+  .contacts_list {margin-top: 30px;grid-template-columns: repeat(2,1fr);}
   .section_form .form_box {flex-direction: column;gap: 20px;padding: 20px;}
   .section_form .action_box {max-width: unset;}
   .form_box form {gap: 16px;max-width: unset;}
@@ -768,6 +822,8 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .section_carusel {margin-bottom: 80px;}
   .carusel_top_row {gap: 20px;}
   .carusel_item_foto img {aspect-ratio: 140/91;}
+  .section_reviews {margin: 20px 0 100px;}
+  .map {height: 280px;}
   .footer {margin-top: 160px;}
   .footer_copy_inner {padding-bottom: 30px;padding-top: 30px;}
   .footer_top_inner {padding-top: 20px;padding-bottom: 30px;}
@@ -793,6 +849,9 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .carusel_item {width: 100%;}
   .carusel_mobile_btn_more {display: flex;gap: 4px;margin-top: 20px;width: 100%;}
   .carusel_mobile_btn_more path {transition: stroke var(--transition_02s);stroke: var(--akcent_color);}
+  .reviews_list {grid-template-columns: 1fr;gap: 16px;}
+  .contacts_list {grid-template-columns: 1fr;}
+  .map {height: 240px;}
 }
 @media (max-width: 480px) {
   .h_social_link {width: 16px;height: 16px;padding: 0;}
