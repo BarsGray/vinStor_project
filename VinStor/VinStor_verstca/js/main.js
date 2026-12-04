@@ -268,3 +268,41 @@ footerMenuLinkList.forEach((link) => {
     }
   });
 });
+// ========================= accordion ==========================
+const accordionList = document.querySelectorAll('.accordion');
+
+function resetAccordItems() {
+  const accordionItem = document.querySelectorAll('.accordion_item');
+  accordionItem.forEach(item => {
+    const accItemText = item.querySelector('.accordion_item_text');
+    item.classList.remove('active');
+    accItemText.removeAttribute('style');
+  });
+}
+function setActiveAccordItem(elem) {
+  elem.classList.add('active');
+  const elemText = elem.querySelector('.accordion_item_text');
+  elemText.style.maxHeight = elemText.scrollHeight + 'px';
+}
+function initAccordItems() {
+  const accordionItem = document.querySelectorAll('.accordion_item');
+  accordionItem.forEach(item => {
+    if(item.classList.contains('active')) {setActiveAccordItem(item)}
+  });
+}
+initAccordItems();
+
+accordionList.forEach((acc) => {
+  acc.addEventListener('click', (e) => {
+    const accItem = e.target.closest('.accordion_item');
+    if(!accItem) return;
+    const isOpen = accItem.classList.contains('active');
+
+    resetAccordItems();
+
+    if(!isOpen) {
+      const accItemText  = accItem.querySelector('.accordion_item_text');
+      setActiveAccordItem(accItem);
+    }
+  });
+});
