@@ -668,11 +668,21 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   background: url('../img/3d-question-mark-icon-speech-bubble-help-knowledge1.jpg') center / 100% no-repeat;
   margin-top: 40px;
 }
-.accordion_item + .accordion_item {border-top: 1px solid #D5D5D5;margin-top: 40px;padding-top: 40px;}
+.accordion_item {
+  border: 1px solid transparent;
+  padding: 40px 40px 46px 40px;
+  border-radius: 30px;
+  box-shadow: 0px 4px 12px rgba(33, 95, 219, 0.08);
+  transition: border-color var(--transition_02s);
+}
+.accordion_item.active {border-color: #7FA4ED;}
+.accordion_item + .accordion_item {
+  margin-top: 20px;
+}
+
 .accordion_item_title {
-  font-size: var(--text_size_large);
-  line-height: 1.4;
-  transition: all var(--transition_03s);
+  font-size: 20px;
+  transition: margin var(--transition_03s);
   position: relative;
   min-height: 34px;
   padding-right: 50px;
@@ -680,6 +690,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   align-items: center;
   cursor: pointer;
 }
+
 .accordion_item.active .accordion_item_title {color: var(--akcent_color_hover);margin-bottom: 20px;}
 .accordion_item_title::after,.accordion_item_title::before {
   content: '';
@@ -709,7 +720,6 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   max-height: 0;
   opacity: 0;
   transition: all var(--transition_03s);
-  padding-right: 30px;
 }
 .accordion_item.active .accordion_item_text {opacity: 1;}
 /* ================================================== footer ====================================================== */
