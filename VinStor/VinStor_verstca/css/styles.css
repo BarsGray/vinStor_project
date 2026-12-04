@@ -677,37 +677,40 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
 }
 .accordion_item.active {border-color: #7FA4ED;}
 .accordion_item + .accordion_item {margin-top: 20px;}
-
 .accordion_item_title {
   font-size: 20px;
   transition: margin var(--transition_03s);
   position: relative;
-  min-height: 34px;
+  min-height: 28px;
   padding-right: 50px;
   display: flex;
   align-items: center;
   cursor: pointer;
 }
+
 .accordion_item.active .accordion_item_title {color: var(--akcent_color_hover);margin-bottom: 20px;}
 .accordion_item_title::after,.accordion_item_title::before {
   content: '';
   position: absolute;
   top: 0;
   right: 0;
-  width: 34px;
-  height: 34px;
-  border: 1px solid #E5E5E5;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: url('../img/accord_chevron.svg') center center no-repeat #E5E5E5;
+  background: url('../img/accord_chevron.svg') center center no-repeat #fff;
   transition: all var(--transition_03s);
 }
+.accordion_item_title::before {
+  box-shadow: 0px 6px 16px rgba(0, 85, 255, 0.2);
+}
+
 .accordion_item_title::after {
   opacity: 0;
   border: 1px solid #C2C2C2;
-  background: url('../img/accord_chevron_active.svg') center center no-repeat #fff;
+  background: url('../img/accord_chevron_active.svg') center center no-repeat var(--akcent_color);
 }
 .accordion_item.active .accordion_item_title::before,.accordion_item.active .accordion_item_title::after {transform: rotate(90deg);}
-.accordion_item.active .accordion_item_title::before {opacity: 0;}
+.accordion_item.active .accordion_item_title::before {opacity: 0;box-shadow:unset;}
 .accordion_item.active .accordion_item_title::after {opacity: 1;}
 .accordion_item_text {
   color: #262626;
