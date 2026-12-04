@@ -665,8 +665,8 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
 .accordion_dec_img {
   width: 330px;
   height: 330px;
-  background: url('../img/3d-question-mark-icon-speech-bubble-help-knowledge1.jpg') center / 100% no-repeat;
   margin-top: 40px;
+  background: url('../img/3d-question-mark-icon-speech-bubble-help-knowledge1.jpg') center / 100% no-repeat;
 }
 .accordion_item {
   border: 1px solid transparent;
@@ -676,9 +676,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   transition: border-color var(--transition_02s);
 }
 .accordion_item.active {border-color: #7FA4ED;}
-.accordion_item + .accordion_item {
-  margin-top: 20px;
-}
+.accordion_item + .accordion_item {margin-top: 20px;}
 
 .accordion_item_title {
   font-size: 20px;
@@ -690,7 +688,6 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   align-items: center;
   cursor: pointer;
 }
-
 .accordion_item.active .accordion_item_title {color: var(--akcent_color_hover);margin-bottom: 20px;}
 .accordion_item_title::after,.accordion_item_title::before {
   content: '';
