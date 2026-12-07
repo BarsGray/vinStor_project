@@ -528,7 +528,7 @@ body {font-family: 'Onest';line-height: 1.4;}
 .guarantee_icon.clock {background: url('../img/guarantee_clock.svg');}
 .guarantee_item_title {font-size: 20px;color: var(--text_color_main);}
 .guarantee_item_text {font-size: var(--text_size_small);color: var(--text_color_main);}
-/* ================================================== section_form ====================================================== */
+/* ================================================== product_page ====================================================== */
 .product_template {
   display: grid;
   grid-template-columns: minmax(0,1fr) 308px;
@@ -540,6 +540,7 @@ body {font-family: 'Onest';line-height: 1.4;}
 .product_main_slider .swiper-slide {max-height: 500px;aspect-ratio: 16/10;}
 .product_main_slider {border-radius: 20px;}
 .product_main_slider .swiper-slide {border-radius: 20px;overflow: hidden;max-height: 500px;}
+.product_main_pagination {display: none;}
 .product_thumb_slider {max-height: 140px;height: 100%;}
 .product_thumb_slider .swiper-slide img,.product_main_slider .swiper-slide img {height: 100%;width: 100%;object-fit: cover;}
 .product_thumb_slider .swiper-slide {
@@ -548,6 +549,21 @@ body {font-family: 'Onest';line-height: 1.4;}
   max-height: 140px;
   height: 9vw;
   min-height: 95px;
+}
+.product_main_pagination .swiper-pagination-bullet {
+  position: relative;
+  --swiper-pagination-bullet-horizontal-gap: 3px;
+  opacity: 1;
+  border: 1px solid #979797;
+  background-color: #fff;
+  transition: var(--transition_03s);
+  overflow: hidden;
+}
+.product_main_pagination .swiper-pagination-bullet-active {
+  --swiper-pagination-bullet-border-radius: 50px;
+  border-color: var(--akcent_color);
+  background-color: var(--akcent_color);
+  width: 22px;
 }
 
 /* ================================================== section_form ====================================================== */
@@ -967,6 +983,8 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .section_form .form_box {flex-direction: column;gap: 20px;padding: 20px;}
   .section_form .action_box {max-width: unset;}
   .form_box form {gap: 16px;max-width: unset;}
+  .product_main_pagination {display: flex;margin: 0 auto;max-width: fit-content;}
+  .product_thumb_slider {display: none;margin-bottom: 12px;}
   .footer_top_inner {grid-template-columns: 1fr;gap: 30px;}
   .footer_mid {grid-column: unset;}
   .footer_mid nav>ul {flex-direction: column;gap: 30px;}

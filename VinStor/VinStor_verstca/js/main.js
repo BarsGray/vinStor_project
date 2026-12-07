@@ -91,7 +91,7 @@ document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
     // Подключаем пагинацию на мобильных
     if (!isDesktop) {
       galleryOptions.pagination = {
-        el: galleryEl.querySelector('.swiper-pagination'),
+        el: galleryEl.querySelector('.product_main_pagination'),
         clickable: true,
       };
     }
