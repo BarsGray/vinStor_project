@@ -12,6 +12,99 @@ const bunner_slider = new Swiper('.bunner_slider', {
     // pauseOnMouseEnter: true // Пауза при наведении
   },
 });
+// ===================================== carusel_avto =====================================
+const mediaQuery = window.matchMedia('(min-width: 611px)');
+let autopark_swiper;
+function handleBreakpointCaruselAvto(e) {
+  if (e.matches) { // Desktop — создаём Swiper
+    if (!autopark_swiper) {
+      autopark_swiper = new Swiper('.carusel', {
+        loop:true,
+        slidesPerView: 2,
+        spaceBetween: 12,
+        normalizeSlideIndex: false,
+        navigation: {nextEl: ".carusel_btn_right",prevEl: ".carusel_btn_left"},
+        scrollbar: {el: ".carusel .swiper-scrollbar"},
+        breakpoints: {
+          1100: {slidesPerView: 4,spaceBetween: 30,scrollbar: {enabled: false}},
+          840: {slidesPerView: 3,scrollbar: {enabled: false}}
+        },
+      });
+    }
+  } else { // Mobile — уничтожаем Swiper
+    if (autopark_swiper) {
+      autopark_swiper.destroy(true, true);
+      autopark_swiper = null;
+    }
+  }
+}
+mediaQuery.addEventListener('change', handleBreakpointCaruselAvto);
+// Проверяем при первой загрузке
+handleBreakpointCaruselAvto(mediaQuery);
+// ======================= swiper_product ==========================
+const mediaQuerySwiperProduct = window.matchMedia('(min-width: 851px)');
+
+document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
+  let productThumbSlider = null;
+  let gallery = null;
+  const initGallery = (isDesktop) => {
+    if (gallery) gallery.destroy(true, true);gallery = null;
+    if (productThumbSlider) {productThumbSlider.destroy(true, true);productThumbSlider = null;}
+    // Desktop — миниатюры
+    if (isDesktop) {
+      productThumbSlider = new Swiper(
+        galleryEl.querySelector('.product_thumb_slider'),
+        {
+          mousewheel: true,
+          slidesPerView: 4,
+          slidesPerGroup: 1,
+          spaceBetween: 11,
+          watchSlidesProgress: true,
+          slideToClickedSlide: true,
+          watchOverflow: true,
+          breakpoints: {
+            1100: { spaceBetween: 15 },
+            870: { spaceBetween: 11 },
+          },
+        }
+      );
+    }
+    // Настройки основной галереи
+    const galleryOptions = {
+      spaceBetween: 10,
+      on: {
+        slideChange(swiper) {
+          if (!productThumbSlider) return;
+
+          const activeIndex = swiper.activeIndex;
+          const visibleSlides = productThumbSlider.slidesPerViewDynamic();
+          const firstVisible = productThumbSlider.activeIndex;
+          const lastVisible = firstVisible + visibleSlides - 1;
+
+          if (activeIndex >= lastVisible && activeIndex < productThumbSlider.slides.length - 1) {productThumbSlider.slideTo(firstVisible + 1);}
+          if (activeIndex <= firstVisible && activeIndex > 0) {productThumbSlider.slideTo(firstVisible - 1);}
+        },
+      },
+    };
+    // Подключаем миниатюры
+    if (productThumbSlider) {galleryOptions.thumbs = {swiper: productThumbSlider,};}
+    // Подключаем пагинацию на мобильных
+    if (!isDesktop) {
+      galleryOptions.pagination = {
+        el: galleryEl.querySelector('.swiper-pagination'),
+        clickable: true,
+      };
+    }
+    gallery = new Swiper(
+      galleryEl.querySelector('.product_main_slider'),
+      galleryOptions,
+    );
+  };
+  // Первичная инициализация
+  initGallery(mediaQuerySwiperProduct.matches);
+  // Переключение при изменении breakpoint
+  mediaQuerySwiperProduct.addEventListener('change', (e) => {initGallery(e.matches);});
+});
 // ===================================== menu =====================================
   const menuButton = document.querySelector('.menu_btn');
   const svgMenuButton = document.querySelector('.menu_btn .ham');
@@ -77,8 +170,8 @@ multi_select_elem.forEach(selectElem => {
       inputBox.classList.remove('full');
 
       items.forEach(item => {
-          item.classList.remove('active');
-          item.hidden = false;
+        item.classList.remove('active');
+        item.hidden = false;
       });
 
       return;
@@ -142,35 +235,6 @@ document.addEventListener('click', (e) => {
 //  filter
 // ================================================================================
 
-// ===================================== carusel_avto =====================================
-const mediaQuery = window.matchMedia('(min-width: 611px)');
-let autopark_swiper;
-function handleBreakpoint(e) {
-  if (e.matches) { // Desktop — создаём Swiper
-    if (!autopark_swiper) {
-      autopark_swiper = new Swiper('.carusel', {
-        loop:true,
-        slidesPerView: 2,
-        spaceBetween: 12,
-        normalizeSlideIndex: false,
-        navigation: {nextEl: ".carusel_btn_right",prevEl: ".carusel_btn_left"},
-        scrollbar: {el: ".carusel .swiper-scrollbar"},
-        breakpoints: {
-          1100: {slidesPerView: 4,spaceBetween: 30,scrollbar: {enabled: false}},
-          840: {slidesPerView: 3,scrollbar: {enabled: false}}
-        },
-      });
-    }
-  } else { // Mobile — уничтожаем Swiper
-    if (autopark_swiper) {
-      autopark_swiper.destroy(true, true);
-      autopark_swiper = null;
-    }
-  }
-}
-mediaQuery.addEventListener('change', handleBreakpoint);
-// Проверяем при первой загрузке
-handleBreakpoint(mediaQuery);
 // ======================= validate input  =============
 const allForms = document.querySelectorAll('.wpcf7-form');
 

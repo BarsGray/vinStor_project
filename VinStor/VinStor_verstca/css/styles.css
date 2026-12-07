@@ -483,6 +483,7 @@ body {font-family: 'Onest';line-height: 1.4;}
 .tg_preview_btn svg {margin-top: 1px;}
 .tg_preview_btn path {transition: stroke var(--transition_02s),fill var(--transition_02s);}
 /* =============================================== section_delivery ====================================================== */
+.section_delivery {margin-top: 30px;margin-bottom: 140px;}
 .section_delivery .container {display: grid;grid-template-columns: minmax(370px, 450fr) minmax(0, 929fr);column-gap: 30px;}
 .delivery_title {font-size: var(--title_size_h2);margin-bottom: 40px;}
 .delivery_img {
@@ -527,6 +528,27 @@ body {font-family: 'Onest';line-height: 1.4;}
 .guarantee_icon.clock {background: url('../img/guarantee_clock.svg');}
 .guarantee_item_title {font-size: 20px;color: var(--text_color_main);}
 .guarantee_item_text {font-size: var(--text_size_small);color: var(--text_color_main);}
+/* ================================================== section_form ====================================================== */
+.product_template {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 308px;
+}
+.product_main_slider {
+  margin-bottom: 14px;
+}
+.product_gallery {max-width: 930px;width: 100%;}
+.product_main_slider .swiper-slide {max-height: 500px;aspect-ratio: 16/10;}
+.product_main_slider {border-radius: 20px;}
+.product_main_slider .swiper-slide {border-radius: 20px;overflow: hidden;max-height: 500px;}
+.product_thumb_slider {max-height: 140px;height: 100%;}
+.product_thumb_slider .swiper-slide img,.product_main_slider .swiper-slide img {height: 100%;width: 100%;object-fit: cover;}
+.product_thumb_slider .swiper-slide {
+  border-radius: 20px;
+  overflow: hidden;
+  max-height: 140px;
+  height: 9vw;
+  min-height: 95px;
+}
 
 /* ================================================== section_form ====================================================== */
 .section_form {margin: 100px 0;}
@@ -837,6 +859,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .contacts_list {margin-top: 40px;row-gap: 40px;column-gap: 12px;}
   .contacts_link .contacts_value {font-size: 18px;}
   .map {height: 320px;}
+  .section_delivery {margin-bottom: 120px;}
   .section_delivery .container {display: flex;flex-direction: column;gap: 20px;}
   .delivery_title {margin-bottom: 10px;}
   .delivery_list {display: grid;grid-template-columns: repeat(2,1fr);column-gap: 20px;}
@@ -848,9 +871,11 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .how_it_work_item::before {bottom: -44px;left: 20px;}
   .how_it_work_item_title {font-size: 18px;}
   .how_it_work_list {gap: 12px;}
+  .section_guarantees {margin: 120px 0;}
   .guarantees_title {margin-bottom: 30px;}
   .guarantee_item_title {font-size: 18px;}
   .guarantees_list {padding: 30px;gap: 20px;}
+  .section_accordion {margin: 120px 0;}
   .accordion_item_title {font-size: 18px;}
   .section_form .action_title {font-size: 30px;}
   .section_form .action_text {font-size: 18px;}
@@ -914,6 +939,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   }
   .reviews_list {grid-template-columns: repeat(2,1fr);}
   .contacts_list {margin-top: 30px;grid-template-columns: repeat(2,1fr);}
+  .section_delivery {margin-top: 20px;margin-bottom: 100px;}
   .section_delivery .container {gap: 30px;}
   .delivery_list {grid-template-columns: 1fr;column-gap: 20px;}
   .delivery_img {height: 320px;border-radius: 20px;}
@@ -921,22 +947,22 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .how_it_work_item::before {bottom: -42px;}
   .how_it_work_list {grid-template-columns: 1fr;gap: 20px;}
   .how_it_work_item_title {margin-bottom: 8px;}
+  .section_guarantees {margin: 100px 0;}
   .guarantees_list {flex-direction: column;gap: 30px;}
+  .section_accordion {margin-top: 100px;}
   .section_accordion .container {grid-template-columns: 1fr;}
-  .accordion_left_box {
-    display: grid;
-    grid-template-columns: 110px 1fr;
-  }
+  .accordion_left_box {display: flex;margin-bottom: 20px;gap: 20px;}
+  .accordion_title,.accordion_text {max-width: unset;}
   .accordion_dec_img {
     order: -1;
-    grid-row: 1/3;
-    grid-column: 1;
-    width: 110px;
-    height: 110px;
+    width: 90px;
+    height: 90px;
     margin: 0;
-    background-size: 105%;
+    background-size: cover;
+    background-image: url('../img/3d-question-mark-icon-speech-bubble-help-knowledge1_mobile.jpg');
+    flex-shrink: 0;
   }
-  .accordion_title {margin-bottom: 12px;}
+  .accordion_title {margin-bottom: 12px;font-size: 22px;}
   .accordion_text {font-size: 18px;}
   .section_form .form_box {flex-direction: column;gap: 20px;padding: 20px;}
   .section_form .action_box {max-width: unset;}
@@ -985,6 +1011,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .delivery_title {margin: 0;}
   .section_how_it_work {margin: 100px 0;}
   .guarantees_title {margin-bottom: 20px;}
+  .accordion_item {padding: 20px;border-radius: 20px;}
   .footer {margin-top: 160px;}
   .footer_copy_inner {padding-bottom: 30px;padding-top: 30px;}
   .footer_top_inner {padding-top: 20px;padding-bottom: 30px;}
@@ -1018,6 +1045,8 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .how_it_work_item {padding: 20px 20px 89px 20px;}
   .how_it_work_item_title {margin-bottom: 20px;}
   .guarantees_list {padding: 20px;}
+  .accordion_left_box {gap: unset;flex-direction: column;}
+  .accordion_dec_img {margin-bottom: 12px;}
 }
 @media (max-width: 480px) {
   .h_social_link {width: 16px;height: 16px;padding: 0;}
