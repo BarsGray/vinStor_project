@@ -628,7 +628,20 @@ body {font-family: 'Onest';line-height: 1.4;}
 .prod_main_param {display: flex;flex-direction: column;}
 .prod_main_param_name {font-size: var(--text_size_small);color: #787878;}
 .prod_main_param_param {font-size: var(--text_size_medium);}
-
+.prod_params_box {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  row-gap: 40px;
+  column-gap: 30px;
+}
+.prod_params_title {
+  padding: 8px 12px;
+  background-color: #EEF5EA;
+  color: var(--text_color_main);
+  border-radius: 12px;
+  font-size: var(--text_size_medium);
+  margin-bottom: 16px;
+}
 /* ================================================== section_form ====================================================== */
 .section_form {margin: 100px 0;}
 .section_form .form_box {padding: 60px;border-radius: 20px;background-color: #EAEDF5;display: flex;gap: 60px;justify-content: space-between;}
