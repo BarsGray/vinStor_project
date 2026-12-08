@@ -371,11 +371,27 @@ accordionList.forEach((acc) => {
   });
 });
 // ======================= prod_desc ==========================
-const prodDescNavItem = document.querySelectorAll('.prod_desc_nav_item');
-prodDescNavItem.forEach((navItem) => {
-  navItem.addEventListener('click', (e) => {
-    e.target.classList.toggle('active');
-    console.log(navItem.dataset.id);
-  });
+document.querySelectorAll('.prod_desc_box').forEach(box => {
+  const tabs = box.querySelectorAll('.prod_desc_nav_item');
+  const contents = box.querySelectorAll('.prod_desc_inner');
+
+  if (tabs) {
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.id;
+
+        // Переключаем активный таб
+        tabs.forEach(item => item.classList.remove('active'));
+        tab.classList.add('active');
+
+        // Переключаем содержимое
+        contents.forEach(content => {
+          content.classList.toggle(
+            'active',
+            content.id === targetId
+          );
+        });
+      });
+    });
+  }
 });
-// prodDescNavItem
