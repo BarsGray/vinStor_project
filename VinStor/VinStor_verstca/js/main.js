@@ -370,3 +370,12 @@ accordionList.forEach((acc) => {
     }
   });
 });
+// ======================= prod_desc ==========================
+const prodDescNavItem = document.querySelectorAll('.prod_desc_nav_item');
+prodDescNavItem.forEach((navItem) => {
+  navItem.addEventListener('click', (e) => {
+    e.target.classList.toggle('active');
+    console.log(navItem.dataset.id);
+  });
+});
+// prodDescNavItem
