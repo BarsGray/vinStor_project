@@ -940,6 +940,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   width: 100%;
 }
 /* ================================================= catalog_form ================================================== */
+.catalog_form {max-width: 330px;display: flex;flex-direction: column;gap: 17px;}
 .catalog_form .action_title {font-size: 24px;margin-bottom: 12px;}
 .catalog_form .action_text {font-size: 14px;color: var(--text_color_main);}
 
@@ -947,7 +948,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
 .catalog_form form input[type='text']::placeholder,.catalog_form form input[type='tel']::placeholder {color: var(--text_color_main);}
 .catalog_form form input[type="checkbox"] {position: absolute;z-index: -1;opacity: 0;width: 0;height: 0;}
 .catalog_form label {position: relative;padding-left: 32px;display: block;cursor: pointer;}
-.catalog_form label a,.form_box label {font-size: var(--text_size_small);color: #383838;line-height: 1.4;}
+.catalog_form label a,.catalog_form label {font-size: var(--text_size_small);color: #383838;line-height: 1.4;}
 .catalog_form label a {color: var(--akcent_color);transition: color var(--transition_02s);}
 .catalog_form input[type="checkbox"]:checked + span::after {transform: scale(1);}
 .catalog_form button[type="submit"] path {stroke: var(--akcent_color);transition: stroke var(--transition_02s);}
@@ -1003,6 +1004,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   line-height: 1;
   transition: color var(--transition_02s),background-color var(--transition_02s);
 }
+.catalog_form form input[type="text"]:focus,.catalog_form form input[type="tel"]:focus {border-color: var(--text_color_main);}
 /* ================================================== footer ====================================================== */
 .footer {background-color: #F7F7F7;border-radius: 30px 30px 0 0;margin-top: 200px;}
 .footer .logo {display: block;max-height: 80px;margin-bottom: 20px;width: fit-content;}
@@ -1073,6 +1075,9 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .form_box button[type="submit"]:hover {background-color: var(--akcent_color); color: #fff;}
   .form_box button[type="submit"]:hover path {stroke: #fff;}
   .form_box label a:hover {color: var(--text_color_main);}
+  .catalog_form button[type="submit"]:hover {background-color: var(--akcent_color); color: #fff;}
+  .catalog_form button[type="submit"]:hover path {stroke: #fff;}
+  .catalog_form label a:hover {color: var(--text_color_main);}
   .footer_mid nav>ul li:not(.menu-item-has-children) a:hover {color: var(--akcent_color);}
   a.footer_contact:hover {color: var(--akcent_color);}
   .footer_contacts_item a:hover {color: var(--akcent_color);}
