@@ -58,14 +58,11 @@ document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
           mousewheel: true,
           slidesPerView: 4,
           slidesPerGroup: 1,
-          spaceBetween: 11,
+          spaceBetween: 8,
           watchSlidesProgress: true,
           slideToClickedSlide: true,
           watchOverflow: true,
-          breakpoints: {
-            1100: { spaceBetween: 15 },
-            870: { spaceBetween: 11 },
-          },
+          breakpoints: {1100: { spaceBetween: 14 }},
         }
       );
     }
@@ -237,47 +234,36 @@ document.addEventListener('click', (e) => {
 
 // ======================= validate input  =============
 const allForms = document.querySelectorAll('.wpcf7-form');
-
 allForms.forEach(form => {
   const phoneInput = form.querySelector('input[type="tel"]');
   const submitButton = form.querySelector('button[type="submit"]');
   const checkbox = form.querySelector('input[type="checkbox"][name^="acceptance"]');
-
   // деактивируем кнопку
   submitButton.disabled = true;
-
   checkbox.addEventListener('change', () => {
     if (phoneInput.value.length == 18) { submitButton.disabled = !checkbox.checked; }
   });
-
   phoneInput.addEventListener('focus', () => {
     if (!phoneInput.value) { phoneInput.value = '+7 '; }
     if (phoneInput.value.length < 18) { phoneInput.classList.remove('wpcf7-not-valid'); }
   });
-
   phoneInput.addEventListener('blur', () => {
     if (phoneInput.value === '+7 ') { phoneInput.value = ''; phoneInput.classList.remove('wpcf7-not-valid'); }
     if (phoneInput.value.length < 18 && phoneInput.value.length > 3) { phoneInput.classList.add('wpcf7-not-valid'); }
   });
-
   phoneInput.addEventListener('input', (e) => {
     let input = e.target.value.replace(/\D/g, '');
     let formatted = '';
-
     if (['7', '8', '9'].includes(input[0])) {
       if (input[0] === '9') input = '7' + input;
       input = input.substring(1);
     }
-
     formatted = '+7 ';
-
     if (input.length > 0) { formatted += '(' + input.substring(0, 3); }
     if (input.length >= 4) { formatted += ') ' + input.substring(3, 6); }
     if (input.length >= 7) { formatted += '-' + input.substring(6, 8); }
     if (input.length >= 9) { formatted += '-' + input.substring(8, 10); }
-
     e.target.value = formatted;
-
     // делаетм кнопку активной, не активной
     if (phoneInput.value.length == 18 && checkbox.checked) {
       submitButton.disabled = false;
@@ -285,11 +271,9 @@ allForms.forEach(form => {
       submitButton.disabled = true;
     }
   });
-
   phoneInput.addEventListener('keydown', (e) => {
     if (e.target.value.length <= 4 && e.keyCode === 8) { e.preventDefault(); }
   });
-
   form.addEventListener('submit', (e) => {
     if (phoneInput.value.length < 18) {
       // alert('Пожалуйста, введите номер телефона полностью');
@@ -304,7 +288,6 @@ allForms.forEach(form => {
 });
 // ======================= footer_menu ==========================
 const footerMenuLinkList = document.querySelectorAll('.footer_mid nav>ul>li.menu-item-has-children a');
-
 function resetSubMenu() {
   footerMenuLinkList.forEach((link) => {
     if (!link.nextElementSibling) return;
@@ -313,18 +296,14 @@ function resetSubMenu() {
     link.nextElementSibling.removeAttribute('style');
   });
 }
-
 footerMenuLinkList.forEach((link) => {
   link.addEventListener('click', (e) => {
     e.preventDefault();
     if (window.innerWidth > 1000) return;
-    
     const subMenu = e.currentTarget.nextElementSibling;
     if (!subMenu) return;
     const isOpen = subMenu.classList.contains('active');
-    
     resetSubMenu();
-    
     if(!isOpen) {
       subMenu.classList.add('active');
       e.currentTarget.classList.add('active');
@@ -334,7 +313,6 @@ footerMenuLinkList.forEach((link) => {
 });
 // ========================= accordion ==========================
 const accordionList = document.querySelectorAll('.accordion');
-
 function resetAccordItems() {
   const accordionItem = document.querySelectorAll('.accordion_item');
   accordionItem.forEach(item => {
@@ -355,15 +333,12 @@ function initAccordItems() {
   });
 }
 initAccordItems();
-
 accordionList.forEach((acc) => {
   acc.addEventListener('click', (e) => {
     const accItem = e.target.closest('.accordion_item');
     if(!accItem) return;
     const isOpen = accItem.classList.contains('active');
-
     resetAccordItems();
-
     if(!isOpen) {
       const accItemText  = accItem.querySelector('.accordion_item_text');
       setActiveAccordItem(accItem);
@@ -374,22 +349,16 @@ accordionList.forEach((acc) => {
 document.querySelectorAll('.prod_desc_box').forEach(box => {
   const tabs = box.querySelectorAll('.prod_desc_nav_item');
   const contents = box.querySelectorAll('.prod_desc_inner');
-
   if (tabs) {
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const targetId = tab.dataset.id;
-
         // Переключаем активный таб
         tabs.forEach(item => item.classList.remove('active'));
         tab.classList.add('active');
-
         // Переключаем содержимое
         contents.forEach(content => {
-          content.classList.toggle(
-            'active',
-            content.id === targetId
-          );
+          content.classList.toggle('active',content.id === targetId);
         });
       });
     });
