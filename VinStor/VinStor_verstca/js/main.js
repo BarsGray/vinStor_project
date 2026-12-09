@@ -351,7 +351,8 @@ document.querySelectorAll('.prod_desc_box').forEach(box => {
   const contents = box.querySelectorAll('.prod_desc_inner');
   if (tabs) {
     tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
+      tab.addEventListener('click', (e) => {
+        e.target.classList.toggle('active');
         const targetId = tab.dataset.id;
         // Переключаем активный таб
         tabs.forEach(item => item.classList.remove('active'));
