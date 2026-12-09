@@ -949,13 +949,14 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   border-radius: 20px;
   padding: 20px;
 }
-.catalog_treidin .treidin_pagination {
+.catalog_treidin .treidin_pagination.swiper-pagination-bullets-dynamic {
   --swiper-pagination-bottom: 20px;
   display: flex;
   max-width: fit-content;
   position: absolute;
   left: 20px;
   z-index: 1;
+  transform: unset;
 }
 .catalog_treidin .swiper-pagination-bullet {
   --swiper-pagination-bullet-horizontal-gap: 3px;
