@@ -13,17 +13,15 @@ const bunner_slider = new Swiper('.bunner_slider', {
   },
 });
 // =================================== catalog_treidin =====================================
-
 const catalog_treidin = new Swiper('.catalog_treidin', {
   loop:true,
   slidesPerView: 1,
   spaceBetween: 8,
-  // pagination: {
-  //   el: ".bunner_pagination",
-  //   clickable: true,
-  // },
+  pagination: {
+    el: ".treidin_pagination",
+    clickable: true,
+  },
 });
-
 // ===================================== carusel_avto =====================================
 const mediaQuery = window.matchMedia('(min-width: 611px)');
 let autopark_swiper;
