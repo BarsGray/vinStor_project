@@ -918,11 +918,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
 }
 .accordion_item.active .accordion_item_text {opacity: 1;}
 /* =============================================== catalog_treidin ================================================== */
-.catalog_template {
-  display: grid;
-  grid-template-columns: 1fr 330px;
-  gap: 30px;
-}
+.catalog_template {display: grid;grid-template-columns: 1fr 330px;gap: 30px;}
 .catalog_treidin {
   border-radius: 20px;
   overflow: hidden;
@@ -931,17 +927,9 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   height: 184px;
   position: relative;
 }
-.treidin_slide_link {
-  display: block;
-  max-width: 143px;
-}
-.treidin_title {
-  font-size: 24px;
-  margin-bottom: 8px;
-}
-.treidin_text {
-  font-size: var(--text_size_small);
-}
+.treidin_slide_link {display: block;max-width: 143px;}
+.treidin_title {font-size: 24px;margin-bottom: 8px;}
+.treidin_text {font-size: var(--text_size_small);}
 .treidin_slide {
   background-repeat: no-repeat;
   background-position: center;
@@ -964,21 +952,10 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   background-color: #B1B1B1;
   opacity: 1;
 }
-.catalog_treidin .swiper-pagination-bullet-active {
-  width: 21px;
-  border-radius: 5px;
-  background-color: var(--text_color_main);
-}
+.catalog_treidin .swiper-pagination-bullet-active {width: 21px;border-radius: 5px;background-color: var(--text_color_main);}
 /* ================================================= catalog_cars ================================================== */
-.catalog_cars {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  column-gap: 30px;
-  row-gap: 40px;
-}
-.catalog_cars .car_item {
-  width: 100%;
-}
+.catalog_cars {display: grid;grid-template-columns: repeat(3,1fr);column-gap: 30px;row-gap: 40px;}
+.catalog_cars .car_item {width: 100%;}
 /* ================================================= catalog_form ================================================== */
 .catalog_form {max-width: 330px;display: flex;flex-direction: column;gap: 17px;}
 .catalog_form .action_title {font-size: 24px;margin-bottom: 12px;}
@@ -1057,13 +1034,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
 .footer_mid nav>ul li a {font-size: var(--text_size_small);color: var(--text_color_main);transition: color var(--transition_02s);}
 .footer_mid nav>ul>li.menu-item-has-children>a {font-size: 20px;}
 .footer_subtext {color: var(--text_color_main);font-size: var(--text_size_small);}
-.footer_copy_inner {
-  display: flex;
-  gap: 25px;
-  padding-top: 40px;
-  padding-bottom: 40px;
-  border-top: 1px solid #CACACA;
-}
+.footer_copy_inner {display: flex;gap: 25px;padding-top: 40px;padding-bottom: 40px;border-top: 1px solid #CACACA;}
 .polit {display: flex;gap: 25px;}
 .company_copy {font-size: var(--text_size_small);color: var(--text_color_main);}
 .footer_copy_dev {font-size: var(--text_size_small);color: var(--text_color_main);margin-left: auto;}
