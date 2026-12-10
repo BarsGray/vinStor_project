@@ -19,9 +19,9 @@ const catalog_treidin = new Swiper('.catalog_treidin', {
   spaceBetween: 8,
   pagination: {
     el: ".treidin_pagination",
-    clickable: true,
-    dynamicBullets: true,
-    dynamicMainBullets: 3,
+    // clickable: true,
+    // dynamicBullets: true,
+    // dynamicMainBullets: 3,
   },
 });
 // ===================================== carusel_avto =====================================
