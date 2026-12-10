@@ -240,6 +240,16 @@ multi_select_elem.forEach(selectElem => {
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.multi_select_elem')) {closeMultiSelectList();}
 });
+
+// function setFilter(name, value) {
+//   const input = document.querySelector(
+//     `.rb-programms__form input[name="${name}"]`
+//   );
+//   if (input) {
+//     input.value = value;
+//   }
+// }
+
 // ================================================================================
 //  filter
 // ================================================================================
