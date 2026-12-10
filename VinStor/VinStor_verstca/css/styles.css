@@ -308,7 +308,7 @@ body {font-family: 'Onest';line-height: 1.4;}
   transition: transform var(--transition_02s);
 }
 .multi_select_input.active::before {transform: translateY(-50%) scaleY(-1);}
-.filter_on_form {
+.filter_on_main {
   border-radius: 30px;
   background-color: #ffffff66;
   padding: 40px;
@@ -410,6 +410,22 @@ body {font-family: 'Onest';line-height: 1.4;}
   .select_input_clear:hover,.multi_select_option:hover {background-color: #F8F8F8;}
   .multi_select_option:hover::before {background-color: #fff;}
   .polit a:hover {color: var(--akcent_color);}
+}
+/* =============================================== on-catalog-filter ====================================================== */
+.filter_on_catalog {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  column-gap: 30px;
+  row-gap: 20px;
+}
+.multi_select_elem_wrap,
+.multi_select_elem_grup {
+  display: flex;
+  gap: 2px;
+  justify-content: space-between;
+}
+.multi_select_elem_wrap {
+  gap: 30px;
 }
 /* ============================================== carusel_avto ==================================================== */
 .section_carusel {margin-top: 80px;margin-bottom: 100px;}
@@ -952,7 +968,6 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   background-color: #B1B1B1;
   opacity: 1;
 }
-
 .catalog_treidin .treidin_pagination .swiper-pagination-bullet-active {
   width: 21px;
   border-radius: 5px;
@@ -1118,7 +1133,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .polit {order: -1;grid-column: 1/-1;}
 }
 @media (max-width: 1150px) {
-  .filter_on_form {gap: 20px;}
+  .filter_on_main {gap: 20px;}
 }
 @media (max-width: 1100px) {
   :root {
@@ -1140,7 +1155,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .section_carusel {margin-bottom: 80px;}
   .car_item_title,.car_item_specs,.car_item_desc {margin-bottom: 6px;}
   .car_item_foto img {aspect-ratio: 140/96;}
-  .filter_on_form {grid-template-columns: repeat(2,1fr);padding: 30px;margin-top: -88px;}
+  .filter_on_main {grid-template-columns: repeat(2,1fr);padding: 30px;margin-top: -88px;}
   .tg_preview_blok {margin-top: 97px;}
   .tg_preview_img {height: 123px;width: 32%;}
   .tg_preview_text {font-size: 22px;}
@@ -1312,7 +1327,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .main_bunner_title{font-size: 27px;}
   .main_bunner_desc {font-size: 14px;}
   .main_bunner_cats {gap: 12px;}
-  .filter_on_form {padding: 20px;column-gap: 12px;row-gap: 16px;margin-top: -75px;}
+  .filter_on_main {padding: 20px;column-gap: 12px;row-gap: 16px;margin-top: -75px;}
   .section_carusel {margin-bottom: 80px;}
   .carusel_top_row {gap: 20px;}
   .car_item_foto img {aspect-ratio: 140/91;}
@@ -1342,7 +1357,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .main_bunner_cont {gap: 10px;}
   .bunner_info {top: -20px;}
   .bunner_info_name {margin-bottom: 0;}
-  .filter_on_form {grid-template-columns: 1fr;margin-top: -113px;}
+  .filter_on_main {grid-template-columns: 1fr;margin-top: -113px;}
   .carusel_title svg {width: 20px;height: 20px;margin-bottom: 3px;}
   .carusel .swiper-scrollbar,.carusel_btn_more,.carusel_nav_box {display: none;}
   .carusel_wrapper {display: flex;flex-direction: column;gap: 30px;}
@@ -1390,7 +1405,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
 @media (max-width: 480px) {
   .h_social_link {width: 16px;height: 16px;padding: 0;}
   .h_social_link span {display: none;}
-  .filter_on_form {border-radius: 20px;padding: 13px;row-gap: 12px;}
+  .filter_on_main {border-radius: 20px;padding: 13px;row-gap: 12px;}
   .top_row_right {gap: 14px;}
   .section_filter_on_main .container {padding: 0;}
   .tg_preview_inner {padding: 12px;}
