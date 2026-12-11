@@ -423,9 +423,7 @@ li.select_input_clear::before {
   gap: 2px;
   justify-content: space-between;
 }
-.multi_select_elem_wrap {
-  gap: 30px;
-}
+.multi_select_elem_wrap {gap: 30px;}
 .text_input .multi_select_input.full span.select_input_clear,
 .text_input .multi_select_input.active span.select_input_clear {
   position: absolute;
@@ -436,10 +434,29 @@ li.select_input_clear::before {
   cursor: pointer;
   transform: translateY(-50%);
   background: url('../img/close.svg') center / contain no-repeat;
-  /* transition: transform var(--transition_02s); */
 }
-.text_input .multi_select_input::before {
-  display: none;
+.text_input .multi_select_input::before {display: none;}
+.condition {
+  background-color: #F8F8F8;
+  border-radius: 16px;
+  border: 1px solid #C4CBD9;
+  display: flex;
+  justify-content: space-between;
+  padding: 6px;
+  width: 100%;
+}
+.condition input {display: none;width: 0;height: 0;visibility: hidden;}
+.condition_check {
+  padding: 8px 20px;
+  font-size: small;
+  color: var(--text_color_main);
+  border-radius: 12px;
+  transition: background-color var(--transition_02s);
+}
+.condition_check:hover,
+.condition_check.active {
+  background-color: #fff;
+  box-shadow: 0px 4px 12px #215fdb14;
 }
 
 /* ============================================== carusel_avto ==================================================== */
