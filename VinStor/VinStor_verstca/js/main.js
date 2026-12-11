@@ -148,13 +148,15 @@ document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
 //  filter
 // ================================================================================
 const multiSelectInput = document.querySelectorAll('.multi_select_input');
+// const multi_select_elem = document.querySelectorAll('form > .multi_select_elem,.multi_select_elem_wrap > .multi_select_elem');
 const multi_select_elem = document.querySelectorAll('.multi_select_elem');
 // Закрытие всех селектов
 function closeMultiSelectList() {
   multiSelectInput.forEach(inputBox => {
     inputBox.classList.remove('active');
-    const input = inputBox.querySelector('input[type="text"]');
+    const input = inputBox.querySelector('.select_input_field');
     input.blur();
+    if (input.classList.contains('input_val') && input.value) {inputBox.classList.add('full'); return;}
     input.value = '';
   });
   document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
@@ -162,7 +164,7 @@ function closeMultiSelectList() {
 multi_select_elem.forEach(selectElem => {
   let selected = [];
   const inputBox = selectElem.querySelector('.multi_select_input');
-  const search = selectElem.querySelector('input[type="text"]');
+  const field = selectElem.querySelector('.select_input_field');
   const items = selectElem.querySelectorAll('.multi_select_option');
   const hiddenInput = selectElem.querySelector('input[type="hidden"]');
   // ===== click =============================================================
@@ -173,8 +175,8 @@ multi_select_elem.forEach(selectElem => {
       selected = [];
 
       hiddenInput.value = '';
-      search.value = '';
-      search.placeholder = '';
+      field.value = '';
+      field.placeholder = '';
 
       inputBox.classList.remove('full');
 
@@ -188,7 +190,7 @@ multi_select_elem.forEach(selectElem => {
     // Открытие / закрытие селекта
     const clickedInputBox = e.target.closest('.multi_select_input');
     if (clickedInputBox) {
-      const input = clickedInputBox.querySelector('input[type="text"]');
+      const input = clickedInputBox.querySelector('.select_input_field');
 
       const isActive = clickedInputBox.classList.contains('active');
 
@@ -223,24 +225,35 @@ multi_select_elem.forEach(selectElem => {
 
       const remaining = selected.length - 3;
       const sliceChers = inputBox.clientWidth > 300 ? 8 : 5;
-      search.placeholder = selected.length ? selected.slice(0, 3).map(value => value.length > sliceChers ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
+      field.placeholder = selected.length ? selected.slice(0, 3).map(value => value.length > sliceChers ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
     }
 
   });
-  //  ===== search =============================================================
-  search.addEventListener('input', () => {
-    const query = search.value.toLowerCase().trim();
-    items.forEach(item => {
-      const text = item.textContent.toLowerCase();
-      item.hidden = !text.includes(query);
-    });
+  //  ===== field =============================================================
+  field.addEventListener('input', () => {
+    if (!field.classList.contains('input_val')) {
+      const query = field.value.toLowerCase().trim();
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.hidden = !text.includes(query); // true или false
+      });
+    } else {
+      field.value = field.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
   });
 });
+// ===== number =========================================================
+// const inputGrup = document.querySelectorAll('.multi_select_elem_grup');
+// const input = document.getElementById('mileage');
+
+// input.addEventListener('input', function () {
+//   this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+// });
+
 // ===== click_outside =========================================================
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.multi_select_elem')) {closeMultiSelectList();}
 });
-
 // function setFilter(name, value) {
 //   const input = document.querySelector(
 //     `.rb-programms__form input[name="${name}"]`

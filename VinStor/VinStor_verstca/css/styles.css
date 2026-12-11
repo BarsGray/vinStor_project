@@ -292,8 +292,8 @@ body {font-family: 'Onest';line-height: 1.4;}
 .multi_select_input.full input,.multi_select_input.active input {visibility: visible;}
 .multi_select_input.full .select_input_name,.multi_select_input.active .select_input_name {top: 8px;font-size: 12px;color: #888888;}
 
-.multi_select_input.active,.multi_select_input.active input {background-color: #F4F4F4;border-color: #5B5B5B;}
 .multi_select_input.full,.multi_select_input.full input {background-color: #E1E9F0;border-color: #E1E9F0;}
+.multi_select_input.active,.multi_select_input.active input {background-color: #F4F4F4;border-color: #5B5B5B;}
 
 .multi_select_input::before {
   content: '';
