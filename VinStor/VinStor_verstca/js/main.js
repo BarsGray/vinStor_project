@@ -149,8 +149,6 @@ document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
 // ================================================================================
 const multiSelectInput = document.querySelectorAll('.multi_select_input');
 const multi_select_elem = document.querySelectorAll('.multi_select_elem');
-// const multi_select_elem = document.querySelectorAll('form > .multi_select_elem,.multi_select_elem_wrap > .multi_select_elem');
-
 // Закрытие всех селектов
 function closeMultiSelectList() {
   multiSelectInput.forEach(inputBox => {
@@ -172,7 +170,7 @@ multi_select_elem.forEach(selectElem => {
   selectElem.addEventListener('click', (e) => {
     // Очистка селекта
     const clearBtn = e.target.closest('.select_input_clear');
-    if (clearBtn) {
+    function optionsClear() {
       selected = [];
 
       hiddenInput.value = '';
@@ -188,6 +186,7 @@ multi_select_elem.forEach(selectElem => {
 
       return;
     }
+    if (clearBtn) optionsClear();
     // Открытие / закрытие селекта
     const clickedInputBox = e.target.closest('.multi_select_input');
     if (clickedInputBox) {
@@ -210,6 +209,9 @@ multi_select_elem.forEach(selectElem => {
     // Выбор опции
     const option = e.target.closest('.multi_select_option');
     if (option) {
+
+      if (e.target.closest('.year')) optionsClear();
+
       option.classList.toggle('active');
       const value = option.dataset.value;
 
