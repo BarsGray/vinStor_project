@@ -148,8 +148,9 @@ document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
 //  filter
 // ================================================================================
 const multiSelectInput = document.querySelectorAll('.multi_select_input');
-// const multi_select_elem = document.querySelectorAll('form > .multi_select_elem,.multi_select_elem_wrap > .multi_select_elem');
 const multi_select_elem = document.querySelectorAll('.multi_select_elem');
+// const multi_select_elem = document.querySelectorAll('form > .multi_select_elem,.multi_select_elem_wrap > .multi_select_elem');
+
 // Закрытие всех селектов
 function closeMultiSelectList() {
   multiSelectInput.forEach(inputBox => {
@@ -223,9 +224,11 @@ multi_select_elem.forEach(selectElem => {
 
       hiddenInput.value = selected.join(',');
 
-      const remaining = selected.length - 3;
+      const remainingCount = inputBox.clientWidth > 250 ? 3 : 1;
+      const remaining = selected.length - remainingCount;
       const sliceChers = inputBox.clientWidth > 300 ? 8 : 5;
-      field.placeholder = selected.length ? selected.slice(0, 3).map(value => value.length > sliceChers ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
+
+      field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => value.length > sliceChers ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
     }
 
   });
@@ -239,20 +242,25 @@ multi_select_elem.forEach(selectElem => {
       });
     } else {
       field.value = field.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      hiddenInput.value = field.value.replace(/\D/g, '');
     }
   });
+  field.addEventListener('blur', () => {
+    const isInputVal = field.classList.contains('input_val');
+    if (isInputVal && field.classList.contains('price') && hiddenInput.value) {field.value += ' ₽';}
+    if (isInputVal && field.classList.contains('mileage') && hiddenInput.value) {field.value += ' км';}
+    if (isInputVal && field.classList.contains('volume') && hiddenInput.value) {field.value += ' л';}
+  });
+  field.addEventListener('focus', () => {
+    const isInputVal = field.classList.contains('input_val');
+    if (isInputVal && field.classList.contains('price')) {field.value = field.value.replace(/\s₽$/, '');}
+    if (isInputVal && field.classList.contains('mileage')) {field.value = field.value.replace(/\sкм$/, '');}
+    if (isInputVal && field.classList.contains('volume')) {field.value = field.value.replace(/\sл$/, '');}
+  });
 });
-// ===== number =========================================================
-// const inputGrup = document.querySelectorAll('.multi_select_elem_grup');
-// const input = document.getElementById('mileage');
-
-// input.addEventListener('input', function () {
-//   this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-// });
-
 // ===== click_outside =========================================================
 document.addEventListener('click', (e) => {
-  if (!e.target.closest('.multi_select_elem')) {closeMultiSelectList();}
+  if (!e.target.closest('.multi_select_elem') || e.target.closest('.select_input_clear')) closeMultiSelectList();
 });
 // function setFilter(name, value) {
 //   const input = document.querySelector(

@@ -339,7 +339,6 @@ body {font-family: 'Onest';line-height: 1.4;}
 .select_button path {transition: stroke var(--transition_02s);}
 .multi_select_list_wrap {
   border-radius: 16px;
-  /* height: 195px; */
   padding: 8px;
   box-shadow: 2px 4px 20px rgba(0, 0, 0, 0.13);
   position: absolute;
@@ -354,7 +353,7 @@ body {font-family: 'Onest';line-height: 1.4;}
 }
 .multi_select_input.active + .multi_select_list_wrap {visibility: visible;opacity: 1;}
 .multi_select_list {max-height: 180px;overflow-y: auto;padding-right: 8px;}
-.select_input_clear,.multi_select_option {
+li.select_input_clear,.multi_select_option {
   position: relative;
   cursor: pointer;
   background-color: #fff;
@@ -386,7 +385,7 @@ body {font-family: 'Onest';line-height: 1.4;}
   transition: background-color var(--transition_02s);
 }
 .multi_select_option.active::before {background-color: #fff;}
-.select_input_clear::before {
+li.select_input_clear::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -407,7 +406,7 @@ body {font-family: 'Onest';line-height: 1.4;}
   .multi_select_list::-webkit-scrollbar-track {background: #F8F8F8;border-radius: 10px;}
 }
 @media (hover: hover) {
-  .select_input_clear:hover,.multi_select_option:hover {background-color: #F8F8F8;}
+  li.select_input_clear:hover,.multi_select_option:hover {background-color: #F8F8F8;}
   .multi_select_option:hover::before {background-color: #fff;}
   .polit a:hover {color: var(--akcent_color);}
 }
@@ -427,6 +426,22 @@ body {font-family: 'Onest';line-height: 1.4;}
 .multi_select_elem_wrap {
   gap: 30px;
 }
+.text_input .multi_select_input.full span.select_input_clear,
+.text_input .multi_select_input.active span.select_input_clear {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  right: 12px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  background: url('../img/close.svg') center / contain no-repeat;
+  /* transition: transform var(--transition_02s); */
+}
+.text_input .multi_select_input::before {
+  display: none;
+}
+
 /* ============================================== carusel_avto ==================================================== */
 .section_carusel {margin-top: 80px;margin-bottom: 100px;}
 .carusel_top_row {display: flex;align-items: center;gap: 38px;margin-bottom: 30px;}
