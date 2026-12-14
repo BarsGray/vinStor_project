@@ -346,7 +346,7 @@ body {font-family: 'Onest';line-height: 1.4;}
   background-color: #fff;
   opacity: 0;
   visibility: hidden;
-  transition: visible var(--transition_02s), opacity var(--transition_02s);
+  transition: all var(--transition_02s);
   z-index: 3;
   height: 0;
 }
@@ -483,7 +483,7 @@ li.select_input_clear::before {
   transition: background-color var(--transition_02s);
   white-space: nowrap;
 }
-.condition_check:hover,.condition_check.active {background-color: #fff;box-shadow: 0px 4px 12px #215fdb14;}
+.condition input:checked + .condition_check {background-color: #fff;box-shadow: 0px 4px 12px #215fdb14;}
 .recycling_check {padding-left: 24px;position: relative;display: block;}
 .recycling input {position: absolute;z-index: -1;opacity: 0;width: 0;height: 0;}
 .recycling_text::after,.recycling_text::before {content: '';position: absolute;top: 0;left: 0;}
@@ -1327,10 +1327,12 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .multi_select_elem_wrap, .multi_select_elem_grup {gap: 12px;}
   .multi_select_list_wrap {
     position: fixed;
-    top: 10px;
+    top: 100%;
+    transition: all var(--transition_02s);
   }
   .multi_select_input.active + .multi_select_list_wrap {
     height: calc(100dvh - 88px);
+    top: 10px;
   }
   .multi_select_list {height: calc(100% - 58px);max-height: unset;}
   .filter_data {display: flex;}
@@ -1345,7 +1347,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .multi_select_list_title,.filter_title {justify-self: center;font-size: 16px;font-weight: 500;color: var(--text_color_main);line-height: 1;min-width: 100px;text-align: center;}
   .multi_select_list_clear,.filter_reset {justify-self: end;line-height: 1;font-size: 12px;color: var(--text_color_main);cursor: pointer;}
   .multi_select_list_close,.filter_close {cursor: pointer;}
-  .select_input_clear {display: none;}
+  li.select_input_clear {display: none;}
 }
 @media (max-width: 850px) {
   .main_bunner {max-width: 100%;}

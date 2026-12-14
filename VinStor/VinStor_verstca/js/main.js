@@ -263,6 +263,8 @@ multi_select_elem.forEach(selectElem => {
   //  ===== field =============================================================
   field.addEventListener('input', () => {
     if (!field.classList.contains('input_val')) {
+      // input.readOnly = window.innerWidth <= 768;
+    if (window.innerWidth < 900) {field.readOnly = false;return;}
       const query = field.value.toLowerCase().trim();
       items.forEach(item => {
         const text = item.textContent.toLowerCase();
