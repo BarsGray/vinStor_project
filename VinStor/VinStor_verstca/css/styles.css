@@ -352,6 +352,7 @@ body {font-family: 'Onest';line-height: 1.4;}
 }
 .multi_select_input.active + .multi_select_list_wrap {visibility: visible;opacity: 1;height: fit-content;}
 .multi_select_list {max-height: 180px;overflow-y: auto;padding-right: 8px;height: 100%;}
+.multi_select_list_head {display: none;}
 li.select_input_clear,.multi_select_option {
   position: relative;
   cursor: pointer;
@@ -490,12 +491,12 @@ li.select_input_clear::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0;
+  top: 4px;
   color: inherit;
   width: 16px;
   height: 16px;
   border: 1px solid #C4CBD9;
-  border-radius: 8px;
+  border-radius: 6px;
   background: #fff;
   transition: all 0.2s ease;
 }
@@ -503,7 +504,7 @@ li.select_input_clear::before {
   content: "";
   position: absolute;
   left: 3px;
-  top: 3px;
+  top: 7px;
   width: 10px;
   height: 10px;
   background: url('../img/ok_multi_select_option.svg') center / contain no-repeat;
@@ -1321,20 +1322,30 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
     padding: 20px;
     box-shadow: 0px -5px 10px #0000001a;
     background-color: #fff;
-    z-index: 1;
+    z-index: 6;
   }
   .multi_select_elem_wrap, .multi_select_elem_grup {gap: 12px;}
+  .multi_select_list_wrap {
+    position: fixed;
+    top: 10px;
+  }
+  .multi_select_input.active + .multi_select_list_wrap {
+    height: calc(100dvh - 88px);
+  }
+  .multi_select_list {height: calc(100% - 58px);max-height: unset;}
   .filter_data {display: flex;}
-  .filter_head {
+  .multi_select_list_head,.filter_head {
     display: grid;
     grid-template-columns: repeat(3,1fr);
     padding-top: 20px;
     padding-bottom: 20px;
     align-items: center;
   }
-  .filter_title {justify-self: center;font-size: 16px;font-weight: 500;color: var(--text_color_main);line-height: 1;}
-  .filter_reset {justify-self: end;line-height: 1;font-size: 12px;color: var(--text_color_main);}
-  .filter_close {cursor: pointer;}
+  .multi_select_list_head {padding: 12px;}
+  .multi_select_list_title,.filter_title {justify-self: center;font-size: 16px;font-weight: 500;color: var(--text_color_main);line-height: 1;min-width: 100px;text-align: center;}
+  .multi_select_list_clear,.filter_reset {justify-self: end;line-height: 1;font-size: 12px;color: var(--text_color_main);cursor: pointer;}
+  .multi_select_list_close,.filter_close {cursor: pointer;}
+  .select_input_clear {display: none;}
 }
 @media (max-width: 850px) {
   .main_bunner {max-width: 100%;}

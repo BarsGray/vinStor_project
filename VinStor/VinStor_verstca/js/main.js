@@ -161,6 +161,31 @@ function closeMultiSelectList() {
   });
   document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
 }
+// сброс фильтра
+function filter_clear() {
+  multi_select_elem.forEach(selectElem => {
+    const inputBox = selectElem.querySelector('.multi_select_input');
+    const field = selectElem.querySelector('.select_input_field');
+    const items = selectElem.querySelectorAll('.multi_select_option');
+    const hiddenInput = selectElem.querySelector('input[type="hidden"]');
+    
+    selected = [];
+
+    hiddenInput.value = '';
+    field.value = '';
+    field.placeholder = '';
+
+    inputBox.classList.remove('full');
+
+    items.forEach(item => {
+      item.classList.remove('active');
+      item.hidden = false;
+    });
+  });
+}
+const filterReset = document.querySelector('.filter_reset');
+if(filterReset) filterReset.addEventListener('click', filter_clear);
+
 multi_select_elem.forEach(selectElem => {
   let selected = [];
   const inputBox = selectElem.querySelector('.multi_select_input');
@@ -170,7 +195,7 @@ multi_select_elem.forEach(selectElem => {
   // ===== click =============================================================
   selectElem.addEventListener('click', (e) => {
     // Очистка селекта
-    const clearBtn = e.target.closest('.select_input_clear');
+    const clearBtn = e.target.closest('.select_input_clear') || e.target.closest('.multi_select_list_clear') ? true : false;
     function optionsClear() {
       selected = [];
 
@@ -263,7 +288,7 @@ multi_select_elem.forEach(selectElem => {
 });
 // ===== click_outside =========================================================
 document.addEventListener('click', (e) => {
-  if (!e.target.closest('.multi_select_elem') || e.target.closest('.select_input_clear')) closeMultiSelectList();
+  if (!e.target.closest('.multi_select_elem') || e.target.closest('.select_input_clear') || e.target.closest('.multi_select_list_clear') || e.target.closest('.multi_select_list_close')) closeMultiSelectList();
 });
 // ===== filter_mobile =========================================================
 const filterOpenBtn = document.querySelector('.filter_open');
