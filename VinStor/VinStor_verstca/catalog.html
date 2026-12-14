@@ -54,90 +54,62 @@
         <div class="catalog_filter">
           <form class="filter_on_catalog">
 
-            <div class="condition">
-              <label class="condition_check active"><input type="radio" name="condition" value="all"><span>Все</span></label>
-              <label class="condition_check"><input type="radio" name="condition" value="new"><span>Новая</span></label>
-              <label class="condition_check"><input type="radio" name="condition" value="used"><span>С пробегом</span></label>
+            <div class="filter_cat_top">
+              <div class="condition">
+                <label class="condition_check active"><input type="radio" name="condition" value="all"><span>Все</span></label>
+                <label class="condition_check"><input type="radio" name="condition" value="new"><span>Новая</span></label>
+                <label class="condition_check"><input type="radio" name="condition" value="used"><span>С пробегом</span></label>
+              </div>
+              <div></div>
+              <div class="recycling">
+                <label class="recycling_check">
+                  <input type="checkbox" name="condition" value="recycling">
+                  <span class="recycling_text">
+                    <span class="recycling_top">Льготный утильсбор</span>
+                    <span class="recycling_bot">авто до 160 л.с.</span>
+                  </span>
+                </label>
+              </div>
             </div>
-            <div></div>
 
-            <div class="recycling">
-              <label class="recycling_check">
-                <input type="checkbox" name="condition" value="recycling">
-                <span class="recycling_text">
-                  <span class="recycling_top">Только с льготным утильсбором</span>
-                  <span class="recycling_bot">авто до 160 л.с. - экономия от 900 тыс. ₽</span>
-                </span>
-              </label>
-            </div>
-
-            <div class="multi_select_elem">
-              <div class="multi_select_input"><span class="select_input_name">Марка</span><input class="select_input_field" type="text"></div>
-              <div class="multi_select_list_wrap">
-                <ul class="multi_select_list">
-                  <li class="select_input_clear">Сбросить</li>
-                  <li class="multi_select_option" data-value="Mercedes-Benz">Mercedes-Benz</li>
-                  <li class="multi_select_option" data-value="Mercedes-Benq">Mercedes-Benq</li>
-                  <li class="multi_select_option" data-value="Mercedes-Benw">Mercedes-Benw</li>
-                  <li class="multi_select_option" data-value="BMW">BMW</li>
-                  <li class="multi_select_option" data-value="Audi">Audi</li>
-                  <li class="multi_select_option" data-value="Porsche">Porsche</li>
-                  <li class="multi_select_option" data-value="Dongfeng">Dongfeng</li>
-                </ul>
+            <div class="filter_cat_bot">
+              <div class="filter_head">
+                <div class="filter_back">X</div>
+                <p class="filter_title">Фильтры</p>
+                <div class="filter_reset">Сбросить</div>
               </div>
-              <input type="hidden" name="marka">
-            </div>
-            <div class="multi_select_elem">
-              <div class="multi_select_input"><span class="select_input_name">Модель</span><input class="select_input_field" type="text"></div>
-              <div class="multi_select_list_wrap">
-                <!-- <span class="select_input_clear">clear</span> -->
-                <ul class="multi_select_list">
-                  <li class="select_input_clear">Сбросить</li>
-                  <li class="multi_select_option" data-value="C-Class">C-Class</li>
-                  <li class="multi_select_option" data-value="E-Class">E-Class</li>
-                  <li class="multi_select_option" data-value="GLA-Class">GLA-Class</li>
-                  <li class="multi_select_option" data-value="GLE-Class">GLE-Class</li>
-                  <li class="multi_select_option" data-value="S-Class">S-Class</li>
-                </ul>
-              </div>
-              <input type="hidden" name="model">
-            </div>
-            <div class="multi_select_elem">
-              <div class="multi_select_input"><span class="select_input_name">Двигатель</span><input class="select_input_field" type="text"></div>
-              <div class="multi_select_list_wrap">
-                <ul class="multi_select_list">
-                  <li class="select_input_clear">Сбросить</li>
-                  <li class="multi_select_option" data-value="Бензин">Бензин</li>
-                  <li class="multi_select_option" data-value="Дизель">Дизель</li>
-                  <li class="multi_select_option" data-value="Электро">Электро</li>
-                  <li class="multi_select_option" data-value="Гибрид">Гибрид</li>
-                </ul>
-              </div>
-              <input type="hidden" name="engine">
-            </div>
-            <div class="multi_select_elem_grup">
-              <div class="multi_select_elem text_input">
-                <div class="multi_select_input"><span class="select_input_name">Объём от, л</span><input class="select_input_field input_val volume" type="text"><span class="select_input_clear"></span></div>
-                <input type="hidden" name="volume">
-              </div>
-              <div class="multi_select_elem text_input">
-                <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val volume" type="text"><span class="select_input_clear"></span></div>
-                <input type="hidden" name="volume">
-              </div>
-            </div>
-            <div class="multi_select_elem_grup">
-              <div class="multi_select_elem text_input">
-                <div class="multi_select_input"><span class="select_input_name">Цена от, ₽</span><input class="select_input_field input_val price" type="text"><span class="select_input_clear"></span></div>
-                <input type="hidden" name="price">
-              </div>
-              <div class="multi_select_elem text_input">
-                <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val price" type="text"><span class="select_input_clear"></span></div>
-                <input type="hidden" name="price">
-              </div>
-            </div>
-            <div class="multi_select_elem_wrap">
               <div class="multi_select_elem">
-                <div class="multi_select_input"><span class="select_input_name">Кузов</span><input class="select_input_field" type="text"></div>
+                <div class="multi_select_input"><span class="select_input_name">Марка</span><input class="select_input_field" type="text"></div>
+                <div class="multi_select_list_wrap">
+                  <ul class="multi_select_list">
+                    <li class="select_input_clear">Сбросить</li>
+                    <li class="multi_select_option" data-value="Mercedes-Benz">Mercedes-Benz</li>
+                    <li class="multi_select_option" data-value="Mercedes-Benq">Mercedes-Benq</li>
+                    <li class="multi_select_option" data-value="Mercedes-Benw">Mercedes-Benw</li>
+                    <li class="multi_select_option" data-value="BMW">BMW</li>
+                    <li class="multi_select_option" data-value="Audi">Audi</li>
+                    <li class="multi_select_option" data-value="Porsche">Porsche</li>
+                    <li class="multi_select_option" data-value="Dongfeng">Dongfeng</li>
+                  </ul>
+                </div>
+                <input type="hidden" name="marka">
+              </div>
+              <div class="multi_select_elem">
+                <div class="multi_select_input"><span class="select_input_name">Модель</span><input class="select_input_field" type="text"></div>
+                <div class="multi_select_list_wrap">
+                  <ul class="multi_select_list">
+                    <li class="select_input_clear">Сбросить</li>
+                    <li class="multi_select_option" data-value="C-Class">C-Class</li>
+                    <li class="multi_select_option" data-value="E-Class">E-Class</li>
+                    <li class="multi_select_option" data-value="GLA-Class">GLA-Class</li>
+                    <li class="multi_select_option" data-value="GLE-Class">GLE-Class</li>
+                    <li class="multi_select_option" data-value="S-Class">S-Class</li>
+                  </ul>
+                </div>
+                <input type="hidden" name="model">
+              </div>
+              <div class="multi_select_elem">
+                <div class="multi_select_input"><span class="select_input_name">Двигатель</span><input class="select_input_field" type="text"></div>
                 <div class="multi_select_list_wrap">
                   <ul class="multi_select_list">
                     <li class="select_input_clear">Сбросить</li>
@@ -147,68 +119,105 @@
                     <li class="multi_select_option" data-value="Гибрид">Гибрид</li>
                   </ul>
                 </div>
-                <input type="hidden" name="body">
+                <input type="hidden" name="engine">
               </div>
-              <div class="multi_select_elem">
-                <div class="multi_select_input"><span class="select_input_name">Коробка</span><input class="select_input_field" type="text"></div>
-                <div class="multi_select_list_wrap">
-                  <ul class="multi_select_list">
-                    <li class="select_input_clear">Сбросить</li>
-                    <li class="multi_select_option" data-value="Автомат">Автомат</li>
-                    <li class="multi_select_option" data-value="Механика">Механика</li>
-                    <li class="multi_select_option" data-value="Вариатор">Вариатор</li>
-                  </ul>
+              <div class="multi_select_elem_grup">
+                <div class="multi_select_elem text_input">
+                  <div class="multi_select_input"><span class="select_input_name">Объём от, л</span><input class="select_input_field input_val volume" type="text"><span class="select_input_clear"></span></div>
+                  <input type="hidden" name="volume">
                 </div>
-                <input type="hidden" name="transmission">
+                <div class="multi_select_elem text_input">
+                  <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val volume" type="text"><span class="select_input_clear"></span></div>
+                  <input type="hidden" name="volume">
+                </div>
+              </div>
+              <div class="multi_select_elem_grup">
+                <div class="multi_select_elem text_input">
+                  <div class="multi_select_input"><span class="select_input_name">Цена от, ₽</span><input class="select_input_field input_val price" type="text"><span class="select_input_clear"></span></div>
+                  <input type="hidden" name="price">
+                </div>
+                <div class="multi_select_elem text_input">
+                  <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val price" type="text"><span class="select_input_clear"></span></div>
+                  <input type="hidden" name="price">
+                </div>
+              </div>
+              <div class="multi_select_elem_wrap">
+                <div class="multi_select_elem">
+                  <div class="multi_select_input"><span class="select_input_name">Кузов</span><input class="select_input_field" type="text"></div>
+                  <div class="multi_select_list_wrap">
+                    <ul class="multi_select_list">
+                      <li class="select_input_clear">Сбросить</li>
+                      <li class="multi_select_option" data-value="Бензин">Бензин</li>
+                      <li class="multi_select_option" data-value="Дизель">Дизель</li>
+                      <li class="multi_select_option" data-value="Электро">Электро</li>
+                      <li class="multi_select_option" data-value="Гибрид">Гибрид</li>
+                    </ul>
+                  </div>
+                  <input type="hidden" name="body">
+                </div>
+                <div class="multi_select_elem">
+                  <div class="multi_select_input"><span class="select_input_name">Коробка</span><input class="select_input_field" type="text"></div>
+                  <div class="multi_select_list_wrap">
+                    <ul class="multi_select_list">
+                      <li class="select_input_clear">Сбросить</li>
+                      <li class="multi_select_option" data-value="Автомат">Автомат</li>
+                      <li class="multi_select_option" data-value="Механика">Механика</li>
+                      <li class="multi_select_option" data-value="Вариатор">Вариатор</li>
+                    </ul>
+                  </div>
+                  <input type="hidden" name="transmission">
+                </div>
+              </div>
+              <div class="multi_select_elem_grup">
+                <div class="multi_select_elem year">
+                  <div class="multi_select_input"><span class="select_input_name">Год <span>выпуска</span> от</span><input class="select_input_field" type="text"></div>
+                  <div class="multi_select_list_wrap">
+                    <ul class="multi_select_list">
+                      <li class="select_input_clear">Сбросить</li>
+                      <li class="multi_select_option" data-value="2011">2011</li>
+                      <li class="multi_select_option" data-value="2012">2012</li>
+                      <li class="multi_select_option" data-value="2013">2013</li>
+                      <li class="multi_select_option" data-value="2014">2014</li>
+                      <li class="multi_select_option" data-value="2015">2015</li>
+                      <li class="multi_select_option" data-value="2016">2016</li>
+                      <li class="multi_select_option" data-value="2017">2017</li>
+                      <li class="multi_select_option" data-value="2018">2018</li>
+                    </ul>
+                  </div>
+                  <input type="hidden" name="year">
+                </div>
+                <div class="multi_select_elem year">
+                  <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field" type="text"></div>
+                  <div class="multi_select_list_wrap">
+                    <ul class="multi_select_list">
+                      <li class="select_input_clear">Сбросить</li>
+                      <li class="multi_select_option" data-value="2011">2011</li>
+                      <li class="multi_select_option" data-value="2012">2012</li>
+                      <li class="multi_select_option" data-value="2013">2013</li>
+                      <li class="multi_select_option" data-value="2014">2014</li>
+                      <li class="multi_select_option" data-value="2015">2015</li>
+                      <li class="multi_select_option" data-value="2016">2016</li>
+                      <li class="multi_select_option" data-value="2017">2017</li>
+                      <li class="multi_select_option" data-value="2018">2018</li>
+                    </ul>
+                  </div>
+                  <input type="hidden" name="year">
+                </div>
+              </div>
+              <div class="multi_select_elem_grup">
+                <div class="multi_select_elem text_input">
+                  <div class="multi_select_input"><span class="select_input_name">Пробег от, км</span><input class="select_input_field input_val mileage" inputmode="numeric" type="text"><span class="select_input_clear"></span></div>
+                  <input type="hidden" name="mileage">
+                </div>
+                <div class="multi_select_elem text_input">
+                  <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val mileage" inputmode="numeric" type="text"><span class="select_input_clear"></span></div>
+                  <input type="hidden" name="mileage">
+                </div>
+              </div>
+              <div class="select_button_box">
+                <button class="select_button">Показать авто<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 10L14 14M6.66667 11.3333C4.08934 11.3333 2 9.244 2 6.66667C2 4.08934 4.08934 2 6.66667 2C9.244 2 11.3333 4.08934 11.3333 6.66667C11.3333 9.244 9.244 11.3333 6.66667 11.3333Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg></button>
               </div>
             </div>
-            <div class="multi_select_elem_grup">
-              <div class="multi_select_elem year">
-                <div class="multi_select_input"><span class="select_input_name">Год выпуска от</span><input class="select_input_field" type="text"></div>
-                <div class="multi_select_list_wrap">
-                  <ul class="multi_select_list">
-                    <li class="select_input_clear">Сбросить</li>
-                    <li class="multi_select_option" data-value="2011">2011</li>
-                    <li class="multi_select_option" data-value="2012">2012</li>
-                    <li class="multi_select_option" data-value="2013">2013</li>
-                    <li class="multi_select_option" data-value="2014">2014</li>
-                    <li class="multi_select_option" data-value="2015">2015</li>
-                    <li class="multi_select_option" data-value="2016">2016</li>
-                    <li class="multi_select_option" data-value="2017">2017</li>
-                    <li class="multi_select_option" data-value="2018">2018</li>
-                  </ul>
-                </div>
-                <input type="hidden" name="year">
-              </div>
-              <div class="multi_select_elem year">
-                <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field" type="text"></div>
-                <div class="multi_select_list_wrap">
-                  <ul class="multi_select_list">
-                    <li class="select_input_clear">Сбросить</li>
-                    <li class="multi_select_option" data-value="2011">2011</li>
-                    <li class="multi_select_option" data-value="2012">2012</li>
-                    <li class="multi_select_option" data-value="2013">2013</li>
-                    <li class="multi_select_option" data-value="2014">2014</li>
-                    <li class="multi_select_option" data-value="2015">2015</li>
-                    <li class="multi_select_option" data-value="2016">2016</li>
-                    <li class="multi_select_option" data-value="2017">2017</li>
-                    <li class="multi_select_option" data-value="2018">2018</li>
-                  </ul>
-                </div>
-                <input type="hidden" name="year">
-              </div>
-            </div>
-            <div class="multi_select_elem_grup">
-              <div class="multi_select_elem text_input">
-                <div class="multi_select_input"><span class="select_input_name">Пробег от, км</span><input class="select_input_field input_val mileage" inputmode="numeric" type="text"><span class="select_input_clear"></span></div>
-                <input type="hidden" name="mileage">
-              </div>
-              <div class="multi_select_elem text_input">
-                <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val mileage" inputmode="numeric" type="text"><span class="select_input_clear"></span></div>
-                <input type="hidden" name="mileage">
-              </div>
-            </div>
-            <button class="select_button">Показать авто<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 10L14 14M6.66667 11.3333C4.08934 11.3333 2 9.244 2 6.66667C2 4.08934 4.08934 2 6.66667 2C9.244 2 11.3333 4.08934 11.3333 6.66667C11.3333 9.244 9.244 11.3333 6.66667 11.3333Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg></button>
           </form>
         </div>
         

@@ -264,7 +264,7 @@ body {font-family: 'Onest';line-height: 1.4;}
 }
 /* =============================================== on-main-filter ====================================================== */
 .section_filter_on_main {position: relative;z-index: 3;}
-.multi_select_elem {position: relative;}
+.multi_select_elem {position: relative;height: fit-content;width: 100%;}
 .multi_select_input {
   border: 1px solid #C4CBD9;
   color: var(--text_color_main);
@@ -335,6 +335,7 @@ body {font-family: 'Onest';line-height: 1.4;}
   border: 2px solid var(--akcent_color);
   transition: color var(--transition_02s),background-color var(--transition_02s);
   white-space: nowrap;
+  width: 100%;
 }
 .select_button path {transition: stroke var(--transition_02s);}
 .multi_select_list_wrap {
@@ -348,11 +349,12 @@ body {font-family: 'Onest';line-height: 1.4;}
   background-color: #fff;
   opacity: 0;
   visibility: hidden;
-  transition: all var(--transition_02s);
+  transition: visible var(--transition_02s), opacity var(--transition_02s);
   z-index: 3;
+  height: 0;
 }
-.multi_select_input.active + .multi_select_list_wrap {visibility: visible;opacity: 1;}
-.multi_select_list {max-height: 180px;overflow-y: auto;padding-right: 8px;}
+.multi_select_input.active + .multi_select_list_wrap {visibility: visible;opacity: 1;height: fit-content;}
+.multi_select_list {max-height: 180px;overflow-y: auto;padding-right: 8px;height: 100%;}
 li.select_input_clear,.multi_select_option {
   position: relative;
   cursor: pointer;
@@ -412,11 +414,26 @@ li.select_input_clear::before {
 }
 /* =============================================== on-catalog-filter ====================================================== */
 .filter_on_catalog {
+  display: flex;
+  flex-direction: column;
+  column-gap: 30px;
+  row-gap: 20px;
+}
+.filter_cat_top {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  column-gap: 30px;
+}
+.filter_cat_bot {
   display: grid;
   grid-template-columns: repeat(3,1fr);
   column-gap: 30px;
   row-gap: 20px;
 }
+.filter_head {
+  display: none;
+}
+
 .multi_select_elem_wrap,
 .multi_select_elem_grup {
   display: flex;
@@ -444,6 +461,8 @@ li.select_input_clear::before {
   justify-content: space-between;
   padding: 6px;
   width: 100%;
+  height: fit-content;
+  align-self: flex-end;
 }
 .condition input {display: none;width: 0;height: 0;visibility: hidden;}
 .condition_check {
@@ -452,6 +471,7 @@ li.select_input_clear::before {
   color: var(--text_color_main);
   border-radius: 12px;
   transition: background-color var(--transition_02s);
+  white-space: nowrap;
 }
 .condition_check:hover,
 .condition_check.active {
@@ -1015,7 +1035,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
 }
 .accordion_item.active .accordion_item_text {opacity: 1;}
 /* =============================================== catalog_treidin ================================================== */
-.catalog_template {display: grid;grid-template-columns: 1fr 330px;gap: 30px;}
+.catalog_template {display: grid;grid-template-columns: 1fr 330px;row-gap: 60px;column-gap: 30px;}
 .catalog_treidin {
   border-radius: 20px;
   overflow: hidden;
@@ -1209,6 +1229,9 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
 }
 @media (max-width: 1350px) {
   .form_box form {min-width: 408px;}
+  .catalog_template {grid-template-columns: 1fr;}
+  .catalog_treidin {display: none;}
+  .catalog_form {display: none;}
 }
 @media (max-width: 1210px) {
   .footer_copy_inner {display: grid;grid-template-columns: repeat(2,1fr);}
@@ -1274,8 +1297,12 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .prod_desc_nav_item {font-size: 18px;}
   .buy_on {--buy_on_padding: 20px;}
   .buy_on_text {font-size: 16px;}
-  
   .prod_params_box {column-gap: 12px;}
+  .condition {gap: 7px;}
+  .catalog_cars,.filter_cat_top,.filter_cat_bot {column-gap: 12px;}
+  .multi_select_elem_wrap {gap: 20px;}
+  .catalog_cars {row-gap: 30px;}
+  
   .section_form .action_title {font-size: 30px;}
   .section_form .action_text {font-size: 18px;}
   .section_form {margin: 80px 0;}
@@ -1294,6 +1321,50 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .section_accordion .container {
     grid-template-columns: minmax(308px, 450fr) minmax(0, 929fr);
   }
+
+  .filter_cat_bot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - 88px);
+    overflow: auto;
+    padding: var(--container_padding);
+    background-color: #fff;
+    z-index: 9;
+    grid-template-columns: 1fr;
+    align-content: start;
+    align-items: start;
+    display: none;
+  }
+  .filter_cat_bot.active {
+    display: grid;
+  }
+  .multi_select_elem_wrap {
+    flex-direction: column;
+    order: 1;
+  }
+  .select_button_box {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    padding: 20px;
+    box-shadow: 0px -5px 10px #0000001a;
+    background-color: #fff;
+    z-index: 1;
+  }
+  .multi_select_elem_wrap, .multi_select_elem_grup {gap: 12px;}
+  .filter_head {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  .filter_title {justify-self: center;}
+  .filter_reset {justify-self: end;}
 }
 @media (max-width: 850px) {
   .main_bunner {max-width: 100%;}
@@ -1422,6 +1493,9 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .guarantees_title {margin-bottom: 20px;}
   .accordion_item {padding: 20px;border-radius: 20px;}
   .buy_on_img {flex: 1 1 280px;}
+  .catalog_cars {
+    grid-template-columns: repeat(2,1fr);
+  }
   .footer {margin-top: 160px;}
   .footer_copy_inner {padding-bottom: 30px;padding-top: 30px;}
   .footer_top_inner {padding-top: 20px;padding-bottom: 30px;}
@@ -1429,6 +1503,9 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .footer {border-radius: 20px 20px 0 0;}
 }
 @media (max-width: 610px) {
+  .recycling {
+    display: none;
+  }
   :root {
     --container_padding: 13px;
   }
@@ -1500,6 +1577,15 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
     height: 197px;
   }
   .tg_preview_img {background: url('../img/png-car-vehicle-road-white-background_1_480.png') left bottom / contain no-repeat;}
+  .catalog_cars {
+    grid-template-columns: 1fr;
+  }
+  .select_input_name span {
+    display: none;
+  }
+  .filter_cat_top {
+    grid-template-columns: 1fr;
+  }
   .footer_copy_inner {grid-template-columns: 1fr;}
   .footer_copy_dev {margin-left: unset;}
 }
