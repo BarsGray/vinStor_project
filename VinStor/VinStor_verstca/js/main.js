@@ -1,3 +1,4 @@
+function scrollNane() {document.querySelector('body').classList.toggle('scroll-nane');}
 // ===================================== Swiper =====================================
 const bunner_slider = new Swiper('.bunner_slider', {
   loop:true,
@@ -121,7 +122,7 @@ document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
   // const overlay = document.querySelector('.overlay');
 
   function openMenu() {
-    document.querySelector('body').classList.toggle('scroll-nane');
+    scrollNane();
 
     menuButton.classList.toggle('menu_btn--active');
     svgMenuButton.classList.toggle('active');
@@ -264,6 +265,16 @@ multi_select_elem.forEach(selectElem => {
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.multi_select_elem') || e.target.closest('.select_input_clear')) closeMultiSelectList();
 });
+// ===== filter_mobile =========================================================
+const filterOpenBtn = document.querySelector('.filter_open');
+const filterCatBot = document.querySelector('.filter_cat_bot');
+const filterClose = document.querySelector('.filter_close');
+
+if(filterOpenBtn) {
+  filterOpenBtn.addEventListener('click', (e) => {filterCatBot.classList.add('active');scrollNane();});
+  filterClose.addEventListener('click', (e) => {filterCatBot.classList.remove('active');scrollNane();});
+}
+
 // function setFilter(name, value) {
 //   const input = document.querySelector(
 //     `.rb-programms__form input[name="${name}"]`
