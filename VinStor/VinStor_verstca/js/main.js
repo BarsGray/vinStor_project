@@ -190,6 +190,7 @@ multi_select_elem.forEach(selectElem => {
   let selected = [];
   const inputBox = selectElem.querySelector('.multi_select_input');
   const field = selectElem.querySelector('.select_input_field');
+  const fieldMob = selectElem.querySelector('.select_input_field_mob');
   const items = selectElem.querySelectorAll('.multi_select_option');
   const hiddenInput = selectElem.querySelector('input[type="hidden"]');
   // ===== click =============================================================
@@ -217,7 +218,6 @@ multi_select_elem.forEach(selectElem => {
     const clickedInputBox = e.target.closest('.multi_select_input');
     if (clickedInputBox) {
       const input = clickedInputBox.querySelector('.select_input_field');
-
       const isActive = clickedInputBox.classList.contains('active');
 
       closeMultiSelectList();
@@ -260,32 +260,53 @@ multi_select_elem.forEach(selectElem => {
     }
 
   });
-  //  ===== field =============================================================
-  field.addEventListener('input', () => {
-    if (!field.classList.contains('input_val')) {
-      // input.readOnly = window.innerWidth <= 768;
-    if (window.innerWidth < 900) {field.readOnly = false;return;}
-      const query = field.value.toLowerCase().trim();
+  // ===== field =============================================================
+  // // Обработка ввода
+  function handleFieldInput(activeField) {
+    if (!activeField) return;
+    if (!activeField.classList.contains('input_val')) {
+      if (window.innerWidth < 900) {
+        if (!activeField.classList.contains('select_input_field_mob')) {activeField.readOnly = false;return;}
+
+        const query = activeField.value.toLowerCase().trim();
+        items.forEach(item => {
+          const text = item.textContent.toLowerCase();
+          item.hidden = !text.includes(query);
+        });
+        return;
+      }
+      const query = activeField.value.toLowerCase().trim();
       items.forEach(item => {
         const text = item.textContent.toLowerCase();
-        item.hidden = !text.includes(query); // true или false
+        item.hidden = !text.includes(query);
       });
     } else {
-      field.value = field.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-      hiddenInput.value = field.value.replace(/\D/g, '');
+      activeField.value = activeField.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      hiddenInput.value = activeField.value.replace(/\D/g, '');
     }
-  });
-  field.addEventListener('blur', () => {
-    const isInputVal = field.classList.contains('input_val');
-    if (isInputVal && field.classList.contains('price') && hiddenInput.value) {field.value += ' ₽';}
-    if (isInputVal && field.classList.contains('mileage') && hiddenInput.value) {field.value += ' км';}
-    if (isInputVal && field.classList.contains('volume') && hiddenInput.value) {field.value += ' л';}
-  });
-  field.addEventListener('focus', () => {
-    const isInputVal = field.classList.contains('input_val');
-    if (isInputVal && field.classList.contains('price')) {field.value = field.value.replace(/\s₽$/, '');}
-    if (isInputVal && field.classList.contains('mileage')) {field.value = field.value.replace(/\sкм$/, '');}
-    if (isInputVal && field.classList.contains('volume')) {field.value = field.value.replace(/\sл$/, '');}
+  }
+  // Обработка blur
+  function handleFieldBlur(activeField) {
+    if (!activeField) return;
+    const isInputVal = activeField.classList.contains('input_val');
+    if (isInputVal && activeField.classList.contains('price') && hiddenInput.value) {activeField.value += ' ₽';}
+    if (isInputVal && activeField.classList.contains('mileage') && hiddenInput.value) {activeField.value += ' км';}
+    if (isInputVal && activeField.classList.contains('volume') && hiddenInput.value) {activeField.value += ' л';}
+  }
+  // Обработка focus
+  function handleFieldFocus(activeField) {
+    if (!activeField) return;
+    const isInputVal = activeField.classList.contains('input_val');
+    if (isInputVal && activeField.classList.contains('price')) {activeField.value = activeField.value.replace(/\s₽$/, '');}
+    if (isInputVal && activeField.classList.contains('mileage')) {activeField.value = activeField.value.replace(/\sкм$/, '');}
+    if (isInputVal && activeField.classList.contains('volume')) {activeField.value = activeField.value.replace(/\sл$/, '');}
+  }
+  // Подключаем обработчики к обоим полям
+  [field, fieldMob].forEach(input => {
+    if (!input) return;
+    input.addEventListener('input', () => handleFieldInput(input));
+    input.addEventListener('blur', () => handleFieldBlur(input));
+    input.addEventListener('focus', () => handleFieldFocus(input));
   });
 });
 // ===== click_outside =========================================================
