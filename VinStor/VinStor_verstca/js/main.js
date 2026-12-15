@@ -157,6 +157,7 @@ function updateFilterCount() {
   let inputNames = [];
   inputsHidden.forEach(e => { if (e.value && !inputNames.includes(e.name)) inputNames.push(e.name); });
   const i = inputNames.length;
+  filterCount.parentElement.classList.toggle('active', i > 0);
   filterCount.style.display = i ? 'flex' : 'none';
   filterCount.textContent = i;
 }
@@ -165,16 +166,12 @@ function closeMultiSelectList() {
   multiSelectInput.forEach(inputBox => {
     inputBox.classList.remove('active');
     const input = inputBox.querySelector('.select_input_field');
-    input.blur();
+    if (!input) return;
     if (input.classList.contains('input_val') && input.value) {inputBox.classList.add('full'); return;}
     input.value = '';
   });
   document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
-  const inputMobList = document.querySelectorAll('.select_input_field_mob');
-  inputMobList.forEach(inputMob => {
-    inputMob.blur();
-    inputMob.value = '';
-  });
+  document.querySelectorAll('.select_input_field_mob').forEach(inputMob => {inputMob.value = '';});
   updateFilterCount();
 }
 // сброс фильтра

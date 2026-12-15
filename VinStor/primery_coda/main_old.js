@@ -161,6 +161,22 @@ function closeMultiSelectList() {
   });
   document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
 }
+// function closeMultiSelectList() {
+//   multiSelectInput.forEach(inputBox => {
+//     inputBox.classList.remove('active');
+//     const input = inputBox.querySelector('.select_input_field');
+//     // input.blur();
+//     if (input.classList.contains('input_val') && input.value) {inputBox.classList.add('full'); return;}
+//     input.value = '';
+//   });
+//   document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
+//   const inputMobList = document.querySelectorAll('.select_input_field_mob');
+//   inputMobList.forEach(inputMob => {
+//     // inputMob.blur();
+//     inputMob.value = '';
+//   });
+//   updateFilterCount();
+// }
 // сброс фильтра
 function filter_clear() {
   multi_select_elem.forEach(selectElem => {
