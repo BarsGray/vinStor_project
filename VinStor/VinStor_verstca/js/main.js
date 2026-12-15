@@ -154,10 +154,11 @@ const multiSelectElem = document.querySelectorAll('.multi_select_elem');
 const inputsHidden = document.querySelectorAll('.multi_select_elem input[type="hidden"]');
 const filterCount = document.querySelector('.filter_count');
 function updateFilterCount() {
-  let i = 0;
-  inputsHidden.forEach(e => {if (e.value) i++;});
-  if (i === 0) {filterCount.style.display = 'none';}
-  else {filterCount.style.display = 'flex'; filterCount.textContent = i;}
+  let inputNames = [];
+  inputsHidden.forEach(e => { if (e.value && !inputNames.includes(e.name)) inputNames.push(e.name); });
+  const i = inputNames.length;
+  filterCount.style.display = i ? 'flex' : 'none';
+  filterCount.textContent = i;
 }
 // Закрытие всех селектов
 function closeMultiSelectList() {
