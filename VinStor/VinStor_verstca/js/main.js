@@ -149,7 +149,16 @@ document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
 //  filter
 // ================================================================================
 const multiSelectInput = document.querySelectorAll('.multi_select_input');
-const multi_select_elem = document.querySelectorAll('.multi_select_elem');
+const multiSelectElem = document.querySelectorAll('.multi_select_elem');
+// Обновление колличества филшьтров на кнопке Фильтры
+const inputsHidden = document.querySelectorAll('.multi_select_elem input[type="hidden"]');
+const filterCount = document.querySelector('.filter_count');
+function updateFilterCount() {
+  let i = 0;
+  inputsHidden.forEach(e => {if (e.value) i++;});
+  if (i === 0) {filterCount.style.display = 'none';}
+  else {filterCount.style.display = 'flex'; filterCount.textContent = i;}
+}
 // Закрытие всех селектов
 function closeMultiSelectList() {
   multiSelectInput.forEach(inputBox => {
@@ -160,10 +169,16 @@ function closeMultiSelectList() {
     input.value = '';
   });
   document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
+  const inputMobList = document.querySelectorAll('.select_input_field_mob');
+  inputMobList.forEach(inputMob => {
+    inputMob.blur();
+    inputMob.value = '';
+  });
+  updateFilterCount();
 }
 // сброс фильтра
 function filter_clear() {
-  multi_select_elem.forEach(selectElem => {
+  multiSelectElem.forEach(selectElem => {
     const inputBox = selectElem.querySelector('.multi_select_input');
     const field = selectElem.querySelector('.select_input_field');
     const items = selectElem.querySelectorAll('.multi_select_option');
@@ -186,7 +201,7 @@ function filter_clear() {
 const filterReset = document.querySelector('.filter_reset');
 if(filterReset) filterReset.addEventListener('click', filter_clear);
 
-multi_select_elem.forEach(selectElem => {
+multiSelectElem.forEach(selectElem => {
   let selected = [];
   const inputBox = selectElem.querySelector('.multi_select_input');
   const field = selectElem.querySelector('.select_input_field');
@@ -208,7 +223,8 @@ multi_select_elem.forEach(selectElem => {
 
       items.forEach(item => {
         item.classList.remove('active');
-        item.hidden = false;
+        const isItemYear = (item.closest('.year')) ? true : false;
+        if (!isItemYear) item.hidden = false;
       });
 
       return;
@@ -258,16 +274,15 @@ multi_select_elem.forEach(selectElem => {
 
       field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => value.length > sliceChers ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
     }
-
   });
   // ===== field =============================================================
   // // Обработка ввода
   function handleFieldInput(activeField) {
     if (!activeField) return;
     if (!activeField.classList.contains('input_val')) {
+      if (activeField.closest('.year')) activeField.value = activeField.value.replace(/\D/g, '');
       if (window.innerWidth < 900) {
         if (!activeField.classList.contains('select_input_field_mob')) {activeField.readOnly = false;return;}
-
         const query = activeField.value.toLowerCase().trim();
         items.forEach(item => {
           const text = item.textContent.toLowerCase();

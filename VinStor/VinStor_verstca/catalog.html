@@ -63,7 +63,25 @@
                 <input type="radio" name="condition" value="used" id="used">
                 <label class="condition_check" for="used">С пробегом</label>
               </div>
-              <div class="other_elem"></div>
+              <ul class="filter_data">
+                <li class="filter_data_item filter_open">Фильтры<span class="filter_count"></span></li>
+                <li class="filter_data_item filter_data_marka">Марка</li>
+                <li class="filter_data_item filter_data_model">Модель</li>
+                <li class="filter_data_item filter_data_model">Двигатель</li>
+                <li class="filter_data_item filter_data_model">Цена</li>
+                <li class="filter_data_item filter_data_model">Год выпуска</li>
+                <li class="filter_data_item filter_data_model">Пробег</li>
+                <li class="filter_data_item filter_data_model">Коробка</li>
+                <li class="filter_data_item filter_data_model">Кузов</li>
+              </ul>
+            </div>
+
+            <div class="filter_cat_bot">
+              <div class="filter_head">
+                <div class="filter_close"></div>
+                <p class="filter_title">Фильтры</p>
+                <div class="filter_reset">Сбросить</div>
+              </div>
               <div class="recycling">
                 <label class="recycling_check">
                   <input type="checkbox" name="condition" value="recycling">
@@ -73,27 +91,14 @@
                   </span>
                 </label>
               </div>
-              <ul class="filter_data">
-                <li class="filter_data_item filter_open">Фильтры</li>
-                <li class="filter_data_item filter_data_marka">Марка</li>
-                <li class="filter_data_item filter_data_model">Модель</li>
-              </ul>
-            </div>
-
-            <div class="filter_cat_bot">
-              <div class="filter_head">
-                <div class="filter_close">X</div>
-                <p class="filter_title">Фильтры</p>
-                <div class="filter_reset">Сбросить</div>
-              </div>
               <div class="multi_select_elem">
                 <div class="multi_select_input"><span class="select_input_name">Марка</span><input class="select_input_field" type="text"></div>
                 <div class="multi_select_list_wrap">
                   <div class="multi_select_list_head">
-                    <div class="multi_select_list_close">X</div>
+                    <div class="multi_select_list_close"></div>
                     <p class="multi_select_list_title">Марка</p>
                     <div class="multi_select_list_clear">Сбросить</div>
-                    <input class="select_input_field_mob" type="text">
+                    <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
                   </div>
                   <ul class="multi_select_list">
                     <li class="select_input_clear">Сбросить</li>
@@ -112,9 +117,10 @@
                 <div class="multi_select_input"><span class="select_input_name">Модель</span><input class="select_input_field" type="text"></div>
                 <div class="multi_select_list_wrap">
                   <div class="multi_select_list_head">
-                    <div class="multi_select_list_close">X</div>
+                    <div class="multi_select_list_close"></div>
                     <p class="multi_select_list_title">Модель</p>
                     <div class="multi_select_list_clear">Сбросить</div>
+                    <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
                   </div>
                   <ul class="multi_select_list">
                     <li class="select_input_clear">Сбросить</li>
@@ -131,9 +137,10 @@
                 <div class="multi_select_input"><span class="select_input_name">Двигатель</span><input class="select_input_field" type="text"></div>
                 <div class="multi_select_list_wrap">
                   <div class="multi_select_list_head">
-                    <div class="multi_select_list_close">X</div>
+                    <div class="multi_select_list_close"></div>
                     <p class="multi_select_list_title">Двигатель</p>
                     <div class="multi_select_list_clear">Сбросить</div>
+                    <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
                   </div>
                   <ul class="multi_select_list">
                     <li class="select_input_clear">Сбросить</li>
@@ -170,9 +177,10 @@
                   <div class="multi_select_input"><span class="select_input_name">Кузов</span><input class="select_input_field" type="text"></div>
                   <div class="multi_select_list_wrap">
                     <div class="multi_select_list_head">
-                      <div class="multi_select_list_close">X</div>
+                      <div class="multi_select_list_close"></div>
                       <p class="multi_select_list_title">Кузов</p>
                       <div class="multi_select_list_clear">Сбросить</div>
+                      <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
                     </div>
                     <ul class="multi_select_list">
                       <li class="select_input_clear">Сбросить</li>
@@ -188,9 +196,10 @@
                   <div class="multi_select_input"><span class="select_input_name">Коробка</span><input class="select_input_field" type="text"></div>
                   <div class="multi_select_list_wrap">
                     <div class="multi_select_list_head">
-                      <div class="multi_select_list_close">X</div>
+                      <div class="multi_select_list_close"></div>
                       <p class="multi_select_list_title">Коробка</p>
                       <div class="multi_select_list_clear">Сбросить</div>
+                      <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
                     </div>
                     <ul class="multi_select_list">
                       <li class="select_input_clear">Сбросить</li>
@@ -207,9 +216,10 @@
                   <div class="multi_select_input"><span class="select_input_name">Год <span>выпуска</span> от</span><input class="select_input_field" type="text"></div>
                   <div class="multi_select_list_wrap">
                     <div class="multi_select_list_head">
-                      <div class="multi_select_list_close">X</div>
+                      <div class="multi_select_list_close"></div>
                       <p class="multi_select_list_title">Год от</p>
                       <div class="multi_select_list_clear">Сбросить</div>
+                      <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
                     </div>
                     <ul class="multi_select_list">
                       <li class="select_input_clear">Сбросить</li>
@@ -229,9 +239,10 @@
                   <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field" type="text"></div>
                   <div class="multi_select_list_wrap">
                     <div class="multi_select_list_head">
-                      <div class="multi_select_list_close">X</div>
+                      <div class="multi_select_list_close"></div>
                       <p class="multi_select_list_title">Год до</p>
                       <div class="multi_select_list_clear">Сбросить</div>
+                      <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
                     </div>
                     <ul class="multi_select_list">
                       <li class="select_input_clear">Сбросить</li>

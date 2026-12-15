@@ -288,6 +288,28 @@ body {font-family: 'Onest';line-height: 1.4;}
   line-height: 1;
   transition: all var(--transition_02s);
 }
+.select_input_field_mob {
+  width: 100%;
+  background-color: #FBFBFB;
+  border-radius: 16px;
+  border: 1px solid #C4CBD9;
+  padding: 14px 16px 14px 40px;
+  font-size: var(--text_size_small);
+  color: var(--text_color_main);
+}
+.input_field_mob_wrap {grid-column: span 3;position: relative;}
+.select_input_field_mob::placeholder {color: var(--text_color_main);font-size: var(--text_size_small);}
+form input[type="text"].select_input_field_mob:focus {border-color: #C4CBD9;}
+.input_field_mob_wrap::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 16px;
+  background: url('../img/search_icon.svg') center / contain no-repeat;
+}
 .multi_select_input.full input,.multi_select_input.active input {visibility: visible;}
 .multi_select_input.full .select_input_name,.multi_select_input.active .select_input_name {top: 8px;font-size: 12px;color: #888888;}
 .multi_select_input.full,.multi_select_input.full input {background-color: #E1E9F0;border-color: #E1E9F0;}
@@ -412,6 +434,7 @@ li.select_input_clear::before {
 }
 /* =============================================== on-catalog-filter ====================================================== */
 .filter_on_catalog {
+  position: relative;
   display: flex;
   flex-direction: column;
   column-gap: 30px;
@@ -438,16 +461,43 @@ li.select_input_clear::before {
   overflow-x: auto;
   scrollbar-width: none;
   display: none;
+  margin: 0 calc(var(--container_padding) * -1);
+  padding: 0 var(--container_padding);
 }
 .filter_data::-webkit-scrollbar {display: none;}
 .filter_data_item {
-  padding: 12px 15px;
+  padding: 13px 16px;
   border-radius: 16px;
   border: 1px solid #C4CBD9;
   background-color: #FBFBFB;
   font-size: var(--text_size_small);
   color: var(--text_color_main);
   cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.filter_open::before {
+  content: "";
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  background: url('../img/filter_icon.png') center / contain no-repeat;
+}
+.filter_count {
+  width: 20px;
+  height: 20px;
+  border-radius: 8px;
+  background-color: #FE2E2E;
+  color: #fff;
+  padding: 3px;
+  line-height: 1;
+  font-size: 12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
 }
 .multi_select_elem_wrap,.multi_select_elem_grup {display: flex;gap: 2px;justify-content: space-between;}
 .multi_select_elem_wrap {gap: 30px;}
@@ -473,6 +523,7 @@ li.select_input_clear::before {
   width: 100%;
   height: fit-content;
   align-self: flex-end;
+  z-index: 1;
 }
 .condition input {display: none;width: 0;height: 0;visibility: hidden;}
 .condition_check {
@@ -484,7 +535,8 @@ li.select_input_clear::before {
   white-space: nowrap;
 }
 .condition input:checked + .condition_check {background-color: #fff;box-shadow: 0px 4px 12px #215fdb14;}
-.recycling_check {padding-left: 24px;position: relative;display: block;}
+.recycling {position: absolute;top: 0;width: 100%;display: grid;grid-template-columns: repeat(3,1fr);column-gap: 30px;}
+.recycling_check {padding-left: 24px;position: relative;display: block;grid-column: 3;}
 .recycling input {position: absolute;z-index: -1;opacity: 0;width: 0;height: 0;}
 .recycling_text::after,.recycling_text::before {content: '';position: absolute;top: 0;left: 0;}
 .recycling_text::before {
@@ -1276,7 +1328,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .buy_on_text {font-size: 16px;}
   .prod_params_box {column-gap: 12px;}
   .condition {gap: 7px;}
-  .catalog_cars,.filter_cat_top,.filter_cat_bot {column-gap: 12px;}
+  .catalog_cars,.filter_cat_top,.filter_cat_bot,.recycling {column-gap: 12px;}
   .multi_select_elem_wrap {gap: 20px;}
   .catalog_cars {row-gap: 30px;}
   .section_form .action_title {font-size: 30px;}
@@ -1310,6 +1362,8 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
     align-items: start;
     display: none;
   }
+  .recycling {position: static;}
+  .recycling_check {grid-column: 1;}
   .filter_cat_bot.active {display: grid;}
   .multi_select_elem_wrap {flex-direction: column;order: 1;}
   .select_button_box {
@@ -1328,13 +1382,25 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .multi_select_list_wrap {
     position: fixed;
     top: 100%;
-    transition: all var(--transition_02s);
+    transition: all var(--transition_03s);
+    padding-top: 28px;
+  }
+  .multi_select_list_wrap::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    border-radius: 4px;
+    background-color: #0055FF;
+    transform: translateX(-50%);
   }
   .multi_select_input.active + .multi_select_list_wrap {
     height: calc(100dvh - 88px);
     top: 10px;
   }
-  .multi_select_list {height: calc(100% - 58px);max-height: unset;}
+  .multi_select_list {height: calc(100% - 148px);max-height: unset;}
   .filter_data {display: flex;}
   .multi_select_list_head,.filter_head {
     display: grid;
@@ -1342,11 +1408,18 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
     padding-top: 20px;
     padding-bottom: 20px;
     align-items: center;
+    row-gap: 24px;
   }
-  .multi_select_list_head {padding: 12px;}
+  .multi_select_list_head {padding: 12px 12px 36px 12px;}
   .multi_select_list_title,.filter_title {justify-self: center;font-size: 16px;font-weight: 500;color: var(--text_color_main);line-height: 1;min-width: 100px;text-align: center;}
   .multi_select_list_clear,.filter_reset {justify-self: end;line-height: 1;font-size: 12px;color: var(--text_color_main);cursor: pointer;}
-  .multi_select_list_close,.filter_close {cursor: pointer;}
+  .multi_select_list_close,
+  .filter_close {
+    cursor: pointer;
+    width: 100%;
+    height: 16px;
+    background: url('../img/filter_back.svg') left center / contain no-repeat;
+  }
   li.select_input_clear {display: none;}
 }
 @media (max-width: 850px) {
@@ -1484,7 +1557,6 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .footer {border-radius: 20px 20px 0 0;}
 }
 @media (max-width: 610px) {
-  .other_elem,.recycling {display: none;}
   :root {
     --container_padding: 13px;
   }
