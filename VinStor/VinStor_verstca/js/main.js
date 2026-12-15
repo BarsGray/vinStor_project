@@ -167,7 +167,8 @@ function closeMultiSelectList() {
     inputBox.classList.remove('active');
     const input = inputBox.querySelector('.select_input_field');
     if (!input) return;
-    if (input.classList.contains('input_val') && input.value) {inputBox.classList.add('full'); return;}
+    if (input.classList.contains('input_val')) {inputBox.classList.toggle('full', !!input.value.trim());return;}
+    else
     input.value = '';
   });
   document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
@@ -280,7 +281,7 @@ multiSelectElem.forEach(selectElem => {
     if (!activeField.classList.contains('input_val')) {
       if (activeField.closest('.year')) activeField.value = activeField.value.replace(/\D/g, '');
       if (window.innerWidth < 900) {
-        if (!activeField.classList.contains('select_input_field_mob')) {activeField.readOnly = false;return;}
+        if (!activeField.classList.contains('select_input_field_mob')) {activeField.readOnly = false; return;}
         const query = activeField.value.toLowerCase().trim();
         items.forEach(item => {
           const text = item.textContent.toLowerCase();
@@ -314,7 +315,7 @@ multiSelectElem.forEach(selectElem => {
     if (isInputVal && activeField.classList.contains('mileage')) {activeField.value = activeField.value.replace(/\sкм$/, '');}
     if (isInputVal && activeField.classList.contains('volume')) {activeField.value = activeField.value.replace(/\sл$/, '');}
   }
-  // Подключаем обработчики к обоим полям
+  // Подключаем обработчики к полям
   [field, fieldMob].forEach(input => {
     if (!input) return;
     input.addEventListener('input', () => handleFieldInput(input));
