@@ -168,7 +168,6 @@ function closeMultiSelectList() {
     const input = inputBox.querySelector('.select_input_field');
     if (!input) return;
     if (input.classList.contains('input_val')) {inputBox.classList.toggle('full', !!input.value.trim());return;}
-    else
     input.value = '';
   });
   document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
