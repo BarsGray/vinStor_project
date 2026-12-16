@@ -156,7 +156,7 @@ const filterCount = document.querySelector('.filter_count');
 const inputTypeNames = {marka:'Марка',model:'Модель',engine:'Двигатель',volume:'Объём',price:'Цена',year:'Год выпуска',mileage:'Пробег',transmission:'Коробка',body:'Кузов',}
 function updateFilterCount() {
   let inputNames = [];
-  inputsHidden.forEach(e => { if (e.value && !inputNames.includes(e.name)) inputNames.push(e.name); });
+  inputsHidden.forEach(e => { if (e.value && !inputNames.includes(e.name.replace(/_(min|max)$/))) inputNames.push(e.name.replace(/_(min|max)$/)); });
   const i = inputNames.length;
   filterCount.parentElement.classList.toggle('active', i > 0);
   filterCount.style.display = i ? 'flex' : 'none';
@@ -200,7 +200,6 @@ function filter_clear() {
   const filtertabs = document.querySelectorAll('[data-filter-type]');
   filtertabs.forEach(filtertabItem => {
     filtertabItem.classList.remove('full');
-    console.log(filtertabItem.dataset.filterType);
     filtertabItem.textContent = inputTypeNames[filtertabItem.dataset.filterType];
   });
 }
@@ -230,14 +229,14 @@ multiSelectElem.forEach(selectElem => {
 
       inputBox.classList.remove('full');
       if (filtertab) {
-
         if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) {
-          const minMaxInputs = document.querySelector(hiddenInput.name + '_min', hiddenInput.name + '_max')
-          console.log(minMaxInputs);
-          if (!minMaxInputs) {
-            let isEmptyField;
-            minMaxInputs.forEach( item => { isEmptyField = item.value ? true : false; });
-            if (!isEmptyField) {
+          const minMaxInputs = document.querySelectorAll(`input[name*="${filterTypeInp}"]`);
+          if (minMaxInputs) {
+            let isEmptyField = 0;
+            minMaxInputs.forEach( item => { if (item.value) isEmptyField++; });
+            if (isEmptyField > 0) {
+              rangeValues();
+            } else {
               filtertab.classList.remove('full');
               filtertab.textContent = inputTypeNames[filterTypeInp];
             }
@@ -246,9 +245,6 @@ multiSelectElem.forEach(selectElem => {
           filtertab.classList.remove('full');
           filtertab.textContent = inputTypeNames[filterTypeInp];
         }
-
-        // filtertab.classList.remove('full');
-        // filtertab.textContent = inputTypeNames[filterTypeInp];
       }
 
       items.forEach(item => {
@@ -259,6 +255,12 @@ multiSelectElem.forEach(selectElem => {
 
       return;
     }
+    function rangeValues() {
+      const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
+      const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
+      filtertab.textContent = min || max ? `от ${min || '...'} до ${max || '...'}` : inputTypeNames[filterTypeInp];
+    }
+
     if (clearBtn) optionsClear();
     // Открытие / закрытие селекта
     const clickedInputBox = e.target.closest('.multi_select_input');
@@ -303,18 +305,10 @@ multiSelectElem.forEach(selectElem => {
       const sliceChers = inputBox.clientWidth > 300 ? 8 : 5;
 
       if (filtertab) {
-        if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) {
-
-          const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
-          const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
-          filtertab.textContent = min || max ? `от ${min || '...'} до ${max || '...'}` : inputTypeNames[filterTypeInp];
-        } else {
-          filtertab.textContent = selected.length ? selected.slice(0, 1).join(', ') + (selected.length > 1 ? ` +${selected.length - 1}` : '') : inputTypeNames[filterTypeInp];
-        }
+        if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) rangeValues();
+        else filtertab.textContent = selected.length ? selected.slice(0, 1).join(', ') + (selected.length > 1 ? ` +${selected.length - 1}` : '') : inputTypeNames[filterTypeInp];
       }
       field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => value.length > sliceChers ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
-
-
     }
   });
   // ===== field =============================================================
