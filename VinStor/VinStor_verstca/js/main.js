@@ -165,10 +165,20 @@ function updateFilterCount() {
 // Закрытие всех селектов
 function closeMultiSelectList() {
   multiSelectInput.forEach(inputBox => {
+    // const hiddenInput = multiSelectInput.closest('.multi_select_elem').querySelector();
+    const nameFields = ['price','mileage','volume'];
+    
     inputBox.classList.remove('active');
     const input = inputBox.querySelector('.select_input_field');
     if (!input) return;
-    if (input.classList.contains('input_val')) {inputBox.classList.toggle('full', !!input.value.trim());return;}
+    if (input.classList.contains('input_val')) {
+      inputBox.classList.toggle('full', !!input.value.trim());
+
+      const filterType = nameFields.find(name => input.classList.contains(name));
+      const filtertab = document.querySelector(`[data-filter-type="${filterType}"]`);
+      if (!!input.value.trim()) filtertab.classList.add('full');
+      return;
+    }
     input.value = '';
   });
   document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
@@ -246,13 +256,11 @@ multiSelectElem.forEach(selectElem => {
           filtertab.textContent = inputTypeNames[filterTypeInp];
         }
       }
-
       items.forEach(item => {
         item.classList.remove('active');
         const isItemYear = (item.closest('.year')) ? true : false;
         if (!isItemYear) item.hidden = false;
       });
-
       return;
     }
     
