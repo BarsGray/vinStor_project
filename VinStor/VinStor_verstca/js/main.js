@@ -387,12 +387,12 @@ const filterData = document.querySelector('.filter_data');
 const filterCatBot = document.querySelector('.filter_cat_bot');
 const filterClose = document.querySelector('.filter_close');
 
-if(filterData) {
+if (filterData) {
   // filterOpenBtn.addEventListener('click', (e) => {
   //   filterCatBot.classList.add('active');scrollNane();
   // });
   filterData.addEventListener('click', (e) => {
-    filterDataBtn = e.target.classList.contains('filter_data_item');
+    const filterDataBtn = e.target.classList.contains('filter_data_item');
     if (!filterDataBtn) return;
     filterCatBot.classList.add('active');
     if (!e.target.classList.contains('filter_open')) {
