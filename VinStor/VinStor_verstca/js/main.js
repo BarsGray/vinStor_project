@@ -153,6 +153,7 @@ const multiSelectElem = document.querySelectorAll('.multi_select_elem');
 // Обновление колличества филшьтров на кнопке Фильтры
 const inputsHidden = document.querySelectorAll('.multi_select_elem input[type="hidden"]');
 const filterCount = document.querySelector('.filter_count');
+const inputTypeNames = {marka:'Марка',model:'Модель',engine:'Двигатель',volume:'Объём',price:'Цена',year:'Год',mileage:'Пробег',transmission:'Коробка',body:'Кузов',}
 function updateFilterCount() {
   let inputNames = [];
   inputsHidden.forEach(e => { if (e.value && !inputNames.includes(e.name)) inputNames.push(e.name); });
@@ -195,6 +196,13 @@ function filter_clear() {
       item.hidden = false;
     });
   });
+
+  const filtertabs = document.querySelectorAll('[data-filter-type]');
+  filtertabs.forEach(filtertabItem => {
+    filtertabItem.classList.remove('full');
+    console.log(filtertabItem.dataset.filterType);
+    filtertabItem.textContent = inputTypeNames[filtertabItem.dataset.filterType];
+  });
 }
 const filterReset = document.querySelector('.filter_reset');
 if(filterReset) filterReset.addEventListener('click', filter_clear);
@@ -206,6 +214,7 @@ multiSelectElem.forEach(selectElem => {
   const fieldMob = selectElem.querySelector('.select_input_field_mob');
   const items = selectElem.querySelectorAll('.multi_select_option');
   const hiddenInput = selectElem.querySelector('input[type="hidden"]');
+  const filtertab = document.querySelector(`[data-filter-type="${hiddenInput.name}"]`);
   // ===== click =============================================================
   selectElem.addEventListener('click', (e) => {
     // Очистка селекта
@@ -218,6 +227,10 @@ multiSelectElem.forEach(selectElem => {
       field.placeholder = '';
 
       inputBox.classList.remove('full');
+      if (filtertab) {
+        filtertab.classList.remove('full');
+        filtertab.textContent = inputTypeNames[hiddenInput.name];
+      }
 
       items.forEach(item => {
         item.classList.remove('active');
@@ -261,8 +274,8 @@ multiSelectElem.forEach(selectElem => {
         selected = selected.filter(item => item !== value);
       }
 
-      if (selected.length !== 0) inputBox.classList.add('full');
-      else inputBox.classList.remove('full');
+      inputBox.classList.toggle('full',selected.length !== 0);
+      if (filtertab) filtertab.classList.toggle('full',selected.length !== 0);
 
       hiddenInput.value = selected.join(',');
 
@@ -270,6 +283,9 @@ multiSelectElem.forEach(selectElem => {
       const remaining = selected.length - remainingCount;
       const sliceChers = inputBox.clientWidth > 300 ? 8 : 5;
 
+      if (filtertab) {
+        filtertab.textContent = selected.length ? selected.slice(0, 1).map(value => value.length > sliceChers ? value.slice(0, 5) + '..' : value).join(', ') + (selected.length > 0 ? ` +${selected.length}` : '') : inputTypeNames[hiddenInput.name];
+      }
       field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => value.length > sliceChers ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
     }
   });

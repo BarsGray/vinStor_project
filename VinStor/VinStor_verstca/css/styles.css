@@ -479,9 +479,7 @@ li.select_input_clear::before {
   gap: 8px;
   white-space: nowrap;
 }
-.filter_data_item.active {
-  background-color: #E1E9F0;
-}
+.filter_data_item.full,.filter_data_item.active {background-color: #E1E9F0;}
 .filter_open::before {
   content: "";
   left: 12px;
