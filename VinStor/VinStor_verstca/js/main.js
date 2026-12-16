@@ -165,7 +165,6 @@ function updateFilterCount() {
 // Закрытие всех селектов
 function closeMultiSelectList() {
   multiSelectInput.forEach(inputBox => {
-    // const hiddenInput = multiSelectInput.closest('.multi_select_elem').querySelector();
     const nameFields = ['price','mileage','volume'];
     
     inputBox.classList.remove('active');
