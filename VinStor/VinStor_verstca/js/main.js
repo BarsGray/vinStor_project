@@ -294,7 +294,7 @@ multiSelectElem.forEach(selectElem => {
   function handleFieldInput(activeField) {
     if (!activeField) return;
     if (!activeField.classList.contains('input_val')) {
-      if (activeField.closest('.year')) activeField.value = activeField.value.replace(/\D/g, '');
+      if (activeField.closest('.year')) activeField.value = activeField.value.replace(/\D/g, ''); // только цифры
       if (window.innerWidth < 900) {
         if (!activeField.classList.contains('select_input_field_mob')) {activeField.readOnly = false; return;}
         const query = activeField.value.toLowerCase().trim();
@@ -340,26 +340,30 @@ multiSelectElem.forEach(selectElem => {
 });
 // ===== click_outside =========================================================
 document.addEventListener('click', (e) => {
-  if (!e.target.closest('.multi_select_elem') || e.target.closest('.select_input_clear') || e.target.closest('.multi_select_list_clear') || e.target.closest('.multi_select_list_close')) closeMultiSelectList();
+  if ((!e.target.closest('.multi_select_elem') && !e.target.closest('.filter_data')) || e.target.closest('.select_input_clear') || e.target.closest('.multi_select_list_clear') || e.target.closest('.multi_select_list_close')) closeMultiSelectList();
 });
 // ===== filter_mobile =========================================================
-const filterOpenBtn = document.querySelector('.filter_open');
+// const filterOpenBtn = document.querySelector('.filter_open');
+const filterData = document.querySelector('.filter_data');
 const filterCatBot = document.querySelector('.filter_cat_bot');
 const filterClose = document.querySelector('.filter_close');
 
-if(filterOpenBtn) {
-  filterOpenBtn.addEventListener('click', (e) => {filterCatBot.classList.add('active');scrollNane();});
+if(filterData) {
+  // filterOpenBtn.addEventListener('click', (e) => {
+  //   filterCatBot.classList.add('active');scrollNane();
+  // });
+  filterData.addEventListener('click', (e) => {
+    filterDataBtn = e.target.classList.contains('filter_data_item');
+    if (!filterDataBtn) return;
+    filterCatBot.classList.add('active');
+    if (!e.target.classList.contains('filter_open')) {
+      const activefilter = document.querySelector(`input[name="${e.target.dataset.filterType}"]`);
+      activefilter.closest('.multi_select_elem').querySelector('.multi_select_input').classList.add('active');
+    }
+    scrollNane();
+  });
   filterClose.addEventListener('click', (e) => {filterCatBot.classList.remove('active');scrollNane();});
 }
-
-// function setFilter(name, value) {
-//   const input = document.querySelector(
-//     `.rb-programms__form input[name="${name}"]`
-//   );
-//   if (input) {
-//     input.value = value;
-//   }
-// }
 
 // ================================================================================
 //  filter
