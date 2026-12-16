@@ -255,6 +255,7 @@ multiSelectElem.forEach(selectElem => {
 
       return;
     }
+    
     function rangeValues() {
       const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
       const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
@@ -334,6 +335,15 @@ multiSelectElem.forEach(selectElem => {
     } else {
       activeField.value = activeField.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       hiddenInput.value = activeField.value.replace(/\D/g, '');
+
+      let pref = '';
+      if (activeField.classList.contains('price')) pref =  ' ₽';
+      if (activeField.classList.contains('mileage')) pref = ' км';
+      if (activeField.classList.contains('volume')) pref = ' л';
+
+      const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
+      const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
+      filtertab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
     }
   }
   // Обработка blur
