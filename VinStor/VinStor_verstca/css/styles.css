@@ -370,9 +370,9 @@ form input[type="text"].select_input_field_mob:focus {border-color: #C4CBD9;}
   visibility: hidden;
   transition: all var(--transition_02s);
   z-index: 3;
-  height: 0;
+  height: fit-content;
 }
-.multi_select_input.active + .multi_select_list_wrap {visibility: visible;opacity: 1;height: fit-content;}
+.multi_select_input.active + .multi_select_list_wrap {visibility: visible;opacity: 1;}
 .multi_select_list {max-height: 180px;overflow-y: auto;padding-right: 8px;height: 100%;}
 .multi_select_list_head {display: none;}
 li.select_input_clear,.multi_select_option {

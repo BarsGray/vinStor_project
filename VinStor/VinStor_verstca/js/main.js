@@ -172,7 +172,7 @@ function closeMultiSelectList() {
   });
   document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
   document.querySelectorAll('.select_input_field_mob').forEach(inputMob => {inputMob.value = '';});
-  updateFilterCount();
+  if (filterCount) updateFilterCount();
 }
 // сброс фильтра
 function filter_clear() {
