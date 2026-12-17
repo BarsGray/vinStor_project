@@ -24,7 +24,7 @@ add_theme_support('post-thumbnails');
 register_nav_menus();
 
 add_action('wp_enqueue_scripts', 'vinstor_th_scripts_style');
-function argument_th_scripts_style() {
+function vinstor_th_scripts_style() {
 	wp_enqueue_script('swiper', TEMPLATE_URL . '/js/swiper-bundle.min.js', array('jquery'), null, true);
 	wp_enqueue_script('fancybox', TEMPLATE_URL . '/js/fancybox.umd.js', array('jquery'), null, true);
 	wp_enqueue_script('main', TEMPLATE_URL . '/js/main.js', array('jquery'), _S_VERSION, true);
