@@ -228,7 +228,6 @@ multiSelectElem.forEach(selectElem => {
   // ===== click =============================================================
   selectElem.addEventListener('click', (e) => {
     // Очистка селекта
-    const clearBtn = e.target.closest('.select_input_clear') || e.target.closest('.multi_select_list_clear') ? true : false;
     function optionsClear() {
       selected = [];
 
@@ -264,11 +263,17 @@ multiSelectElem.forEach(selectElem => {
     }
     
     function rangeValues() {
+      let pref = '';
+      if (filterTypeInp === 'price') pref =  ' ₽';
+      if (filterTypeInp === 'mileage') pref = ' км';
+      if (filterTypeInp === 'volume') pref = ' л';
+
       const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
       const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
-      filtertab.textContent = min || max ? `от ${min || '...'} до ${max || '...'}` : inputTypeNames[filterTypeInp];
+      filtertab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
     }
 
+    const clearBtn = e.target.closest('.select_input_clear') || e.target.closest('.multi_select_list_clear') ? true : false;
     if (clearBtn) optionsClear();
     // Открытие / закрытие селекта
     const clickedInputBox = e.target.closest('.multi_select_input');
@@ -344,9 +349,9 @@ multiSelectElem.forEach(selectElem => {
       hiddenInput.value = activeField.value.replace(/\D/g, '');
 
       let pref = '';
-      if (activeField.classList.contains('price')) pref =  ' ₽';
-      if (activeField.classList.contains('mileage')) pref = ' км';
-      if (activeField.classList.contains('volume')) pref = ' л';
+      if (filterTypeInp === 'price') pref =  ' ₽';
+      if (filterTypeInp === 'mileage') pref = ' км';
+      if (filterTypeInp === 'volume') pref = ' л';
 
       const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
       const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;

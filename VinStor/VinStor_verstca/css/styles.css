@@ -1422,6 +1422,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
     background: url('../img/filter_back.svg') left center / contain no-repeat;
   }
   li.select_input_clear {display: none;}
+  .catalog_template {row-gap: 28px;}
 }
 @media (max-width: 850px) {
   .main_bunner {max-width: 100%;}
