@@ -1287,7 +1287,11 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   background-color: #fff;
   border-radius: 16px;
   box-shadow: 0px 4px 12px rgba(33, 95, 219, 0.08);
+  transition: background-color var(--transition_02s)
 }
+.footer_social_item a path {transition: fill var(--transition_02s)}
+.footer_social_item a:hover {background-color: var(--akcent_color);}
+.footer_social_item a:hover path {fill: #fff;}
 @media (hover: hover) {
   .main_btn:hover {background-color: var(--akcent_color);color: #fff;}
   .top_row_right a:hover,.h_menu_row nav a:hover {color: var(--akcent_color);}
