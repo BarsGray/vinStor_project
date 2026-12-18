@@ -1497,7 +1497,8 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
     width: 100%;
     top: 10px;
     left: 0;
-    z-index: -1;
+    /* z-index: -1; */
+    z-index: 0;
     background: url('img/bgMenu.jpg') center top / cover no-repeat;
     border-radius: 20px;
     max-height: 0;
@@ -1508,6 +1509,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
     opacity: 0;
   }
   .h_menu_row nav.menu.header_menu--active {max-height: 100dvh;opacity: 1;top: 0;}
+  .header_menu--active + .main_btn,.header_menu--active + .menu_btn {position: relative;z-index: 999;}
   .h_menu_row nav.menu ul {
     display: flex;
     flex-direction: column;
@@ -1615,7 +1617,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
     --container_padding: 20px;
     --title_size_h2: 22px;
   }
-  .h_logo {height: 48px;}
+  .h_logo {height: 48px;position: relative;z-index: 999;}
   .h_nav_row .container {padding-bottom: 16px;}
   .bunner_info {padding: 8px 10px;}
   .bunner_cat {padding: 8px 12px 8px 32px;border-radius: 12px;}
