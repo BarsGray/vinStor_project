@@ -9,31 +9,7 @@
             <li class="footer_social_item"><a class="vk" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.7815 17.25C6.80241 17.25 3.3921 13.3086 3.25 6.75H6.245C6.34338 11.5638 8.55132 13.6029 10.3002 14.0233V6.75H13.1204V10.9017C14.8475 10.723 16.6618 8.83108 17.2739 6.75H20.094C19.624 9.31456 17.6565 11.2065 16.2574 11.9842C17.6565 12.6149 19.8974 14.265 20.75 17.25H17.6456C16.9788 15.253 15.3175 13.708 13.1204 13.4977V17.25H12.7815Z" fill="#0055FF"/></svg></a></li>
           </ul>
         </div>
-        <div class="footer_mid">
-          <?php wp_nav_menu('menu=Меню в подвале&container=nav') ?>
-          <!-- <nav>
-            <ul>
-              <li class="menu-item-has-children">
-                <a href="#">Каталог</a>
-                <ul>
-                  <li><a href="#">Авто из Китая</a></li>
-                  <li><a href="#">Авто из Европы</a></li>
-                  <li><a href="#">Авто из Кореи</a></li>
-                  <li><a href="#">Все автомобили</a></li>
-                </ul>
-              </li>
-              <li class="menu-item-has-children">
-                <a href="#">Компания</a>
-                <ul>
-                  <li><a href="#">О нас</a></li>
-                  <li><a href="#">Как это работает</a></li>
-                  <li><a href="#">Отзывы</a></li>
-                  <li><a href="#">Контакты</a></li>
-                </ul>
-              </li>
-            </ul>
-          </nav> -->
-        </div>
+        <div class="footer_mid"><?php wp_nav_menu('menu=Меню в подвале&container=nav') ?></div>
         <div class="footer_right">
           <p class="footer_contacts_title">Контакты</p>
           <ul class="footer_contacts_list">
