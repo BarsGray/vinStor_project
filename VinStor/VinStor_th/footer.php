@@ -10,7 +10,8 @@
           </ul>
         </div>
         <div class="footer_mid">
-          <nav>
+          <?php wp_nav_menu('menu=Меню в подвале&container=nav') ?>
+          <!-- <nav>
             <ul>
               <li class="menu-item-has-children">
                 <a href="#">Каталог</a>
@@ -31,7 +32,7 @@
                 </ul>
               </li>
             </ul>
-          </nav>
+          </nav> -->
         </div>
         <div class="footer_right">
           <p class="footer_contacts_title">Контакты</p>

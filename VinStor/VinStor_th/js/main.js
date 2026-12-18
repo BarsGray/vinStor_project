@@ -118,7 +118,8 @@ document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
 // ===================================== menu =====================================
   const menuButton = document.querySelector('.menu_btn');
   const svgMenuButton = document.querySelector('.menu_btn .ham');
-  const headerMenu = document.querySelector('nav.menu');
+  // const headerMenu = document.querySelector('nav.menu');
+  const headerMenu = document.querySelector('.h_menu_row nav.menu');
   // const overlay = document.querySelector('.overlay');
 
   function openMenu() {
@@ -127,7 +128,8 @@ document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
     menuButton.classList.toggle('menu_btn--active');
     svgMenuButton.classList.toggle('active');
     headerMenu.classList.toggle('header_menu--active');
-    
+
+    headerResetSubMenu();
     // overlay.classList.toggle('overlay--visible');
   }
 
@@ -144,6 +146,35 @@ document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
     } else {
       isExecuted = false;
     }
+  });
+  const headerMenuLinkList = document.querySelectorAll('.h_menu_row nav>ul>li.menu-item-has-children>a');
+
+  function headerResetSubMenu() {
+    headerMenuLinkList.forEach((link) => {
+      if (!link.nextElementSibling) return;
+      link.classList.remove('active');
+      link.nextElementSibling.classList.remove('active');
+      link.nextElementSibling.removeAttribute('style');
+    });
+  }
+  
+  headerMenuLinkList.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth > 850) return;
+      e.preventDefault();
+      
+      const subMenu = e.currentTarget.nextElementSibling;
+      if (!subMenu) return;
+      const isOpen = subMenu.classList.contains('active');
+      
+      headerResetSubMenu();
+      
+      if(!isOpen) {
+        subMenu.classList.add('active');
+        e.currentTarget.classList.add('active');
+        subMenu.setAttribute('style', 'max-height:' + subMenu.scrollHeight + 'px;');
+      }
+    });
   });
 // ================================================================================
 //  filter
@@ -468,7 +499,8 @@ allForms.forEach(form => {
   }, true);
 });
 // ======================= footer_menu ==========================
-const footerMenuLinkList = document.querySelectorAll('.footer_mid nav>ul>li.menu-item-has-children a');
+const footerMenuLinkList = document.querySelectorAll('.footer_mid nav>ul>li.menu-item-has-children>a');
+
 function resetSubMenu() {
   footerMenuLinkList.forEach((link) => {
     if (!link.nextElementSibling) return;
@@ -477,14 +509,18 @@ function resetSubMenu() {
     link.nextElementSibling.removeAttribute('style');
   });
 }
+
 footerMenuLinkList.forEach((link) => {
   link.addEventListener('click', (e) => {
     e.preventDefault();
     if (window.innerWidth > 1000) return;
+    
     const subMenu = e.currentTarget.nextElementSibling;
     if (!subMenu) return;
     const isOpen = subMenu.classList.contains('active');
+    
     resetSubMenu();
+    
     if(!isOpen) {
       subMenu.classList.add('active');
       e.currentTarget.classList.add('active');

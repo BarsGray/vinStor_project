@@ -27,14 +27,15 @@
         <div class="container">
           <a href="/" class="h_logo"><img src="<?php echo TEMPLATE_URL ?>/img/logo.svg" alt="logo"></a>
           <div class="h_menu_row">
-            <nav class="menu">
+            <?php wp_nav_menu('menu=Меню в шапке&container=nav&container_class=menu'); ?>
+            <!-- <nav class="menu">
               <ul class="menu">
                 <li><a href="#">Каталог</a></li>
                 <li><a href="#">Как это работает</a></li>
                 <li><a href="#">Отзывы</a></li>
                 <li><a href="#">Контакты</a></li>
               </ul>
-            </nav>
+            </nav> -->
             <a href="#" class="main_btn">Заказать звонок</a>
             <a href="#" class="menu_btn"><svg class="ham hamRotate ham8" viewBox="0 0 100 100" width="30"><path class="line top" d="m 30,33 h 40 c 3.722839,0 7.5,3.126468 7.5,8.578427 0,5.451959 -2.727029,8.421573 -7.5,8.421573 h -20" /><path class="line middle" d="m 30,50 h 40" /><path class="line bottom" d="m 70,67 h -40 c 0,0 -7.5,-0.802118 -7.5,-8.365747 0,-7.563629 7.5,-8.634253 7.5,-8.634253 h 20" /></svg></a>
           </div>
