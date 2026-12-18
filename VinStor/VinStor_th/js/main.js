@@ -362,7 +362,7 @@ multiSelectElem.forEach(selectElem => {
     if (!activeField.classList.contains('input_val')) {
       if (activeField.closest('.year')) activeField.value = activeField.value.replace(/\D/g, ''); // только цифры
       if (window.innerWidth < 900) {
-        if (!activeField.classList.contains('select_input_field_mob')) {activeField.readOnly = false; return;}
+        if (!activeField.classList.contains('select_input_field_mob') && activeField.closest('.filter_on_catalog')) {activeField.readOnly = false; return;}
         const query = activeField.value.toLowerCase().trim();
         items.forEach(item => {
           const text = item.textContent.toLowerCase();
