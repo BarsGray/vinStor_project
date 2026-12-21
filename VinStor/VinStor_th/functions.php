@@ -156,118 +156,118 @@ function show_catalog() { ?>
     <div class="container">
 
 
-  <?php
-    echo '<pre>';
-    print_r($_GET);
-    echo '</pre>';
+    <?php
+      echo '<pre>';
+      print_r($_GET);
+      echo '</pre>';
 
 
 
 
 
-  // Получение одного значения
-  function cars_get_filter_value($key, $default = '') {
-    if (!isset($_GET[$key])) return $default;
-    return sanitize_text_field(wp_unslash($_GET[$key]));
-  }
-  // Получение списка значений через запятую
-  function cars_get_filter_array($key) {
-    $value = cars_get_filter_value($key);
-    if ($value === '') return [];
-    return array_filter(array_map('trim', explode(',', $value)));
-  }
+      // Получение одного значения
+      function cars_get_filter_value($key, $default = '') {
+        if (!isset($_GET[$key])) return $default;
+        return sanitize_text_field(wp_unslash($_GET[$key]));
+      }
+      // Получение списка значений через запятую
+      function cars_get_filter_array($key) {
+        $value = cars_get_filter_value($key);
+        if ($value === '') return [];
+        return array_filter(array_map('trim', explode(',', $value)));
+      }
 
-  // Марка и модель
-  $marka = cars_get_filter_value('marka'); // Марка — одна
-  $model = cars_get_filter_array('model'); // Модели — несколько
-  // Состояние
-  $condition = cars_get_filter_value('condition', 'all');
-  // Списки значений
-  $engine       = cars_get_filter_array('engine');
-  $transmission = cars_get_filter_array('transmission');
-  $body         = cars_get_filter_array('body');
-  // Числовые диапазоны
-  $volume_min  = cars_get_filter_value('volume_min');
-  $volume_max  = cars_get_filter_value('volume_max');
-  $price_min   = cars_get_filter_value('price_min');
-  $price_max   = cars_get_filter_value('price_max');
-  $year_min    = cars_get_filter_value('year_min');
-  $year_max    = cars_get_filter_value('year_max');
-  $mileage_min = cars_get_filter_value('mileage_min');
-  $mileage_max = cars_get_filter_value('mileage_max');
+      // Марка и модель
+      $marka = cars_get_filter_value('marka'); // Марка — одна
+      $model = cars_get_filter_array('model'); // Модели — несколько
+      // Состояние
+      $condition = cars_get_filter_value('condition', 'all');
+      // Списки значений
+      $engine       = cars_get_filter_array('engine');
+      $transmission = cars_get_filter_array('transmission');
+      $body         = cars_get_filter_array('body');
+      // Числовые диапазоны
+      $volume_min  = cars_get_filter_value('volume_min');
+      $volume_max  = cars_get_filter_value('volume_max');
+      $price_min   = cars_get_filter_value('price_min');
+      $price_max   = cars_get_filter_value('price_max');
+      $year_min    = cars_get_filter_value('year_min');
+      $year_max    = cars_get_filter_value('year_max');
+      $mileage_min = cars_get_filter_value('mileage_min');
+      $mileage_max = cars_get_filter_value('mileage_max');
 
-// ==============================================
-  $tax_query = ['relation' => 'AND'];
-// Марка и модель
-if ($marka) $tax_query[] = [ 'taxonomy' => 'cars_marka_model', 'field' => 'name', 'terms' => $marka, ];
-if ($model) $tax_query[] = ['taxonomy' => 'cars_marka_model','field' => 'name','terms' => $model,'operator' => 'IN',];
-// Двигатель
-if ($engine) $tax_query[] = ['taxonomy' => 'cars_engine','field' => 'name','terms' => $engine,'operator' => 'IN',];
-// Коробка передач
-if ($transmission) $tax_query[] = ['taxonomy' => 'cars_transmission','field' => 'name','terms' => $transmission,'operator' => 'IN',];
-// Кузов
-if ($body) $tax_query[] = ['taxonomy' => 'cars_body','field' => 'name','terms' => $body,'operator' => 'IN',];
-// Состояние
-if ($condition !== 'all') $tax_query[] = [ 'taxonomy' => 'cars_condition', 'field' => 'slug', 'terms' => $condition, ];
+      // ==============================================
+      $tax_query = ['relation' => 'AND'];
+      // Марка и модель
+      if ($marka) $tax_query[] = [ 'taxonomy' => 'cars_marka_model', 'field' => 'name', 'terms' => $marka, ];
+      if ($model) $tax_query[] = ['taxonomy' => 'cars_marka_model','field' => 'name','terms' => $model,'operator' => 'IN',];
+      // Двигатель
+      if ($engine) $tax_query[] = ['taxonomy' => 'cars_engine','field' => 'name','terms' => $engine,'operator' => 'IN',];
+      // Коробка передач
+      if ($transmission) $tax_query[] = ['taxonomy' => 'cars_transmission','field' => 'name','terms' => $transmission,'operator' => 'IN',];
+      // Кузов
+      if ($body) $tax_query[] = ['taxonomy' => 'cars_body','field' => 'name','terms' => $body,'operator' => 'IN',];
+      // Состояние
+      if ($condition !== 'all') $tax_query[] = [ 'taxonomy' => 'cars_condition', 'field' => 'slug', 'terms' => $condition, ];
 
-// ==============================================
+      // ==============================================
 
-function cars_add_numeric_filter(&$meta_query, $key, $min, $max) {
+      function cars_add_numeric_filter(&$meta_query, $key, $min, $max) {
 
-  $min = ($min !== '' && is_numeric($min)) ? (float) $min : '';
-  $max = ($max !== '' && is_numeric($max)) ? (float) $max : '';
+        $min = ($min !== '' && is_numeric($min)) ? (float) $min : '';
+        $max = ($max !== '' && is_numeric($max)) ? (float) $max : '';
 
-  if ($min !== '' && $max !== '')
-    $meta_query[] = ['key' => $key,'value' => [$min, $max],'type' => 'NUMERIC','compare' => 'BETWEEN',];
-  elseif ($min !== '')
-    $meta_query[] = ['key' => $key,'value' => $min,'type' => 'NUMERIC','compare' => '>=',];
-  elseif ($max !== '')
-    $meta_query[] = ['key' => $key,'value' => $max,'type' => 'NUMERIC','compare' => '<=',];
-}
+        if ($min !== '' && $max !== '')
+          $meta_query[] = ['key' => $key,'value' => [$min, $max],'type' => 'NUMERIC','compare' => 'BETWEEN',];
+        elseif ($min !== '')
+          $meta_query[] = ['key' => $key,'value' => $min,'type' => 'NUMERIC','compare' => '>=',];
+        elseif ($max !== '')
+          $meta_query[] = ['key' => $key,'value' => $max,'type' => 'NUMERIC','compare' => '<=',];
+      }
 
-$meta_query = ['relation' => 'AND'];
-cars_add_numeric_filter($meta_query, 'volume', $volume_min, $volume_max);
-cars_add_numeric_filter($meta_query, 'price', $price_min, $price_max);
-cars_add_numeric_filter($meta_query, 'year', $year_min, $year_max);
-cars_add_numeric_filter($meta_query, 'mileage', $mileage_min, $mileage_max);
+      $meta_query = ['relation' => 'AND'];
+      cars_add_numeric_filter($meta_query, 'volume', $volume_min, $volume_max);
+      cars_add_numeric_filter($meta_query, 'price', $price_min, $price_max);
+      cars_add_numeric_filter($meta_query, 'year', $year_min, $year_max);
+      cars_add_numeric_filter($meta_query, 'mileage', $mileage_min, $mileage_max);
 
-// ==============================================
+      // ==============================================
 
-$args = [
-  'post_type'      => 'cars',
-  'post_status'    => 'publish',
-  'posts_per_page' => 12,
-  'paged'          => max(1, get_query_var('paged')),
-  'orderby'        => 'date',
-  'order'          => 'DESC',
-];
+      $args = [
+        'post_type'      => 'cars',
+        'post_status'    => 'publish',
+        'posts_per_page' => 12,
+        'paged'          => max(1, get_query_var('paged')),
+        'orderby'        => 'date',
+        'order'          => 'DESC',
+      ];
 
-// Таксономии
-if (count($tax_query) > 1) $args['tax_query'] = $tax_query;
-// Метаполя
-if (count($meta_query) > 1) $args['meta_query'] = $meta_query;
+      // Таксономии
+      if (count($tax_query) > 1) $args['tax_query'] = $tax_query;
+      // Метаполя
+      if (count($meta_query) > 1) $args['meta_query'] = $meta_query;
 
-$cars_query = new WP_Query($args);
+      $cars_query = new WP_Query($args);
 
-// ==============================================
+      // ==============================================
 
-if ($cars_query->have_posts()) :
-  while ($cars_query->have_posts()) : $cars_query->the_post(); ?>
-    <div class="car_card">
-      <h2><?php the_title(); ?></h2>
-      <?php the_post_thumbnail(); ?>
-    </div>
-  <?php endwhile;
-  // Пагинация
-  echo paginate_links([
-    'total'     => $cars_query->max_num_pages,
-    'current'   => max(1, get_query_var('paged')),
-    'add_args'  => $_GET,
-  ]);
-else :
-  echo '<p>Автомобили не найдены.</p>';
-endif;
-wp_reset_postdata(); ?>
+      if ($cars_query->have_posts()) :
+        while ($cars_query->have_posts()) : $cars_query->the_post(); ?>
+          <div class="car_card">
+            <h2><?php the_title(); ?></h2>
+            <?php the_post_thumbnail(); ?>
+          </div>
+        <?php endwhile;
+        // Пагинация
+        echo paginate_links([
+          'total'     => $cars_query->max_num_pages,
+          'current'   => max(1, get_query_var('paged')),
+          'add_args'  => $_GET,
+        ]);
+      else :
+        echo '<p>Автомобили не найдены.</p>';
+      endif;
+      wp_reset_postdata(); ?>
 
 
       <div class="catalog_template">
