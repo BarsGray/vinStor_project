@@ -113,6 +113,36 @@ function register_cars() {
 		'edit_item' => 'Изменить категорию',
 	);
 
+// add_action('init', function () {
+//   $taxonomies = [
+//     'cars_brand'        => 'Марки',
+//     'cars_model'        => 'Модели',
+//     'cars_engine'       => 'Двигатели',
+//     'cars_body'         => 'Кузова',
+//     'cars_transmission' => 'Коробки передач',
+//     'cars_condition'    => 'Состояние',
+//   ];
+
+//   foreach ($taxonomies as $taxonomy => $label) {
+
+//     register_taxonomy($taxonomy, ['cars'], [
+//       'labels' => [
+//         'name'          => $label,
+//         'singular_name' => $label,
+//         'menu_name'     => $label,
+//       ],
+//       'public'            => true,
+//       'hierarchical'      => false,
+//       'show_ui'           => true,
+//       'show_admin_column' => true,
+//       'show_in_rest'      => true,
+//       'rewrite'           => false,
+//     ]);
+//   }
+
+// }, 20);
+
+
 	$tax_args = array(
 		'hierarchical' => true,
 		'labels' => $tax_labels,
