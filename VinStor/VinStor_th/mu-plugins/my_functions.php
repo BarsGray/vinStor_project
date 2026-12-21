@@ -82,3 +82,72 @@ function breadcrumbs($sep = ' / ', $args = array(), $l10n = array()) {
 // 	}
 // }
 function merge_numbers($num) {return str_replace([' ', '-', '(', ')'],'',(string) ($num ?? ''));}
+function register_cars() {
+	$post_labels = array(
+		'name' => 'Автомобили',
+		'singular_name' => 'Автомобиль',
+		'add_new' => 'Добавить новый',
+		'add_new_item' => 'Добавить новый автомобиль',
+		'edit_item' => 'Редактировать',
+		'menu_name' => 'Автомобили'
+	);
+		$post_args = array(
+		'labels' => $post_labels,
+		'public' => true,
+		'has_archive' => 'catalog',
+		'menu_position' => 5,
+		'menu_icon' => 'dashicons-car',
+		'supports' => array('title', 'editor', 'thumbnail'),
+		'rewrite' => array('slug' => 'catalog'),
+		'show_in_rest' => true,
+		'capability_type' => 'post',
+		'taxonomies' => array('cars_category'),
+	);
+	register_post_type('cars', $post_args);
+		$tax_labels = array(
+		'name' => 'Категории',
+		'singular_name' => 'Категория',
+		'menu_name' => 'Категории',
+		'all_items' => 'Все категории',
+		'add_new_item' => 'Добавить новую категорию',
+		'edit_item' => 'Изменить категорию',
+	);
+
+	$tax_args = array(
+		'hierarchical' => true,
+		'labels' => $tax_labels,
+		'show_ui' => true,
+		'show_admin_column' => true,
+		'query_var' => true,
+		'rewrite' => array('slug' => 'catalog-cat'),
+		'show_in_rest' => true,
+	);
+
+	register_taxonomy('cars_category', array('cars'), $tax_args);
+}
+add_action('init', 'register_cars');
+function register_rewiews() {
+	$post_labels = array(
+		'name' => 'Отзывы',
+		'singular_name' => 'Отзыв',
+		'add_new' => 'Добавить',
+		'add_new_item' => 'Добавить',
+		'edit_item' => 'Редактировать',
+		'menu_name' => 'Отзывы',
+	);
+
+	$post_args = array(
+		'labels' => $post_labels,
+		'public' => false,
+		'show_ui' => true,
+		'has_archive' => false,
+		'menu_position' => 6,
+		'menu_icon' => 'dashicons-feedback',
+		'supports' => array('title', 'editor'),
+		'rewrite' => array('slug' => 'rewiews'),
+		'show_in_rest' => true,
+		'capability_type' => 'post',
+	);
+	register_post_type('rewiews', $post_args);
+}
+add_action('init', 'register_rewiews');
