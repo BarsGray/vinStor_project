@@ -152,9 +152,8 @@ function show_rewiews() { ?>
 
 function show_catalog() { ?>
   <div class="section_title"><div class="container"><p class="main_title">Продажа автомобилей</p></div></div>
-
-        
-
+  <div class="section_catalog">
+    <div class="container">
 
 
   <?php
@@ -200,56 +199,16 @@ function show_catalog() { ?>
 // ==============================================
   $tax_query = ['relation' => 'AND'];
 // Марка и модель
-if ($marka) {
-  $tax_query[] = [
-    'taxonomy' => 'cars_marka_model',
-    'field'    => 'name',
-    'terms'    => $marka,
-  ];
-}
-if ($model) {
-  $tax_query[] = [
-    'taxonomy' => 'cars_marka_model',
-    'field'    => 'name',
-    'terms'    => $model,
-    'operator' => 'IN',
-  ];
-}
+if ($marka) $tax_query[] = [ 'taxonomy' => 'cars_marka_model', 'field' => 'name', 'terms' => $marka, ];
+if ($model) $tax_query[] = ['taxonomy' => 'cars_marka_model','field' => 'name','terms' => $model,'operator' => 'IN',];
 // Двигатель
-if ($engine) {
-  $tax_query[] = [
-    'taxonomy' => 'cars_engine',
-    'field'    => 'name',
-    'terms'    => $engine,
-    'operator' => 'IN',
-  ];
-}
+if ($engine) $tax_query[] = ['taxonomy' => 'cars_engine','field' => 'name','terms' => $engine,'operator' => 'IN',];
 // Коробка передач
-if ($transmission) {
-  $tax_query[] = [
-    'taxonomy' => 'cars_transmission',
-    'field'    => 'name',
-    'terms'    => $transmission,
-    'operator' => 'IN',
-  ];
-}
+if ($transmission) $tax_query[] = ['taxonomy' => 'cars_transmission','field' => 'name','terms' => $transmission,'operator' => 'IN',];
 // Кузов
-if ($body) {
-  $tax_query[] = [
-    'taxonomy' => 'cars_body',
-    'field'    => 'name',
-    'terms'    => $body,
-    'operator' => 'IN',
-  ];
-}
+if ($body) $tax_query[] = ['taxonomy' => 'cars_body','field' => 'name','terms' => $body,'operator' => 'IN',];
 // Состояние
-if ($condition !== 'all') {
-  $tax_query[] = [
-    'taxonomy' => 'cars_condition',
-    'field'    => 'slug',
-    'terms'    => $condition,
-  ];
-}
+if ($condition !== 'all') $tax_query[] = [ 'taxonomy' => 'cars_condition', 'field' => 'slug', 'terms' => $condition, ];
 
 // ==============================================
 
@@ -258,28 +217,12 @@ function cars_add_numeric_filter(&$meta_query, $key, $min, $max) {
   $min = ($min !== '' && is_numeric($min)) ? (float) $min : '';
   $max = ($max !== '' && is_numeric($max)) ? (float) $max : '';
 
-  if ($min !== '' && $max !== '') {
-    $meta_query[] = [
-      'key'     => $key,
-      'value'   => [$min, $max],
-      'type'    => 'NUMERIC',
-      'compare' => 'BETWEEN',
-    ];
-  } elseif ($min !== '') {
-    $meta_query[] = [
-      'key'     => $key,
-      'value'   => $min,
-      'type'    => 'NUMERIC',
-      'compare' => '>=',
-    ];
-  } elseif ($max !== '') {
-    $meta_query[] = [
-      'key'     => $key,
-      'value'   => $max,
-      'type'    => 'NUMERIC',
-      'compare' => '<=',
-    ];
-  }
+  if ($min !== '' && $max !== '')
+    $meta_query[] = ['key' => $key,'value' => [$min, $max],'type' => 'NUMERIC','compare' => 'BETWEEN',];
+  elseif ($min !== '')
+    $meta_query[] = ['key' => $key,'value' => $min,'type' => 'NUMERIC','compare' => '>=',];
+  elseif ($max !== '')
+    $meta_query[] = ['key' => $key,'value' => $max,'type' => 'NUMERIC','compare' => '<=',];
 }
 
 $meta_query = ['relation' => 'AND'];
@@ -300,13 +243,10 @@ $args = [
 ];
 
 // Таксономии
-if (count($tax_query) > 1) {
-  $args['tax_query'] = $tax_query;
-}
+if (count($tax_query) > 1) $args['tax_query'] = $tax_query;
 // Метаполя
-if (count($meta_query) > 1) {
-  $args['meta_query'] = $meta_query;
-}
+if (count($meta_query) > 1) $args['meta_query'] = $meta_query;
+
 $cars_query = new WP_Query($args);
 
 // ==============================================
@@ -329,8 +269,7 @@ else :
 endif;
 wp_reset_postdata(); ?>
 
-  <div class="section_catalog">
-    <div class="container">
+
       <div class="catalog_template">
         <div class="catalog_filter">
           <form class="filter_on_catalog" method='get' action="/vse-avtomobili/">
