@@ -82,80 +82,70 @@ function breadcrumbs($sep = ' / ', $args = array(), $l10n = array()) {
 // 	}
 // }
 function merge_numbers($num) {return str_replace([' ', '-', '(', ')'],'',(string) ($num ?? ''));}
+
 function register_cars() {
-	$post_labels = array(
-		'name' => 'Автомобили',
+
+	$post_labels = [
+		'name'          => 'Автомобили',
 		'singular_name' => 'Автомобиль',
-		'add_new' => 'Добавить новый',
-		'add_new_item' => 'Добавить новый автомобиль',
-		'edit_item' => 'Редактировать',
-		'menu_name' => 'Автомобили'
-	);
-		$post_args = array(
-		'labels' => $post_labels,
-		'public' => true,
-		'has_archive' => 'catalog',
+		'add_new'       => 'Добавить новый',
+		'add_new_item'  => 'Добавить новый автомобиль',
+		'edit_item'     => 'Редактировать',
+		'menu_name'     => 'Автомобили'
+	];
+
+	$post_args = [
+		'labels'        => $post_labels,
+		'public'        => true,
+		'has_archive'   => 'catalog',
 		'menu_position' => 5,
-		'menu_icon' => 'dashicons-car',
-		'supports' => array('title', 'editor', 'thumbnail'),
-		'rewrite' => array('slug' => 'catalog'),
-		'show_in_rest' => true,
+		'menu_icon'     => 'dashicons-car',
+		'supports'      => ['title', 'editor', 'thumbnail'],
+		'rewrite'       => ['slug' => 'catalog'],
+		'show_in_rest'  => true,
 		'capability_type' => 'post',
-		'taxonomies' => array('cars_category'),
-	);
+	];
 	register_post_type('cars', $post_args);
-		$tax_labels = array(
-		'name' => 'Категории',
-		'singular_name' => 'Категория',
-		'menu_name' => 'Категории',
-		'all_items' => 'Все категории',
-		'add_new_item' => 'Добавить новую категорию',
-		'edit_item' => 'Изменить категорию',
-	);
 
-// add_action('init', function () {
-//   $taxonomies = [
-//     'cars_brand'        => 'Марки',
-//     'cars_model'        => 'Модели',
-//     'cars_engine'       => 'Двигатели',
-//     'cars_body'         => 'Кузова',
-//     'cars_transmission' => 'Коробки передач',
-//     'cars_condition'    => 'Состояние',
-//   ];
+	$taxonomies = [
+		'cars_marka_model' => ['name' => 'Марка и модель','add'  => 'Добавить марку или модель',],
+		'cars_engine' => ['name' => 'Двигатель','add'  => 'Добавить двигатель',],
+		'cars_body' => ['name' => 'Кузов','add'  => 'Добавить кузов',],
+		'cars_transmission' => ['name' => 'Коробка передач','add'  => 'Добавить коробку передач',],
+		'cars_condition' => ['name' => 'Состояние','add'  => 'Добавить состояние',],
+	];
 
-//   foreach ($taxonomies as $taxonomy => $label) {
+	foreach ($taxonomies as $taxonomy => $labels) {
 
-//     register_taxonomy($taxonomy, ['cars'], [
-//       'labels' => [
-//         'name'          => $label,
-//         'singular_name' => $label,
-//         'menu_name'     => $label,
-//       ],
-//       'public'            => true,
-//       'hierarchical'      => false,
-//       'show_ui'           => true,
-//       'show_admin_column' => true,
-//       'show_in_rest'      => true,
-//       'rewrite'           => false,
-//     ]);
-//   }
-
-// }, 20);
-
-
-	$tax_args = array(
-		'hierarchical' => true,
-		'labels' => $tax_labels,
-		'show_ui' => true,
-		'show_admin_column' => true,
-		'query_var' => true,
-		'rewrite' => array('slug' => 'catalog-cat'),
-		'show_in_rest' => true,
-	);
-
-	register_taxonomy('cars_category', array('cars'), $tax_args);
+		register_taxonomy($taxonomy, ['cars'], [
+			'labels' => [
+				'name'          => $labels['name'],
+				'singular_name' => $labels['name'],
+				'menu_name'     => $labels['name'],
+				'all_items'     => 'Все: ' . mb_strtolower($labels['name']),
+				'add_new_item'  => $labels['add'],
+				'edit_item'     => 'Редактировать',
+				'update_item'   => 'Обновить',
+				'search_items'  => 'Поиск: ' . mb_strtolower($labels['name']),
+				'not_found'     => 'Ничего не найдено',
+			],
+			'public'            => true,
+			'hierarchical'      => true,
+			'show_ui'           => true,
+			'show_admin_column' => true,
+			'show_in_rest'      => true,
+			'query_var'         => true,
+			'rewrite'           => false,
+	]);
+	}
 }
+
 add_action('init', 'register_cars');
+
+
+
+
+
 function register_rewiews() {
 	$post_labels = array(
 		'name' => 'Отзывы',

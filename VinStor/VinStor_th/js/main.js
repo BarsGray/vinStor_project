@@ -329,6 +329,7 @@ multiSelectElem.forEach(selectElem => {
     if (option) {
 
       if (e.target.closest('.year')) optionsClear();
+      if (e.target.closest('.marka')) optionsClear();
 
       option.classList.toggle('active');
       const value = option.dataset.value;
