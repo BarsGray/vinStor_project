@@ -353,7 +353,8 @@ multiSelectElem.forEach(selectElem => {
         if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) rangeValues();
         else filtertab.textContent = selected.length ? selected.slice(0, 1).join(', ') + (selected.length > 1 ? ` +${selected.length - 1}` : '') : inputTypeNames[filterTypeInp];
       }
-      field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => value.length > sliceChers ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
+      
+      field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => (value.length > sliceChers && !field.closest('.marka')) ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
     }
   });
   // ===== field =============================================================

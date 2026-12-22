@@ -432,6 +432,17 @@ function show_catalog() { ?>
                   <input type="hidden" name="transmission">
                 </div>
               </div>
+
+
+              <?php
+                global $wpdb;
+                $years = $wpdb->get_row("SELECT MIN(CAST(pm.meta_value AS UNSIGNED)) AS min_year, MAX(CAST(pm.meta_value AS UNSIGNED)) AS max_year FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = 'year' AND pm.meta_value REGEXP '^[0-9]+$' AND p.post_type = 'cars' AND p.post_status = 'publish'");
+                $min_year = (int) $years->min_year;
+                $max_year = (int) $years->max_year;
+                $min_max_years = [];
+                for ($year = $min_year; $year <= $max_year; $year++) $min_max_years[] = '<li class="multi_select_option" data-value="'.esc_attr($year).'">'.esc_attr($year).'</li>';
+              ?>
+
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem year">
                   <div class="multi_select_input"><span class="select_input_name">Год <span>выпуска</span> от</span><input class="select_input_field" type="text"></div>
@@ -444,14 +455,7 @@ function show_catalog() { ?>
                     </div>
                     <ul class="multi_select_list">
                       <li class="select_input_clear">Сбросить</li>
-                      <li class="multi_select_option" data-value="2011">2011</li>
-                      <li class="multi_select_option" data-value="2012">2012</li>
-                      <li class="multi_select_option" data-value="2013">2013</li>
-                      <li class="multi_select_option" data-value="2014">2014</li>
-                      <li class="multi_select_option" data-value="2015">2015</li>
-                      <li class="multi_select_option" data-value="2016">2016</li>
-                      <li class="multi_select_option" data-value="2017">2017</li>
-                      <li class="multi_select_option" data-value="2018">2018</li>
+                      <?php foreach($min_max_years as $year) echo $year; ?>
                     </ul>
                   </div>
                   <input type="hidden" name="year_min">
@@ -467,19 +471,13 @@ function show_catalog() { ?>
                     </div>
                     <ul class="multi_select_list">
                       <li class="select_input_clear">Сбросить</li>
-                      <li class="multi_select_option" data-value="2011">2011</li>
-                      <li class="multi_select_option" data-value="2012">2012</li>
-                      <li class="multi_select_option" data-value="2013">2013</li>
-                      <li class="multi_select_option" data-value="2014">2014</li>
-                      <li class="multi_select_option" data-value="2015">2015</li>
-                      <li class="multi_select_option" data-value="2016">2016</li>
-                      <li class="multi_select_option" data-value="2017">2017</li>
-                      <li class="multi_select_option" data-value="2018">2018</li>
+                      <?php foreach($min_max_years as $year) echo $year; ?>
                     </ul>
                   </div>
                   <input type="hidden" name="year_max">
                 </div>
               </div>
+
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">Пробег от, км</span><input class="select_input_field input_val mileage" inputmode="numeric" type="text"><span class="select_input_clear"></span></div>
@@ -496,6 +494,9 @@ function show_catalog() { ?>
             </div>
           </form>
         </div>
+
+
+        
         <div class="catalog_treidin swiper">
           <div class="treidin_wrap swiper-wrapper">
             <div class="treidin_slide swiper-slide" style="background-image: url('<?php echo bloginfo('template_url'); ?>/img/treidin.png');">

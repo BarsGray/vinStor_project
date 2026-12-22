@@ -84,7 +84,6 @@ function breadcrumbs($sep = ' / ', $args = array(), $l10n = array()) {
 function merge_numbers($num) {return str_replace([' ', '-', '(', ')'],'',(string) ($num ?? ''));}
 
 function register_cars() {
-
 	$post_labels = [
 		'name'          => 'Автомобили',
 		'singular_name' => 'Автомобиль',
@@ -93,7 +92,6 @@ function register_cars() {
 		'edit_item'     => 'Редактировать',
 		'menu_name'     => 'Автомобили'
 	];
-
 	$post_args = [
 		'labels'        => $post_labels,
 		'public'        => true,
@@ -114,9 +112,7 @@ function register_cars() {
 		'cars_transmission' => ['name' => 'Коробка передач','add'  => 'Добавить коробку передач',],
 		'cars_condition' => ['name' => 'Состояние','add'  => 'Добавить состояние',],
 	];
-
 	foreach ($taxonomies as $taxonomy => $labels) {
-
 		register_taxonomy($taxonomy, ['cars'], [
 			'labels' => [
 				'name'          => $labels['name'],
@@ -136,15 +132,10 @@ function register_cars() {
 			'show_in_rest'      => true,
 			'query_var'         => true,
 			'rewrite'           => false,
-	]);
+		]);
 	}
 }
-
 add_action('init', 'register_cars');
-
-
-
-
 
 function register_rewiews() {
 	$post_labels = array(
@@ -155,7 +146,6 @@ function register_rewiews() {
 		'edit_item' => 'Редактировать',
 		'menu_name' => 'Отзывы',
 	);
-
 	$post_args = array(
 		'labels' => $post_labels,
 		'public' => false,

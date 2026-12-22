@@ -3,7 +3,7 @@
     <div class="container">
       <form class="filter_on_main" method="get" action="/vse-avtomobili/">
         
-        <div class="multi_select_elem">
+        <div class="multi_select_elem marka">
           <div class="multi_select_input"><span class="select_input_name">Марка</span><input class="select_input_field" type="text"></div>
           <div class="multi_select_list_wrap">
             <div class="multi_select_list_head">
