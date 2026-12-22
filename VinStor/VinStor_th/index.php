@@ -2,70 +2,10 @@
   <div class="section_filter_on_main">
     <div class="container">
       <form class="filter_on_main" method="get" action="/vse-avtomobili/">
-        
-        <div class="multi_select_elem marka">
-          <div class="multi_select_input"><span class="select_input_name">Марка</span><input class="select_input_field" type="text"></div>
-          <div class="multi_select_list_wrap">
-            <div class="multi_select_list_head">
-              <div class="multi_select_list_close"></div>
-              <p class="multi_select_list_title">Марка</p>
-              <div class="multi_select_list_clear">Сбросить</div>
-              <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
-            </div>
-            <ul class="multi_select_list">
-              <li class="select_input_clear">Сбросить</li>
-              <li class="multi_select_option" data-value="Mercedes-Benz">Mercedes-Benz</li>
-              <li class="multi_select_option" data-value="Mercedes-Benq">Mercedes-Benq</li>
-              <li class="multi_select_option" data-value="Mercedes-Benw">Mercedes-Benw</li>
-              <li class="multi_select_option" data-value="BMW">BMW</li>
-              <li class="multi_select_option" data-value="Audi">Audi</li>
-              <li class="multi_select_option" data-value="Porsche">Porsche</li>
-              <li class="multi_select_option" data-value="Dongfeng">Dongfeng</li>
-            </ul>
-          </div>
-          <input type="hidden" name="marka">
-        </div>
-        <div class="multi_select_elem">
-          <div class="multi_select_input"><span class="select_input_name">Модель</span><input class="select_input_field" type="text"></div>
-          <div class="multi_select_list_wrap">
-            <div class="multi_select_list_head">
-              <div class="multi_select_list_close"></div>
-              <p class="multi_select_list_title">Модель</p>
-              <div class="multi_select_list_clear">Сбросить</div>
-              <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
-            </div>
-            <ul class="multi_select_list">
-              <li class="select_input_clear">Сбросить</li>
-              <li class="multi_select_option" data-value="C-Class">C-Class</li>
-              <li class="multi_select_option" data-value="E-Class">E-Class</li>
-              <li class="multi_select_option" data-value="GLA-Class">GLA-Class</li>
-              <li class="multi_select_option" data-value="GLE-Class">GLE-Class</li>
-              <li class="multi_select_option" data-value="S-Class">S-Class</li>
-            </ul>
-          </div>
-          <input type="hidden" name="model">
-        </div>
-        <div class="multi_select_elem">
-          <div class="multi_select_input"><span class="select_input_name">Двигатель</span><input class="select_input_field" type="text"></div>
-          <div class="multi_select_list_wrap">
-            <div class="multi_select_list_head">
-              <div class="multi_select_list_close"></div>
-              <p class="multi_select_list_title">Двигатель</p>
-              <div class="multi_select_list_clear">Сбросить</div>
-              <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
-            </div>
-            <ul class="multi_select_list">
-              <li class="select_input_clear">Сбросить</li>
-              <li class="multi_select_option" data-value="Бензин">Бензин</li>
-              <li class="multi_select_option" data-value="Дизель">Дизель</li>
-              <li class="multi_select_option" data-value="Электро">Электро</li>
-              <li class="multi_select_option" data-value="Гибрид">Гибрид</li>
-            </ul>
-          </div>
-          <input type="hidden" name="engine">
-        </div>
+        <?php create_filter_cat_field(['taxonomy' => 'cars_marka_model','name_input' => 'marka','mod_class' => 'marka','name_field' => 'Марка']); ?>
+        <?php create_filter_cat_field(['taxonomy' => 'cars_marka_model','name_input' => 'model','mod_class' => 'model','name_field' => 'Модель']); ?>
+        <?php create_filter_cat_field(['taxonomy' => 'cars_engine','name_input' => 'engine','name_field' => 'Двигатель']); ?>
         <button class="select_button">Показать авто<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 10L14 14M6.66667 11.3333C4.08934 11.3333 2 9.244 2 6.66667C2 4.08934 4.08934 2 6.66667 2C9.244 2 11.3333 4.08934 11.3333 6.66667C11.3333 9.244 9.244 11.3333 6.66667 11.3333Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg></button>
-
       </form>
     </div>
   </div>

@@ -188,11 +188,13 @@ const filterCount = document.querySelector('.filter_count');
 const inputTypeNames = {marka:'Марка',model:'Модель',engine:'Двигатель',volume:'Объём',price:'Цена',year:'Год выпуска',mileage:'Пробег',transmission:'Коробка',body:'Кузов',}
 
 const modelElem = document.querySelector('.multi_select_elem.model');
+const data_filter_model = document.querySelector('[data-filter-type="model"]');
 function filterModels(brandId) {
-  if (brandId) modelElem.classList.toggle('disabled',!brandId);
+  if (!modelElem) return;
+  modelElem.classList.toggle('disabled',!brandId);
+  if (data_filter_model) data_filter_model.classList.toggle('disabled',!brandId);
   modelElem.querySelectorAll('.multi_select_option').forEach(option => {
-    filter_model();
-    option.style.display = (option.dataset.brand === String(brandId) && brandId) ? '' : 'none';
+    option.style.display = (option.dataset.brand === brandId) ? '' : 'none';
   });
 }
 filterModels();
@@ -228,7 +230,7 @@ function closeMultiSelectList() {
   if (filterCount) updateFilterCount();
 }
 // сброс модели
-function filter_model() {
+function filterModelClear() {
   const inputBox = multiSelectElemModel.querySelector('.multi_select_input');
   const field = multiSelectElemModel.querySelector('.select_input_field');
   const items = multiSelectElemModel.querySelectorAll('.multi_select_option');
@@ -265,11 +267,13 @@ function filter_clear() {
     });
   });
 
-  const filtertabs = document.querySelectorAll('[data-filter-type]');
-  filtertabs.forEach(filtertabItem => {
-    filtertabItem.classList.remove('full');
-    filtertabItem.textContent = inputTypeNames[filtertabItem.dataset.filterType];
+  const filterTabs = document.querySelectorAll('[data-filter-type]');
+  filterTabs.forEach(filterTabItem => {
+    filterTabItem.classList.remove('full');
+    filterTabItem.textContent = inputTypeNames[filterTabItem.dataset.filterType];
   });
+
+  filterModels();
 }
 const filterReset = document.querySelector('.filter_reset');
 if(filterReset) filterReset.addEventListener('click', filter_clear);
@@ -318,6 +322,7 @@ multiSelectElem.forEach(selectElem => {
         const isItemYear = (item.closest('.year')) ? true : false;
         if (!isItemYear) item.hidden = false;
       });
+
       return;
     }
     
@@ -333,7 +338,13 @@ multiSelectElem.forEach(selectElem => {
     }
 
     const clearBtn = e.target.closest('.select_input_clear') || e.target.closest('.multi_select_list_clear') ? true : false;
-    if (clearBtn) optionsClear();
+    if (clearBtn) {
+      if (e.target.closest('.marka')) {
+        filterModelClear();
+        filterModels();
+      }
+      optionsClear();
+    }
     // Открытие / закрытие селекта
     if (e.target.closest('.disabled')) return;
     const clickedInputBox = e.target.closest('.multi_select_input');
@@ -360,6 +371,7 @@ multiSelectElem.forEach(selectElem => {
 
       if (e.target.closest('.year')) optionsClear();
       if (e.target.closest('.marka')) {
+        filterModelClear();
         optionsClear();
         filterModels(e.target.dataset.brand);
       }
@@ -465,8 +477,7 @@ if (filterData) {
   //   filterCatBot.classList.add('active');scrollNane();
   // });
   filterData.addEventListener('click', (e) => {
-    const filterDataBtn = e.target.classList.contains('filter_data_item');
-    if (!filterDataBtn) return;
+    if (!e.target.classList.contains('filter_data_item') || e.target.classList.contains('disabled')) return;
     filterCatBot.classList.add('active');
     if (!e.target.classList.contains('filter_open')) {
       const activefilter = document.querySelector(`input[name="${e.target.dataset.filterType}"]`);
