@@ -421,7 +421,6 @@ function show_catalog() { ?>
                   <input type="hidden" name="volume_max">
                 </div>
               </div>
-
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">Цена от, ₽</span><input class="select_input_field input_val price" type="text"><span class="select_input_clear"></span></div>
@@ -439,32 +438,34 @@ function show_catalog() { ?>
               </div>
 
               <?php
+              function create_filter_range_field() {
                 global $wpdb;
                 $years = $wpdb->get_row("SELECT MIN(CAST(pm.meta_value AS UNSIGNED)) AS min_year, MAX(CAST(pm.meta_value AS UNSIGNED)) AS max_year FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = 'year' AND pm.meta_value REGEXP '^[0-9]+$' AND p.post_type = 'cars' AND p.post_status = 'publish'");
                 $min_year = (int) $years->min_year;
                 $max_year = (int) $years->max_year;
               ?>
-              <div class="multi_select_elem_grup">
-                <?php for ($i = 0; $i < 2; $i++): ?>
-                  <div class="multi_select_elem year">
-                    <div class="multi_select_input"><span class="select_input_name"><?php echo ($i === 0) ? 'Год <span>выпуска</span> от' : 'до'; ?></span><input class="select_input_field" type="text"></div>
-                    <div class="multi_select_list_wrap">
-                      <div class="multi_select_list_head">
-                        <div class="multi_select_list_close"></div>
-                        <p class="multi_select_list_title"><?php echo ($i === 0) ? 'Год от' : 'Год до'; ?></p>
-                        <div class="multi_select_list_clear">Сбросить</div>
-                        <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
+                <div class="multi_select_elem_grup">
+                  <?php for ($i = 0; $i < 2; $i++): ?>
+                    <div class="multi_select_elem year">
+                      <div class="multi_select_input"><span class="select_input_name"><?php echo ($i === 0) ? 'Год <span>выпуска</span> от' : 'до'; ?></span><input class="select_input_field" type="text"></div>
+                      <div class="multi_select_list_wrap">
+                        <div class="multi_select_list_head">
+                          <div class="multi_select_list_close"></div>
+                          <p class="multi_select_list_title"><?php echo ($i === 0) ? 'Год от' : 'Год до'; ?></p>
+                          <div class="multi_select_list_clear">Сбросить</div>
+                          <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
+                        </div>
+                        <ul class="multi_select_list">
+                          <li class="select_input_clear">Сбросить</li>
+                          <?php for ($year = $min_year; $year <= $max_year; $year++) echo '<li class="multi_select_option" data-value="'.esc_attr($year).'">'.esc_attr($year).'</li>'; ?>
+                        </ul>
                       </div>
-                      <ul class="multi_select_list">
-                        <li class="select_input_clear">Сбросить</li>
-                        <?php for ($year = $min_year; $year <= $max_year; $year++) echo '<li class="multi_select_option" data-value="'.esc_attr($year).'">'.esc_attr($year).'</li>'; ?>
-                      </ul>
+                      <input type="hidden" name="<?php echo ($i === 0) ? 'year_min' : 'year_max'; ?>">
                     </div>
-                    <input type="hidden" name="<?php echo ($i === 0) ? 'year_min' : 'year_max'; ?>">
-                  </div>
-                <?php endfor; ?>
-              </div>
-
+                  <?php endfor; ?>
+                </div>
+              <?php } ?>
+              <?php create_filter_range_field(); ?>
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">Пробег от, км</span><input class="select_input_field input_val mileage" inputmode="numeric" type="text"><span class="select_input_clear"></span></div>
