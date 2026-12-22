@@ -187,6 +187,15 @@ const inputsHidden = document.querySelectorAll('.multi_select_elem input[type="h
 const filterCount = document.querySelector('.filter_count');
 const inputTypeNames = {marka:'Марка',model:'Модель',engine:'Двигатель',volume:'Объём',price:'Цена',year:'Год выпуска',mileage:'Пробег',transmission:'Коробка',body:'Кузов',}
 
+function updateFilterCount() {
+  let inputNames = [];
+  inputsHidden.forEach(e => { if (e.value && !inputNames.includes(e.name.replace(/_(min|max)$/))) inputNames.push(e.name.replace(/_(min|max)$/)); });
+  const i = inputNames.length;
+  filterCount.parentElement.classList.toggle('active', i > 0);
+  filterCount.style.display = i ? 'flex' : 'none';
+  filterCount.textContent = i;
+}
+// Фильтрация моделей
 const modelElem = document.querySelector('.multi_select_elem.model');
 const data_filter_model = document.querySelector('[data-filter-type="model"]');
 function filterModels(brandId) {
@@ -199,14 +208,6 @@ function filterModels(brandId) {
 }
 filterModels();
 
-function updateFilterCount() {
-  let inputNames = [];
-  inputsHidden.forEach(e => { if (e.value && !inputNames.includes(e.name.replace(/_(min|max)$/))) inputNames.push(e.name.replace(/_(min|max)$/)); });
-  const i = inputNames.length;
-  filterCount.parentElement.classList.toggle('active', i > 0);
-  filterCount.style.display = i ? 'flex' : 'none';
-  filterCount.textContent = i;
-}
 // Закрытие всех селектов
 function closeMultiSelectList() {
   multiSelectInput.forEach(inputBox => {
