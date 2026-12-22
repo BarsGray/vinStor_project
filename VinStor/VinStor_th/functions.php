@@ -312,28 +312,84 @@ function show_catalog() { ?>
                   </span>
                 </label>
               </div>
-              <div class="multi_select_elem marka">
-                <div class="multi_select_input"><span class="select_input_name">Марка</span><input class="select_input_field" type="text"></div>
-                <div class="multi_select_list_wrap">
-                  <div class="multi_select_list_head">
-                    <div class="multi_select_list_close"></div>
-                    <p class="multi_select_list_title">Марка</p>
-                    <div class="multi_select_list_clear">Сбросить</div>
-                    <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
+
+              <?php function create_filter_cat_field($params = []) {
+                $params = array_merge(['taxonomy' => '','mod_class' => '','name_field' => '','name_input' => ''], $params);
+                $terms = get_terms(['taxonomy' => $params['taxonomy'],'hide_empty' => true,'parent' => 0]);
+              ?>
+                <div class="multi_select_elem <?php echo $params['mod_class']; ?>">
+                  <div class="multi_select_input"><span class="select_input_name"><?php echo $params['name_field']; ?></span><input class="select_input_field" type="text"></div>
+                  <div class="multi_select_list_wrap">
+                    <div class="multi_select_list_head">
+                      <div class="multi_select_list_close"></div>
+                      <p class="multi_select_list_title"><?php echo $params['name_field']; ?></p>
+                      <div class="multi_select_list_clear">Сбросить</div>
+                      <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
+                    </div>
+                    <ul class="multi_select_list">
+                      <li class="select_input_clear">Сбросить</li>
+                      <?php foreach($terms as $term): ?>
+                        <li class="multi_select_option" data-value="<?php echo $term->name; ?>"><?php echo $term->name; ?></li>
+                      <?php endforeach; ?>
+                    </ul>
                   </div>
-                  <ul class="multi_select_list">
-                    <li class="select_input_clear">Сбросить</li>
-                    <li class="multi_select_option" data-value="Mercedes-Benz">Mercedes-Benz</li>
-                    <li class="multi_select_option" data-value="Mercedes-Benq">Mercedes-Benq</li>
-                    <li class="multi_select_option" data-value="Mercedes-Benw">Mercedes-Benw</li>
-                    <li class="multi_select_option" data-value="BMW">BMW</li>
-                    <li class="multi_select_option" data-value="Audi">Audi</li>
-                    <li class="multi_select_option" data-value="Porsche">Porsche</li>
-                    <li class="multi_select_option" data-value="Dongfeng">Dongfeng</li>
-                  </ul>
+                  <input type="hidden" name="<?php echo $params['name_input']; ?>">
                 </div>
-                <input type="hidden" name="marka">
-              </div>
+              <?php }
+
+
+                // $taxonomies = get_object_taxonomies('cars', 'objects');
+                // foreach ($taxonomies as $taxonomy) {
+                //   // echo $taxonomy->name;
+                //   // echo $taxonomy->label;
+                //   echo '<pre>';
+                //   print_r($taxonomy);
+                //   echo '</pre>';
+                // }
+
+                // $taxonomies = get_object_taxonomies('cars', 'objects');
+                // foreach ($taxonomies as $taxonomy) {
+                //   $terms = get_terms([
+                //     'taxonomy'   => $taxonomy->name,
+                //     'hide_empty' => true,
+                //     'parent'     => 0,
+                //   ]);
+                //   if (is_wp_error($terms)) {
+                //     continue;
+                //   }
+                //   foreach ($terms as $term) {
+                //     echo esc_html($term->name) . '<br>';
+                //   }
+                // }
+
+                // $taxonomies = get_object_taxonomies('cars', 'objects');
+                // foreach ($taxonomies as $taxonomy) {
+                //   $terms = get_terms([
+                //     'taxonomy'   => $taxonomy->name,
+                //     'hide_empty' => true,
+                //     'parent'     => 0,
+                //   ]);
+                //   if (is_wp_error($terms)) {
+                //     continue;
+                //   }
+                //   foreach ($terms as $term) {
+                //     echo '<strong>' . esc_html($term->name) . '</strong><br>';
+                //     // Получаем дочерние термины
+                //     $children = get_terms([
+                //       'taxonomy'   => $taxonomy->name,
+                //       'hide_empty' => true,
+                //       'parent'     => $term->term_id,
+                //     ]);
+                //     if (is_wp_error($children)) {
+                //       continue;
+                //     }
+                //     foreach ($children as $child) {
+                //       echo '&nbsp;&nbsp;— ' . esc_html($child->name) . '<br>';
+                //     }
+                //   }
+                // }
+              ?>
+              <?php create_filter_cat_field(['taxonomy' => 'cars_marka_model','name_input' => 'marka','mod_class' => 'marka','name_field' => 'Марка']); ?>
               <div class="multi_select_elem">
                 <div class="multi_select_input"><span class="select_input_name">Модель</span><input class="select_input_field" type="text"></div>
                 <div class="multi_select_list_wrap">
@@ -354,25 +410,7 @@ function show_catalog() { ?>
                 </div>
                 <input type="hidden" name="model">
               </div>
-              <div class="multi_select_elem">
-                <div class="multi_select_input"><span class="select_input_name">Двигатель</span><input class="select_input_field" type="text"></div>
-                <div class="multi_select_list_wrap">
-                  <div class="multi_select_list_head">
-                    <div class="multi_select_list_close"></div>
-                    <p class="multi_select_list_title">Двигатель</p>
-                    <div class="multi_select_list_clear">Сбросить</div>
-                    <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
-                  </div>
-                  <ul class="multi_select_list">
-                    <li class="select_input_clear">Сбросить</li>
-                    <li class="multi_select_option" data-value="Бензин">Бензин</li>
-                    <li class="multi_select_option" data-value="Дизель">Дизель</li>
-                    <li class="multi_select_option" data-value="Электро">Электро</li>
-                    <li class="multi_select_option" data-value="Гибрид">Гибрид</li>
-                  </ul>
-                </div>
-                <input type="hidden" name="engine">
-              </div>
+              <?php create_filter_cat_field(['taxonomy' => 'cars_engine','name_input' => 'engine','name_field' => 'Двигатель']); ?>
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">Объём от, л</span><input class="select_input_field input_val volume" type="text"><span class="select_input_clear"></span></div>
@@ -383,6 +421,7 @@ function show_catalog() { ?>
                   <input type="hidden" name="volume_max">
                 </div>
               </div>
+
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">Цена от, ₽</span><input class="select_input_field input_val price" type="text"><span class="select_input_clear"></span></div>
@@ -393,89 +432,37 @@ function show_catalog() { ?>
                   <input type="hidden" name="price_max">
                 </div>
               </div>
-              <div class="multi_select_elem_wrap">
-                <div class="multi_select_elem">
-                  <div class="multi_select_input"><span class="select_input_name">Кузов</span><input class="select_input_field" type="text"></div>
-                  <div class="multi_select_list_wrap">
-                    <div class="multi_select_list_head">
-                      <div class="multi_select_list_close"></div>
-                      <p class="multi_select_list_title">Кузов</p>
-                      <div class="multi_select_list_clear">Сбросить</div>
-                      <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
-                    </div>
-                    <ul class="multi_select_list">
-                      <li class="select_input_clear">Сбросить</li>
-                      <li class="multi_select_option" data-value="Бензин">Бензин</li>
-                      <li class="multi_select_option" data-value="Дизель">Дизель</li>
-                      <li class="multi_select_option" data-value="Электро">Электро</li>
-                      <li class="multi_select_option" data-value="Гибрид">Гибрид</li>
-                    </ul>
-                  </div>
-                  <input type="hidden" name="body">
-                </div>
-                <div class="multi_select_elem">
-                  <div class="multi_select_input"><span class="select_input_name">Коробка</span><input class="select_input_field" type="text"></div>
-                  <div class="multi_select_list_wrap">
-                    <div class="multi_select_list_head">
-                      <div class="multi_select_list_close"></div>
-                      <p class="multi_select_list_title">Коробка</p>
-                      <div class="multi_select_list_clear">Сбросить</div>
-                      <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
-                    </div>
-                    <ul class="multi_select_list">
-                      <li class="select_input_clear">Сбросить</li>
-                      <li class="multi_select_option" data-value="Автомат">Автомат</li>
-                      <li class="multi_select_option" data-value="Механика">Механика</li>
-                      <li class="multi_select_option" data-value="Вариатор">Вариатор</li>
-                    </ul>
-                  </div>
-                  <input type="hidden" name="transmission">
-                </div>
-              </div>
 
+              <div class="multi_select_elem_wrap">
+                <?php create_filter_cat_field(['taxonomy' => 'cars_body','name_input' => 'body','name_field' => 'Кузов']); ?>
+                <?php create_filter_cat_field(['taxonomy' => 'cars_transmission','name_input' => 'transmission','name_field' => 'Коробка']); ?>
+              </div>
 
               <?php
                 global $wpdb;
                 $years = $wpdb->get_row("SELECT MIN(CAST(pm.meta_value AS UNSIGNED)) AS min_year, MAX(CAST(pm.meta_value AS UNSIGNED)) AS max_year FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = 'year' AND pm.meta_value REGEXP '^[0-9]+$' AND p.post_type = 'cars' AND p.post_status = 'publish'");
                 $min_year = (int) $years->min_year;
                 $max_year = (int) $years->max_year;
-                $min_max_years = [];
-                for ($year = $min_year; $year <= $max_year; $year++) $min_max_years[] = '<li class="multi_select_option" data-value="'.esc_attr($year).'">'.esc_attr($year).'</li>';
               ?>
-
               <div class="multi_select_elem_grup">
-                <div class="multi_select_elem year">
-                  <div class="multi_select_input"><span class="select_input_name">Год <span>выпуска</span> от</span><input class="select_input_field" type="text"></div>
-                  <div class="multi_select_list_wrap">
-                    <div class="multi_select_list_head">
-                      <div class="multi_select_list_close"></div>
-                      <p class="multi_select_list_title">Год от</p>
-                      <div class="multi_select_list_clear">Сбросить</div>
-                      <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
+                <?php for ($i = 0; $i < 2; $i++): ?>
+                  <div class="multi_select_elem year">
+                    <div class="multi_select_input"><span class="select_input_name"><?php echo ($i === 0) ? 'Год <span>выпуска</span> от' : 'до'; ?></span><input class="select_input_field" type="text"></div>
+                    <div class="multi_select_list_wrap">
+                      <div class="multi_select_list_head">
+                        <div class="multi_select_list_close"></div>
+                        <p class="multi_select_list_title"><?php echo ($i === 0) ? 'Год от' : 'Год до'; ?></p>
+                        <div class="multi_select_list_clear">Сбросить</div>
+                        <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
+                      </div>
+                      <ul class="multi_select_list">
+                        <li class="select_input_clear">Сбросить</li>
+                        <?php for ($year = $min_year; $year <= $max_year; $year++) echo '<li class="multi_select_option" data-value="'.esc_attr($year).'">'.esc_attr($year).'</li>'; ?>
+                      </ul>
                     </div>
-                    <ul class="multi_select_list">
-                      <li class="select_input_clear">Сбросить</li>
-                      <?php foreach($min_max_years as $year) echo $year; ?>
-                    </ul>
+                    <input type="hidden" name="<?php echo ($i === 0) ? 'year_min' : 'year_max'; ?>">
                   </div>
-                  <input type="hidden" name="year_min">
-                </div>
-                <div class="multi_select_elem year">
-                  <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field" type="text"></div>
-                  <div class="multi_select_list_wrap">
-                    <div class="multi_select_list_head">
-                      <div class="multi_select_list_close"></div>
-                      <p class="multi_select_list_title">Год до</p>
-                      <div class="multi_select_list_clear">Сбросить</div>
-                      <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
-                    </div>
-                    <ul class="multi_select_list">
-                      <li class="select_input_clear">Сбросить</li>
-                      <?php foreach($min_max_years as $year) echo $year; ?>
-                    </ul>
-                  </div>
-                  <input type="hidden" name="year_max">
-                </div>
+                <?php endfor; ?>
               </div>
 
               <div class="multi_select_elem_grup">
@@ -496,7 +483,7 @@ function show_catalog() { ?>
         </div>
 
 
-        
+
         <div class="catalog_treidin swiper">
           <div class="treidin_wrap swiper-wrapper">
             <div class="treidin_slide swiper-slide" style="background-image: url('<?php echo bloginfo('template_url'); ?>/img/treidin.png');">
