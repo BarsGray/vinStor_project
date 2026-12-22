@@ -185,6 +185,14 @@ const multiSelectElem = document.querySelectorAll('.multi_select_elem');
 const inputsHidden = document.querySelectorAll('.multi_select_elem input[type="hidden"]');
 const filterCount = document.querySelector('.filter_count');
 const inputTypeNames = {marka:'Марка',model:'Модель',engine:'Двигатель',volume:'Объём',price:'Цена',year:'Год выпуска',mileage:'Пробег',transmission:'Коробка',body:'Кузов',}
+
+const modelElem = document.querySelector('.multi_select_elem.model');
+function filterModels(brandId) {
+  modelElem.querySelectorAll('.multi_select_option').forEach(option => {
+    option.hidden = option.dataset.brand !== String(brandId);
+  });
+}
+
 function updateFilterCount() {
   let inputNames = [];
   inputsHidden.forEach(e => { if (e.value && !inputNames.includes(e.name.replace(/_(min|max)$/))) inputNames.push(e.name.replace(/_(min|max)$/)); });
