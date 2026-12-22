@@ -189,6 +189,7 @@ const inputTypeNames = {marka:'Марка',model:'Модель',engine:'Двиг
 
 const modelElem = document.querySelector('.multi_select_elem.model');
 function filterModels(brandId) {
+  if (brandId) modelElem.classList.toggle('disabled',!brandId);
   modelElem.querySelectorAll('.multi_select_option').forEach(option => {
     filter_model();
     option.style.display = (option.dataset.brand === String(brandId) && brandId) ? '' : 'none';
@@ -334,6 +335,7 @@ multiSelectElem.forEach(selectElem => {
     const clearBtn = e.target.closest('.select_input_clear') || e.target.closest('.multi_select_list_clear') ? true : false;
     if (clearBtn) optionsClear();
     // Открытие / закрытие селекта
+    if (e.target.closest('.disabled')) return;
     const clickedInputBox = e.target.closest('.multi_select_input');
     if (clickedInputBox) {
       const input = clickedInputBox.querySelector('.select_input_field');

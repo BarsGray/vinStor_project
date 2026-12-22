@@ -179,7 +179,7 @@ function create_filter_cat_field($params = []) {
   $params = array_merge(['taxonomy' => '','mod_class' => '','name_field' => '','name_input' => ''], $params);
   $terms = get_terms(['taxonomy' => $params['taxonomy'],'hide_empty' => true,'parent' => 0]);
 ?>
-  <div class="multi_select_elem <?php echo $params['mod_class']; ?>">
+  <div class="multi_select_elem <?php echo $params['mod_class']; echo $params['name_input'] === 'model' ?  ' disabled' : '' ?>">
     <div class="multi_select_input"><span class="select_input_name"><?php echo $params['name_field']; ?></span><input class="select_input_field" type="text"></div>
     <div class="multi_select_list_wrap">
       <div class="multi_select_list_head">
