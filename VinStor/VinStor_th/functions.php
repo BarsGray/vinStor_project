@@ -200,7 +200,7 @@ function create_filter_cat_field($params = []) {
             }
           } else {
             foreach($terms as $term) { ?>
-              <li class="multi_select_option" data-value="<?php echo $term->name; ?>"><?php echo $term->name; ?></li>
+              <li class="multi_select_option" <?php echo ($params['name_input'] === 'marka') ? "data-brand=\"{$term->term_id}\"":''; ?>" data-value="<?php echo $term->name; ?>"><?php echo $term->name; ?></li>
           <?php }
           } ?>
       </ul>

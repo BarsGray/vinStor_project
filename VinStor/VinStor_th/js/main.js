@@ -181,6 +181,7 @@ document.querySelectorAll('.product_gallery').forEach((galleryEl) => {
 // ================================================================================
 const multiSelectInput = document.querySelectorAll('.multi_select_input');
 const multiSelectElem = document.querySelectorAll('.multi_select_elem');
+const multiSelectElemModel = document.querySelector('.multi_select_elem.model');
 // Обновление колличества филшьтров на кнопке Фильтры
 const inputsHidden = document.querySelectorAll('.multi_select_elem input[type="hidden"]');
 const filterCount = document.querySelector('.filter_count');
@@ -189,9 +190,11 @@ const inputTypeNames = {marka:'Марка',model:'Модель',engine:'Двиг
 const modelElem = document.querySelector('.multi_select_elem.model');
 function filterModels(brandId) {
   modelElem.querySelectorAll('.multi_select_option').forEach(option => {
-    option.hidden = option.dataset.brand !== String(brandId);
+    filter_model();
+    option.style.display = (option.dataset.brand === String(brandId) && brandId) ? '' : 'none';
   });
 }
+filterModels();
 
 function updateFilterCount() {
   let inputNames = [];
@@ -223,6 +226,24 @@ function closeMultiSelectList() {
   document.querySelectorAll('.select_input_field_mob').forEach(inputMob => {inputMob.value = '';});
   if (filterCount) updateFilterCount();
 }
+// сброс модели
+function filter_model() {
+  const inputBox = multiSelectElemModel.querySelector('.multi_select_input');
+  const field = multiSelectElemModel.querySelector('.select_input_field');
+  const items = multiSelectElemModel.querySelectorAll('.multi_select_option');
+  const hiddenInput = multiSelectElemModel.querySelector('input[type="hidden"]');
+
+  hiddenInput.value = '';
+  field.value = '';
+  field.placeholder = '';
+
+  inputBox.classList.remove('full');
+
+  items.forEach(item => {
+    item.classList.remove('active');
+    item.hidden = false;
+  });
+}
 // сброс фильтра
 function filter_clear() {
   multiSelectElem.forEach(selectElem => {
@@ -230,8 +251,6 @@ function filter_clear() {
     const field = selectElem.querySelector('.select_input_field');
     const items = selectElem.querySelectorAll('.multi_select_option');
     const hiddenInput = selectElem.querySelector('input[type="hidden"]');
-    
-    selected = [];
 
     hiddenInput.value = '';
     field.value = '';
@@ -335,9 +354,13 @@ multiSelectElem.forEach(selectElem => {
     // Выбор опции
     const option = e.target.closest('.multi_select_option');
     if (option) {
+      selected = hiddenInput.value.split(',').map(v => v.trim()).filter(Boolean);
 
       if (e.target.closest('.year')) optionsClear();
-      if (e.target.closest('.marka')) optionsClear();
+      if (e.target.closest('.marka')) {
+        optionsClear();
+        filterModels(e.target.dataset.brand);
+      }
 
       option.classList.toggle('active');
       const value = option.dataset.value;
@@ -363,6 +386,8 @@ multiSelectElem.forEach(selectElem => {
       }
       
       field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => (value.length > sliceChers && !field.closest('.marka')) ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
+
+      selected = [];
     }
   });
   // ===== field =============================================================
