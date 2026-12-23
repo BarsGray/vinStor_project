@@ -219,8 +219,8 @@ function closeMultiSelectList() {
       inputBox.classList.toggle('full', !!input.value.trim());
 
       const filterType = nameFields.find(name => input.classList.contains(name));
-      const filtertab = document.querySelector(`[data-filter-type="${filterType}"]`);
-      if (!!input.value.trim()) filtertab.classList.add('full');
+      const filterTab = document.querySelector(`[data-filter-type="${filterType}"]`);
+      if (!!input.value.trim()) filterTab.classList.add('full');
       return;
     }
     input.value = '';
@@ -287,7 +287,7 @@ multiSelectElem.forEach(selectElem => {
   const hiddenInput = selectElem.querySelector('input[type="hidden"]');
 
   const filterTypeInp = hiddenInput.name.replace(/_(min|max)$/, '');
-  const filtertab = document.querySelector(`[data-filter-type="${filterTypeInp}"]`);
+  const filterTab = document.querySelector(`[data-filter-type="${filterTypeInp}"]`);
   // ===== click =============================================================
   selectElem.addEventListener('click', (e) => {
     // Очистка селекта
@@ -299,7 +299,7 @@ multiSelectElem.forEach(selectElem => {
       field.placeholder = '';
 
       inputBox.classList.remove('full');
-      if (filtertab) {
+      if (filterTab) {
         if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) {
           const minMaxInputs = document.querySelectorAll(`input[name*="${filterTypeInp}"]`);
           if (minMaxInputs) {
@@ -308,19 +308,19 @@ multiSelectElem.forEach(selectElem => {
             if (isEmptyField > 0) {
               rangeValues();
             } else {
-              filtertab.classList.remove('full');
-              filtertab.textContent = inputTypeNames[filterTypeInp];
+              filterTab.classList.remove('full');
+              filterTab.textContent = inputTypeNames[filterTypeInp];
             }
           }
         } else {
-          filtertab.classList.remove('full');
-          filtertab.textContent = inputTypeNames[filterTypeInp];
+          filterTab.classList.remove('full');
+          filterTab.textContent = inputTypeNames[filterTypeInp];
         }
       }
       items.forEach(item => {
         item.classList.remove('active');
-        const isItemYear = (item.closest('.year')) ? true : false;
-        if (!isItemYear) item.hidden = false;
+        const isItem = (item.closest('.year') || item.closest('.volume')) ? true : false;
+        if (!isItem) item.hidden = false;
       });
 
       return;
@@ -334,7 +334,7 @@ multiSelectElem.forEach(selectElem => {
 
       const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
       const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
-      filtertab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
+      filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
     }
 
     const clearBtn = e.target.closest('.select_input_clear') || e.target.closest('.multi_select_list_clear') ? true : false;
@@ -369,6 +369,7 @@ multiSelectElem.forEach(selectElem => {
     if (option) {
       selected = hiddenInput.value.split(',').map(v => v.trim()).filter(Boolean);
 
+      if (e.target.closest('.volume')) optionsClear();
       if (e.target.closest('.year')) optionsClear();
       if (e.target.closest('.marka')) {
         filterModelClear();
@@ -386,7 +387,7 @@ multiSelectElem.forEach(selectElem => {
       }
 
       inputBox.classList.toggle('full',selected.length !== 0);
-      if (filtertab) filtertab.classList.toggle('full',selected.length !== 0);
+      if (filterTab) filterTab.classList.toggle('full',selected.length !== 0);
 
       hiddenInput.value = selected.join(',');
 
@@ -394,12 +395,12 @@ multiSelectElem.forEach(selectElem => {
       const remaining = selected.length - remainingCount;
       const sliceChers = inputBox.clientWidth > 300 ? 8 : 5;
 
-      if (filtertab) {
+      if (filterTab) {
         if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) rangeValues();
-        else filtertab.textContent = selected.length ? selected.slice(0, 1).join(', ') + (selected.length > 1 ? ` +${selected.length - 1}` : '') : inputTypeNames[filterTypeInp];
+        else filterTab.textContent = selected.length ? selected.slice(0, 1).join(', ') + (selected.length > 1 ? ` +${selected.length - 1}` : '') : inputTypeNames[filterTypeInp];
       }
       
-      field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => (value.length > sliceChers && !field.closest('.marka')) ? value.slice(0, sliceChers) + '..' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
+      field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => (value.length > sliceChers && !field.closest('.marka')) ? value.slice(0, sliceChers) + '..' : field.closest('.volume') ? value + ' л' : value).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
 
       selected = [];
     }
@@ -409,15 +410,9 @@ multiSelectElem.forEach(selectElem => {
   function handleFieldInput(activeField) {
     if (!activeField) return;
     if (!activeField.classList.contains('input_val')) {
-      if (activeField.closest('.year')) activeField.value = activeField.value.replace(/\D/g, ''); // только цифры
-      if (window.innerWidth < 900) {
-        if (!activeField.classList.contains('select_input_field_mob') && activeField.closest('.filter_on_catalog')) {activeField.readOnly = false; return;}
-        const query = activeField.value.toLowerCase().trim();
-        items.forEach(item => {
-          const text = item.textContent.toLowerCase();
-          item.hidden = !text.includes(query);
-        });
-        return;
+      if (activeField.closest('.year') || activeField.closest('.volume')) activeField.value = activeField.value.replace(/\D/g, ''); // только цифры
+      if (window.innerWidth < 900 && !activeField.classList.contains('select_input_field_mob') && activeField.closest('.filter_on_catalog')) {
+        activeField.readOnly = false; return;
       }
       const query = activeField.value.toLowerCase().trim();
       items.forEach(item => {
@@ -431,11 +426,10 @@ multiSelectElem.forEach(selectElem => {
       let pref = '';
       if (filterTypeInp === 'price') pref =  ' ₽';
       if (filterTypeInp === 'mileage') pref = ' км';
-      if (filterTypeInp === 'volume') pref = ' л';
 
       const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
       const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
-      filtertab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
+      filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
     }
   }
   // Обработка blur
@@ -444,7 +438,6 @@ multiSelectElem.forEach(selectElem => {
     const isInputVal = activeField.classList.contains('input_val');
     if (isInputVal && activeField.classList.contains('price') && hiddenInput.value) {activeField.value += ' ₽';}
     if (isInputVal && activeField.classList.contains('mileage') && hiddenInput.value) {activeField.value += ' км';}
-    if (isInputVal && activeField.classList.contains('volume') && hiddenInput.value) {activeField.value += ' л';}
   }
   // Обработка focus
   function handleFieldFocus(activeField) {
@@ -452,7 +445,6 @@ multiSelectElem.forEach(selectElem => {
     const isInputVal = activeField.classList.contains('input_val');
     if (isInputVal && activeField.classList.contains('price')) {activeField.value = activeField.value.replace(/\s₽$/, '');}
     if (isInputVal && activeField.classList.contains('mileage')) {activeField.value = activeField.value.replace(/\sкм$/, '');}
-    if (isInputVal && activeField.classList.contains('volume')) {activeField.value = activeField.value.replace(/\sл$/, '');}
   }
   // Подключаем обработчики к полям
   [field, fieldMob].forEach(input => {

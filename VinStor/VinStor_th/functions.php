@@ -150,34 +150,51 @@ function show_rewiews() { ?>
 function create_filter_range_field($field) {
   global $wpdb;
   $values = '';
-  if ($field === 'year')
-    $values = $wpdb->get_row("SELECT MIN(CAST(pm.meta_value AS UNSIGNED)) AS min, MAX(CAST(pm.meta_value AS UNSIGNED)) AS max FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '{$field}' AND pm.meta_value REGEXP '^[0-9]+$' AND p.post_type = 'cars' AND p.post_status = 'publish'");
-  elseif ($field === 'volume')
-    $values = $wpdb->get_row("SELECT MIN(CAST(REPLACE(pm.meta_value, ',', '.') AS DECIMAL(10,2))) AS min, MAX(CAST(REPLACE(pm.meta_value, ',', '.') AS DECIMAL(10,2))) AS max FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '{$field}' AND pm.meta_value REGEXP '^[0-9]+([,.][0-9]+)?$' AND p.post_type = 'cars' AND p.post_status = 'publish'");
-  
   $step = 1;
-  if ($field === 'volume') $step = 0.1;
+  $min = 0;
+  $max = 0;
+  $prefix = '';
 
-  $min = (float) $values->min;
-  $max = (float) $values->max; ?>
-
+  if ($field === 'year') {
+    $values = $wpdb->get_row("SELECT MIN(CAST(pm.meta_value AS UNSIGNED)) AS min, MAX(CAST(pm.meta_value AS UNSIGNED)) AS max FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '{$field}' AND pm.meta_value REGEXP '^[0-9]+$' AND p.post_type = 'cars' AND p.post_status = 'publish'");
+    $min = (int) $values->min;
+    $max = (int) $values->max;
+  }
+  elseif ($field === 'volume') {
+    $values = $wpdb->get_row("SELECT MIN(CAST(REPLACE(pm.meta_value, ',', '.') AS DECIMAL(10,2))) AS min, MAX(CAST(REPLACE(pm.meta_value, ',', '.') AS DECIMAL(10,2))) AS max FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '{$field}' AND pm.meta_value REGEXP '^[0-9]+([,.][0-9]+)?$' AND p.post_type = 'cars' AND p.post_status = 'publish'");
+    $step = 0.1;
+    $prefix = ' л';
+    $min = (float) $values->min;
+    $max = (float) $values->max;
+  } ?>
+  
   <div class="multi_select_elem_grup">
     <?php for ($i = 0; $i < 2; $i++): ?>
-      <div class="multi_select_elem year">
-        <div class="multi_select_input"><span class="select_input_name"><?php echo ($i === 0) ? 'Год <span>выпуска</span> от' : 'до'; ?></span><input class="select_input_field" type="text"></div>
+      <div class="multi_select_elem <?php echo $field; ?>">
+        <?php if ($field === 'year'): ?>
+          <div class="multi_select_input"><span class="select_input_name"><?php echo ($i === 0) ? 'Год <span>выпуска</span> от' : 'до'; ?></span><input class="select_input_field" type="text"></div>
+        <?php endif; ?>
+        <?php if ($field === 'volume'): ?>
+          <div class="multi_select_input"><span class="select_input_name"><?php echo ($i === 0) ? 'Объём от, л' : 'до'; ?></span><input class="select_input_field" type="text"></div>
+        <?php endif; ?>
         <div class="multi_select_list_wrap">
           <div class="multi_select_list_head">
             <div class="multi_select_list_close"></div>
-            <p class="multi_select_list_title"><?php echo ($i === 0) ? 'Год от' : 'Год до'; ?></p>
+            <?php if ($field === 'year'): ?>
+              <p class="multi_select_list_title"><?php echo ($i === 0) ? 'Год от' : 'Год до'; ?></p>
+            <?php endif; ?>
+            <?php if ($field === 'volume'): ?>
+              <p class="multi_select_list_title"><?php echo ($i === 0) ? 'Объём от' : 'Объём до'; ?></p>
+            <?php endif; ?>
             <div class="multi_select_list_clear">Сбросить</div>
             <div class="input_field_mob_wrap"><input class="select_input_field_mob" placeholder="Поиск" type="text"></div>
           </div>
           <ul class="multi_select_list">
             <li class="select_input_clear">Сбросить</li>
-            <?php for ($value = $min; $value <= $max; $value += $step) echo '<li class="multi_select_option" data-value="'.esc_attr($value).'">'.esc_attr($value).'</li>'; ?>
+            <?php for ($value = $min; $value <= $max; $value += $step) echo '<li class="multi_select_option" data-value="'.$value.'">'.$value.$prefix.'</li>'; ?>
           </ul>
         </div>
-        <input type="hidden" name="<?php echo ($i === 0) ? 'year_min' : 'year_max'; ?>">
+        <input type="hidden" name="<?php echo ($i === 0) ? "{$field}_min" : "{$field}_max"; ?>">
       </div>
     <?php endfor; ?>
   </div>
@@ -297,8 +314,8 @@ function show_catalog() { ?>
       $args = [
         'post_type'      => 'cars',
         'post_status'    => 'publish',
-        'posts_per_page' => 2,
-        // 'posts_per_page' => 12,
+        // 'posts_per_page' => 2,
+        'posts_per_page' => 12,
         'paged'          => max(1, get_query_var('paged')),
         'orderby'        => 'date',
         'order'          => 'DESC',
@@ -358,18 +375,17 @@ function show_catalog() { ?>
               <?php create_filter_cat_field(['taxonomy' => 'cars_marka_model','name_input' => 'marka','mod_class' => 'marka','name_field' => 'Марка']); ?>
               <?php create_filter_cat_field(['taxonomy' => 'cars_marka_model','name_input' => 'model','mod_class' => 'model','name_field' => 'Модель']); ?>
               <?php create_filter_cat_field(['taxonomy' => 'cars_engine','name_input' => 'engine','name_field' => 'Двигатель']); ?>
-              <div class="multi_select_elem_grup">
-                <?php create_filter_range_field('volume'); ?>
-
-                <!-- <div class="multi_select_elem text_input">
+              <?php create_filter_range_field('volume'); ?>
+              <!-- <div class="multi_select_elem_grup">
+                <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">Объём от, л</span><input class="select_input_field input_val volume" type="text"><span class="select_input_clear"></span></div>
                   <input type="hidden" name="volume_min">
                 </div>
                 <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val volume" type="text"><span class="select_input_clear"></span></div>
                   <input type="hidden" name="volume_max">
-                </div> -->
-              </div>
+                </div>
+              </div> -->
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">Цена от, ₽</span><input class="select_input_field input_val price" type="text"><span class="select_input_clear"></span></div>
