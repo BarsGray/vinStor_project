@@ -206,7 +206,6 @@ function filterModels(brandId) {
     option.style.display = (option.dataset.brand === brandId) ? '' : 'none';
   });
 }
-filterModels();
 // Закрытие всех селектов
 function closeMultiSelectList() {
   multiSelectInput.forEach(inputBox => {
@@ -367,7 +366,7 @@ multiSelectElem.forEach(selectElem => {
     // Выбор опции
     const option = e.target.closest('.multi_select_option');
     if (option) {
-      selected = hiddenInput.value.split(',').map(v => v.trim()).filter(Boolean);
+      selected = hiddenInput.value.split(', ').map(v => v.trim()).filter(Boolean);
 
       if (e.target.closest('.volume')) optionsClear();
       if (e.target.closest('.year')) optionsClear();
@@ -389,7 +388,7 @@ multiSelectElem.forEach(selectElem => {
       inputBox.classList.toggle('full',selected.length !== 0);
       if (filterTab) filterTab.classList.toggle('full',selected.length !== 0);
 
-      hiddenInput.value = selected.join(',');
+      hiddenInput.value = selected.join(', ');
 
       const remainingCount = inputBox.clientWidth > 250 ? 3 : 1;
       const remaining = selected.length - remainingCount;

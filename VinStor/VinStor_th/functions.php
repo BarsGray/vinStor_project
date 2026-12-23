@@ -203,11 +203,17 @@ function create_filter_range_field($field) {
 function create_filter_cat_field($params = []) {
   $params = array_merge(['taxonomy' => '','mod_class' => '','name_field' => '','name_input' => ''], $params);
   $terms = get_terms(['taxonomy' => $params['taxonomy'],'hide_empty' => true,'parent' => 0]);
+  
+  $arr_values = [];
+  if (isset($_GET[$params['name_input']])) $arr_values = array_filter(array_map('trim', explode(',', $_GET[$params['name_input']])));
 
-  if ($_GET[$params['name_input']]) echo $_GET[$params['name_input']];
+  $is_model = $params['name_input'] === 'model';
+  $marka_is_checked = $is_model && isset($_GET['marka']) && $_GET['marka'] !== '';
+  $check_values = isset($_GET[$params['name_input']]) ? $_GET[$params['name_input']] : '';
+
 ?>
-  <div class="multi_select_elem <?php echo $params['mod_class']; echo $params['name_input'] === 'model' ?  ' disabled' : '' ?>">
-    <div class="multi_select_input"><span class="select_input_name"><?php echo $params['name_field']; ?></span><input class="select_input_field" type="text"></div>
+  <div class="multi_select_elem <?php  echo $params['mod_class']; echo ($is_model && !$marka_is_checked) ? ' disabled' : ''; ?>">
+    <div class="multi_select_input <?php echo $check_values ? 'full' : '';?>"><span class="select_input_name"><?php echo $params['name_field']; ?></span><input class="select_input_field" type="text" <?php echo $check_values ? "placeholder=\"{$check_values}\"":''; ?>></div>
     <div class="multi_select_list_wrap">
       <div class="multi_select_list_head">
         <div class="multi_select_list_close"></div>
@@ -218,21 +224,21 @@ function create_filter_cat_field($params = []) {
       <ul class="multi_select_list">
         <li class="select_input_clear">Сбросить</li>
         <?php
-          if ($params['name_input'] === 'model') {
+          if ($is_model) {
             foreach($terms as $term) {
               $models = get_terms(['taxonomy' => 'cars_marka_model','hide_empty' => true,'parent' => $term->term_id,]);
               foreach($models as $model) { ?>
-                <li class="multi_select_option" data-value="<?php echo $model->name; ?>" data-brand="<?php echo $term->term_id; ?>" hidden><?php echo $model->name; ?></li>
+                <li class="multi_select_option <?php echo in_array($model->name, $arr_values) ? 'active':''; ?>" data-value="<?php echo $model->name; ?>" data-brand="<?php echo $term->term_id; ?>" hidden><?php echo $model->name; ?></li>
               <?php }
             }
           } else {
             foreach($terms as $term) { ?>
-              <li class="multi_select_option" <?php echo ($params['name_input'] === 'marka') ? "data-brand=\"{$term->term_id}\"":''; ?>" data-value="<?php echo $term->name; ?>"><?php echo $term->name; ?></li>
+              <li class="multi_select_option <?php echo in_array($term->name, $arr_values) ? 'active':''; ?>" <?php echo ($params['name_input'] === 'marka') ? "data-brand=\"{$term->term_id}\"":''; ?>" data-value="<?php echo $term->name; ?>"><?php echo $term->name; ?></li>
           <?php }
           } ?>
       </ul>
     </div>
-    <input type="hidden" name="<?php echo $params['name_input']; ?>">
+    <input type="hidden" name="<?php echo $params['name_input']; ?>" <?php echo $check_values ? "value=\"{$check_values}\"":''; ?>>
   </div>
 <?php }
 
@@ -374,7 +380,7 @@ function show_catalog() { ?>
               </div>
               <div class="recycling">
                 <label class="recycling_check">
-                  <input type="checkbox" name="util" value="yes">
+                  <input type="checkbox" name="util" value="yes" <?php echo $util ? 'checked':''; ?>>
                   <span class="recycling_text">
                     <span class="recycling_top">Льготный утильсбор</span>
                     <span class="recycling_bot">авто до 160 л.с.</span>
