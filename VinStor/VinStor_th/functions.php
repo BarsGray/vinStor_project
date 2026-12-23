@@ -385,12 +385,12 @@ function show_catalog() { ?>
               <?php create_filter_range_field('volume'); ?>
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem text_input">
-                  <div class="multi_select_input <?php echo $price_min ? 'full' :''; ?>"><span class="select_input_name">Цена от, ₽</span><input class="select_input_field input_val price" type="text" value="<?php echo $price_min; ?>"><span class="select_input_clear"></span></div>
+                  <div class="multi_select_input <?php echo $price_min ? 'full' :''; ?>"><span class="select_input_name">Цена от, ₽</span><input class="select_input_field input_val price" type="text" value="<?php echo $price_min !== '' ? number_format((int) $price_min, 0, '', ' ') . ' ₽' : ''; ?>"><span class="select_input_clear"></span></div>
                   <input type="hidden" name="price_min" value="<?php echo $price_min; ?>">
                 </div>
                 <div class="multi_select_elem text_input">
-                  <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val price" type="text"><span class="select_input_clear"></span></div>
-                  <input type="hidden" name="price_max">
+                  <div class="multi_select_input <?php echo $price_max ? 'full' :''; ?>"><span class="select_input_name">до</span><input class="select_input_field input_val price" type="text" value="<?php echo $price_max !== '' ? number_format((int) $price_max, 0, '', ' ') . ' ₽' : ''; ?>"><span class="select_input_clear"></span></div>
+                  <input type="hidden" name="price_max" value="<?php echo $price_max; ?>">
                 </div>
               </div>
               <div class="multi_select_elem_wrap">
@@ -400,12 +400,12 @@ function show_catalog() { ?>
               <?php create_filter_range_field('year'); ?>
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem text_input">
-                  <div class="multi_select_input"><span class="select_input_name">Пробег от, км</span><input class="select_input_field input_val mileage" inputmode="numeric" type="text"><span class="select_input_clear"></span></div>
-                  <input type="hidden" name="mileage_min">
+                  <div class="multi_select_input <?php echo $mileage_min ? 'full' :''; ?>"><span class="select_input_name">Пробег от, км</span><input class="select_input_field input_val mileage" inputmode="numeric" type="text" value="<?php echo $mileage_min !== '' ? number_format((int) $mileage_min, 0, '', ' ') . ' км' : ''; ?>"><span class="select_input_clear"></span></div>
+                  <input type="hidden" name="mileage_min" value="<?php echo $mileage_min; ?>">
                 </div>
                 <div class="multi_select_elem text_input">
-                  <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val mileage" inputmode="numeric" type="text"><span class="select_input_clear"></span></div>
-                  <input type="hidden" name="mileage_max">
+                  <div class="multi_select_input <?php echo $mileage_max ? 'full' :''; ?>"><span class="select_input_name">до</span><input class="select_input_field input_val mileage" inputmode="numeric" type="text" value="<?php echo $mileage_max !== '' ? number_format((int) $mileage_max, 0, '', ' ') . ' км' : ''; ?>"><span class="select_input_clear"></span></div>
+                  <input type="hidden" name="mileage_max" value="<?php echo $mileage_max; ?>">
                 </div>
               </div>
               <div class="select_button_box">
