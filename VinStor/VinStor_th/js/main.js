@@ -207,7 +207,6 @@ function filterModels(brandId) {
   });
 }
 filterModels();
-
 // Закрытие всех селектов
 function closeMultiSelectList() {
   multiSelectInput.forEach(inputBox => {
@@ -406,7 +405,7 @@ multiSelectElem.forEach(selectElem => {
     }
   });
   // ===== field =============================================================
-  // // Обработка ввода
+  // Обработка ввода
   function handleFieldInput(activeField) {
     if (!activeField) return;
     if (!activeField.classList.contains('input_val')) {

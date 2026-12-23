@@ -147,11 +147,19 @@ function show_rewiews() { ?>
   </div>
 <?php wp_reset_postdata(); endif; }
 
-function create_filter_range_field() {
+function create_filter_range_field($field) {
   global $wpdb;
-  $years = $wpdb->get_row("SELECT MIN(CAST(pm.meta_value AS UNSIGNED)) AS min_year, MAX(CAST(pm.meta_value AS UNSIGNED)) AS max_year FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = 'year' AND pm.meta_value REGEXP '^[0-9]+$' AND p.post_type = 'cars' AND p.post_status = 'publish'");
-  $min_year = (int) $years->min_year;
-  $max_year = (int) $years->max_year; ?>
+  $values = '';
+  if ($field === 'year')
+    $values = $wpdb->get_row("SELECT MIN(CAST(pm.meta_value AS UNSIGNED)) AS min, MAX(CAST(pm.meta_value AS UNSIGNED)) AS max FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '{$field}' AND pm.meta_value REGEXP '^[0-9]+$' AND p.post_type = 'cars' AND p.post_status = 'publish'");
+  elseif ($field === 'volume')
+    $values = $wpdb->get_row("SELECT MIN(CAST(REPLACE(pm.meta_value, ',', '.') AS DECIMAL(10,2))) AS min, MAX(CAST(REPLACE(pm.meta_value, ',', '.') AS DECIMAL(10,2))) AS max FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '{$field}' AND pm.meta_value REGEXP '^[0-9]+([,.][0-9]+)?$' AND p.post_type = 'cars' AND p.post_status = 'publish'");
+  
+  $step = 1;
+  if ($field === 'volume') $step = 0.1;
+
+  $min = (float) $values->min;
+  $max = (float) $values->max; ?>
 
   <div class="multi_select_elem_grup">
     <?php for ($i = 0; $i < 2; $i++): ?>
@@ -166,7 +174,7 @@ function create_filter_range_field() {
           </div>
           <ul class="multi_select_list">
             <li class="select_input_clear">Сбросить</li>
-            <?php for ($year = $min_year; $year <= $max_year; $year++) echo '<li class="multi_select_option" data-value="'.esc_attr($year).'">'.esc_attr($year).'</li>'; ?>
+            <?php for ($value = $min; $value <= $max; $value += $step) echo '<li class="multi_select_option" data-value="'.esc_attr($value).'">'.esc_attr($value).'</li>'; ?>
           </ul>
         </div>
         <input type="hidden" name="<?php echo ($i === 0) ? 'year_min' : 'year_max'; ?>">
@@ -213,11 +221,10 @@ function show_catalog() { ?>
   <div class="section_title"><div class="container"><p class="main_title">Продажа автомобилей</p></div></div>
   <div class="section_catalog">
     <div class="container">
-
     <?php
-      echo '<pre>';
-      print_r($_GET);
-      echo '</pre>';
+      // echo '<pre>';
+      // print_r($_GET);
+      // echo '</pre>';
 
       // Получение одного значения
       function cars_get_filter_value($key, $default = '') {
@@ -290,7 +297,8 @@ function show_catalog() { ?>
       $args = [
         'post_type'      => 'cars',
         'post_status'    => 'publish',
-        'posts_per_page' => 12,
+        'posts_per_page' => 2,
+        // 'posts_per_page' => 12,
         'paged'          => max(1, get_query_var('paged')),
         'orderby'        => 'date',
         'order'          => 'DESC',
@@ -304,26 +312,7 @@ function show_catalog() { ?>
       $cars_query = new WP_Query($args);
 
       // ==============================================
-
-      if ($cars_query->have_posts()) :
-        while ($cars_query->have_posts()) : $cars_query->the_post(); ?>
-          <div class="car_card">
-            <h2><?php the_title(); ?></h2>
-            <?php the_post_thumbnail(); ?>
-          </div>
-        <?php endwhile;
-        // Пагинация
-        echo paginate_links([
-          'total'     => $cars_query->max_num_pages,
-          'current'   => max(1, get_query_var('paged')),
-          'add_args'  => $_GET,
-        ]);
-      else :
-        echo '<p>Автомобили не найдены.</p>';
-      endif;
-      wp_reset_postdata(); ?>
-
-
+    ?>
       <div class="catalog_template">
         <div class="catalog_filter">
           <form class="filter_on_catalog" method='get' action="/vse-avtomobili/">
@@ -370,14 +359,16 @@ function show_catalog() { ?>
               <?php create_filter_cat_field(['taxonomy' => 'cars_marka_model','name_input' => 'model','mod_class' => 'model','name_field' => 'Модель']); ?>
               <?php create_filter_cat_field(['taxonomy' => 'cars_engine','name_input' => 'engine','name_field' => 'Двигатель']); ?>
               <div class="multi_select_elem_grup">
-                <div class="multi_select_elem text_input">
+                <?php create_filter_range_field('volume'); ?>
+
+                <!-- <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">Объём от, л</span><input class="select_input_field input_val volume" type="text"><span class="select_input_clear"></span></div>
                   <input type="hidden" name="volume_min">
                 </div>
                 <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val volume" type="text"><span class="select_input_clear"></span></div>
                   <input type="hidden" name="volume_max">
-                </div>
+                </div> -->
               </div>
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem text_input">
@@ -393,7 +384,7 @@ function show_catalog() { ?>
                 <?php create_filter_cat_field(['taxonomy' => 'cars_body','name_input' => 'body','name_field' => 'Кузов']); ?>
                 <?php create_filter_cat_field(['taxonomy' => 'cars_transmission','name_input' => 'transmission','name_field' => 'Коробка']); ?>
               </div>
-              <?php create_filter_range_field(); ?>
+              <?php create_filter_range_field('year'); ?>
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">Пробег от, км</span><input class="select_input_field input_val mileage" inputmode="numeric" type="text"><span class="select_input_clear"></span></div>
@@ -421,13 +412,13 @@ function show_catalog() { ?>
                 <p class="treidin_text">Оценим ваше авто за 15 минут</p>
               </a>
             </div>
-            <div class="treidin_slide swiper-slide" style="background-image: url('<?php echo bloginfo('template_url'); ?>/treidin.png');">
+            <div class="treidin_slide swiper-slide" style="background-image: url('<?php echo bloginfo('template_url'); ?>/img/treidin.png');">
               <a class="treidin_slide_link">
                 <p class="treidin_title">Трейд-ин-1</p>
                 <p class="treidin_text">Оценим ваше авто за 15 минут</p>
               </a>
             </div>
-            <div class="treidin_slide swiper-slide" style="background-image: url('<?php echo bloginfo('template_url'); ?>/treidin.png');">
+            <div class="treidin_slide swiper-slide" style="background-image: url('<?php echo bloginfo('template_url'); ?>/img/treidin.png');">
               <a class="treidin_slide_link">
                 <p class="treidin_title">Трейд-ин-2</p>
                 <p class="treidin_text">Оценим ваше авто за 15 минут</p>
@@ -438,124 +429,40 @@ function show_catalog() { ?>
         </div>
         
         <div class="catalog_cars">
-          <div class="car_item">
-            <a class="car_item_link" href="#">
-              <div class="car_item_foto"><img src="<?php echo bloginfo('template_url'); ?>/img/carusel_avto/img(1).jpg" alt=""></div>
-              <p class="car_item_title">Changan Qiyuan A06</p>
-              <p class="car_item_desc">Гибрид, комплектация Laser Ultra+</p>
-              <div class="car_item_specs">
-                <div class="car_item_spec year">2026</div>
-                <div class="car_item_spec mileage">45 000</div>
-                <div class="car_item_spec engin">Бензин</div>
-              </div>
-              <div class="car_item_price">2 750 000 ₽</div>
-            </a>
-          </div>
-          <div class="car_item">
-            <a class="car_item_link" href="#">
-              <div class="car_item_foto"><img src="<?php echo bloginfo('template_url'); ?>/img/carusel_avto/img(1).jpg" alt=""></div>
-              <p class="car_item_title">Changan Qiyuan A06</p>
-              <p class="car_item_desc">Гибрид, комплектация Laser Ultra+</p>
-              <div class="car_item_specs">
-                <div class="car_item_spec year">2026</div>
-                <div class="car_item_spec mileage">45 000</div>
-                <div class="car_item_spec engin">Бензин</div>
-              </div>
-              <div class="car_item_price">2 750 000 ₽</div>
-            </a>
-          </div>
-          <div class="car_item">
-            <a class="car_item_link" href="#">
-              <div class="car_item_foto"><img src="<?php echo bloginfo('template_url'); ?>/img/carusel_avto/img(1).jpg" alt=""></div>
-              <p class="car_item_title">Changan Qiyuan A06</p>
-              <p class="car_item_desc">Гибрид, комплектация Laser Ultra+</p>
-              <div class="car_item_specs">
-                <div class="car_item_spec year">2026</div>
-                <div class="car_item_spec mileage">45 000</div>
-                <div class="car_item_spec engin">Бензин</div>
-              </div>
-              <div class="car_item_price">2 750 000 ₽</div>
-            </a>
-          </div>
-          <div class="car_item">
-            <a class="car_item_link" href="#">
-              <div class="car_item_foto"><img src="<?php echo bloginfo('template_url'); ?>/img/carusel_avto/img(1).jpg" alt=""></div>
-              <p class="car_item_title">Changan Qiyuan A06</p>
-              <p class="car_item_desc">Гибрид, комплектация Laser Ultra+</p>
-              <div class="car_item_specs">
-                <div class="car_item_spec year">2026</div>
-                <div class="car_item_spec mileage">45 000</div>
-                <div class="car_item_spec engin">Бензин</div>
-              </div>
-              <div class="car_item_price">2 750 000 ₽</div>
-            </a>
-          </div>
-          <div class="car_item">
-            <a class="car_item_link" href="#">
-              <div class="car_item_foto"><img src="<?php echo bloginfo('template_url'); ?>/img/carusel_avto/img(1).jpg" alt=""></div>
-              <p class="car_item_title">Changan Qiyuan A06</p>
-              <p class="car_item_desc">Гибрид, комплектация Laser Ultra+</p>
-              <div class="car_item_specs">
-                <div class="car_item_spec year">2026</div>
-                <div class="car_item_spec mileage">45 000</div>
-                <div class="car_item_spec engin">Бензин</div>
-              </div>
-              <div class="car_item_price">2 750 000 ₽</div>
-            </a>
-          </div>
-          <div class="car_item">
-            <a class="car_item_link" href="#">
-              <div class="car_item_foto"><img src="<?php echo bloginfo('template_url'); ?>/img/carusel_avto/img(1).jpg" alt=""></div>
-              <p class="car_item_title">Changan Qiyuan A06</p>
-              <p class="car_item_desc">Гибрид, комплектация Laser Ultra+</p>
-              <div class="car_item_specs">
-                <div class="car_item_spec year">2026</div>
-                <div class="car_item_spec mileage">45 000</div>
-                <div class="car_item_spec engin">Бензин</div>
-              </div>
-              <div class="car_item_price">2 750 000 ₽</div>
-            </a>
-          </div>
-          <div class="car_item">
-            <a class="car_item_link" href="#">
-              <div class="car_item_foto"><img src="<?php echo bloginfo('template_url'); ?>/img/carusel_avto/img(1).jpg" alt=""></div>
-              <p class="car_item_title">Changan Qiyuan A06</p>
-              <p class="car_item_desc">Гибрид, комплектация Laser Ultra+</p>
-              <div class="car_item_specs">
-                <div class="car_item_spec year">2026</div>
-                <div class="car_item_spec mileage">45 000</div>
-                <div class="car_item_spec engin">Бензин</div>
-              </div>
-              <div class="car_item_price">2 750 000 ₽</div>
-            </a>
-          </div>
-          <div class="car_item">
-            <a class="car_item_link" href="#">
-              <div class="car_item_foto"><img src="<?php echo bloginfo('template_url'); ?>/img/carusel_avto/img(1).jpg" alt=""></div>
-              <p class="car_item_title">Changan Qiyuan A06</p>
-              <p class="car_item_desc">Гибрид, комплектация Laser Ultra+</p>
-              <div class="car_item_specs">
-                <div class="car_item_spec year">2026</div>
-                <div class="car_item_spec mileage">45 000</div>
-                <div class="car_item_spec engin">Бензин</div>
-              </div>
-              <div class="car_item_price">2 750 000 ₽</div>
-            </a>
-          </div>
-          <div class="car_item">
-            <a class="car_item_link" href="#">
-              <div class="car_item_foto"><img src="<?php echo bloginfo('template_url'); ?>/img/carusel_avto/img(1).jpg" alt=""></div>
-              <p class="car_item_title">Changan Qiyuan A06</p>
-              <p class="car_item_desc">Гибрид, комплектация Laser Ultra+</p>
-              <div class="car_item_specs">
-                <div class="car_item_spec year">2026</div>
-                <div class="car_item_spec mileage">45 000</div>
-                <div class="car_item_spec engin">Бензин</div>
-              </div>
-              <div class="car_item_price">2 750 000 ₽</div>
-            </a>
-          </div>
+
+          <?php if ($cars_query->have_posts()) :
+            while ($cars_query->have_posts()) : $cars_query->the_post();
+              $engines = get_the_terms(get_the_ID(), 'cars_engine');
+              $engines = ($engines && !is_wp_error($engines)) ? implode(', ', wp_list_pluck($engines, 'name')) : '';
+          ?>
+            <div class="car_item">
+              <a class="car_item_link" href="#">
+                <div class="car_item_foto"><?php the_post_thumbnail(); ?></div>
+                <p class="car_item_title"><?php the_title(); ?></p>
+                <p class="car_item_desc"><?php echo $engines ? "{$engines}, " :''; ?>комплектация Laser Ultra+</p>
+                <div class="car_item_specs">
+                  <?php if ($year = get_field('year')): ?>
+                    <div class="car_item_spec year"><?php echo $year; ?></div>
+                  <?php endif; ?>
+                  <div class="car_item_spec mileage">45 000</div>
+                  <?php if ($engines): ?>
+                    <div class="car_item_spec engin"><?php echo $engines; ?></div>
+                  <?php endif; ?>
+                </div>
+                <div class="car_item_price">2 750 000 ₽</div>
+              </a>
+            </div>
+          <?php endwhile;
+            // Пагинация
+            // echo paginate_links([
+            //   'total'     => $cars_query->max_num_pages,
+            //   'current'   => max(1, get_query_var('paged')),
+            //   'add_args'  => $_GET,
+            // ]);
+          else : echo '<p>Автомобили не найдены.</p>';
+          endif; wp_reset_postdata(); ?>
         </div>
+
         <div class="catalog_form">
           <div class="action_box">
             <p class="action_title">Не знаете, с чего начать?</p>
@@ -570,7 +477,9 @@ function show_catalog() { ?>
             </form>
           </div>
         </div>
+
       </div>
+		  <?php wp_pagenavi(['query' => $cars_query]); ?>
     </div>
   </div>
 <?php }
