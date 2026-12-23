@@ -331,7 +331,7 @@ body {font-family: 'Onest';line-height: 1.4;}
   font-size: var(--text_size_small);
   position: relative;
   background-color: #FBFBFB;
-  transition: background-color var(--transition_02s);
+  transition: background-color var(--transition_02s),border-color var(--transition_02s);
 }
 .disabled .multi_select_input {
   background-color: #F4F4F4;

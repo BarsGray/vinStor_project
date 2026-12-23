@@ -265,6 +265,7 @@ function show_catalog() { ?>
       $transmission = cars_get_filter_array('transmission');
       $body         = cars_get_filter_array('body');
       // Числовые диапазоны
+      $util        = cars_get_filter_value('util');
       $volume_min  = cars_get_filter_value('volume_min');
       $volume_max  = cars_get_filter_value('volume_max');
       $price_min   = cars_get_filter_value('price_min');
@@ -309,6 +310,9 @@ function show_catalog() { ?>
       cars_add_numeric_filter($meta_query, 'year', $year_min, $year_max);
       cars_add_numeric_filter($meta_query, 'mileage', $mileage_min, $mileage_max);
 
+      // Утильсбор
+      if ($util !== '') $meta_query[] = ['key' => 'util','value' => '"' . $util . '"','compare' => 'LIKE'];
+
       // ==============================================
 
       $args = [
@@ -333,15 +337,18 @@ function show_catalog() { ?>
       <div class="catalog_template">
         <div class="catalog_filter">
           <form class="filter_on_catalog" method='get' action="/vse-avtomobili/">
-
             <div class="filter_cat_top">
               <div class="condition">
-                <input type="radio" name="condition" value="all" id="all" checked>
-                <label class="condition_check" for="all">Все</label>
-                <input type="radio" name="condition" value="new" id="new">
-                <label class="condition_check" for="new">Новая</label>
-                <input type="radio" name="condition" value="used" id="used">
-                <label class="condition_check" for="used">С пробегом</label>
+                <?php
+                  $terms = get_terms(['taxonomy' => 'cars_condition','hide_empty' => true,'parent' => 0]);
+                  $label_text_arr = ['all' => 'Все','new' => 'Новая','used' => 'С пробегом',];
+                ?>
+                <input type="radio" name="condition" value="all" id="all" <?php echo $condition ==='all' ? ' checked' :''; ?>>
+                <label class="condition_check" for="all"><?php echo $label_text_arr['all']; ?></label>
+                <?php foreach($terms as $term): ?>
+                  <input type="radio" name="condition" value="<?php echo $term->slug; ?>" id="<?php echo $term->slug; ?>" <?php echo $condition === $term->slug ? ' checked':''; ?>>
+                  <label class="condition_check" for="<?php echo $term->slug; ?>"><?php echo $label_text_arr[$term->slug]; ?></label>
+                <?php endforeach; ?>
               </div>
               <ul class="filter_data">
                 <li class="filter_data_item filter_open">Фильтры<span class="filter_count"></span></li>
@@ -365,7 +372,7 @@ function show_catalog() { ?>
               </div>
               <div class="recycling">
                 <label class="recycling_check">
-                  <input type="checkbox" name="condition" value="1">
+                  <input type="checkbox" name="util" value="yes">
                   <span class="recycling_text">
                     <span class="recycling_top">Льготный утильсбор</span>
                     <span class="recycling_bot">авто до 160 л.с.</span>
@@ -376,20 +383,10 @@ function show_catalog() { ?>
               <?php create_filter_cat_field(['taxonomy' => 'cars_marka_model','name_input' => 'model','mod_class' => 'model','name_field' => 'Модель']); ?>
               <?php create_filter_cat_field(['taxonomy' => 'cars_engine','name_input' => 'engine','name_field' => 'Двигатель']); ?>
               <?php create_filter_range_field('volume'); ?>
-              <!-- <div class="multi_select_elem_grup">
-                <div class="multi_select_elem text_input">
-                  <div class="multi_select_input"><span class="select_input_name">Объём от, л</span><input class="select_input_field input_val volume" type="text"><span class="select_input_clear"></span></div>
-                  <input type="hidden" name="volume_min">
-                </div>
-                <div class="multi_select_elem text_input">
-                  <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val volume" type="text"><span class="select_input_clear"></span></div>
-                  <input type="hidden" name="volume_max">
-                </div>
-              </div> -->
               <div class="multi_select_elem_grup">
                 <div class="multi_select_elem text_input">
-                  <div class="multi_select_input"><span class="select_input_name">Цена от, ₽</span><input class="select_input_field input_val price" type="text"><span class="select_input_clear"></span></div>
-                  <input type="hidden" name="price_min">
+                  <div class="multi_select_input <?php echo $price_min ? 'full' :''; ?>"><span class="select_input_name">Цена от, ₽</span><input class="select_input_field input_val price" type="text" value="<?php echo $price_min; ?>"><span class="select_input_clear"></span></div>
+                  <input type="hidden" name="price_min" value="<?php echo $price_min; ?>">
                 </div>
                 <div class="multi_select_elem text_input">
                   <div class="multi_select_input"><span class="select_input_name">до</span><input class="select_input_field input_val price" type="text"><span class="select_input_clear"></span></div>
@@ -445,36 +442,29 @@ function show_catalog() { ?>
         </div>
         
         <div class="catalog_cars">
-
           <?php if ($cars_query->have_posts()) :
             while ($cars_query->have_posts()) : $cars_query->the_post();
               $engines = get_the_terms(get_the_ID(), 'cars_engine');
               $engines = ($engines && !is_wp_error($engines)) ? implode(', ', wp_list_pluck($engines, 'name')) : '';
           ?>
-            <div class="car_item">
-              <a class="car_item_link" href="#">
-                <div class="car_item_foto"><?php the_post_thumbnail(); ?></div>
-                <p class="car_item_title"><?php the_title(); ?></p>
-                <p class="car_item_desc"><?php echo $engines ? "{$engines}, " :''; ?>комплектация Laser Ultra+</p>
-                <div class="car_item_specs">
-                  <?php if ($year = get_field('year')): ?>
-                    <div class="car_item_spec year"><?php echo $year; ?></div>
-                  <?php endif; ?>
-                  <div class="car_item_spec mileage">45 000</div>
-                  <?php if ($engines): ?>
-                    <div class="car_item_spec engin"><?php echo $engines; ?></div>
-                  <?php endif; ?>
-                </div>
-                <div class="car_item_price">2 750 000 ₽</div>
-              </a>
-            </div>
+              <div class="car_item">
+                <a class="car_item_link" href="#">
+                  <div class="car_item_foto"><?php the_post_thumbnail(); ?></div>
+                  <p class="car_item_title"><?php the_title(); ?></p>
+                  <p class="car_item_desc"><?php echo $engines ? "{$engines}, " :''; ?>комплектация Laser Ultra+</p>
+                  <div class="car_item_specs">
+                    <?php if ($year = get_field('year')): ?>
+                      <div class="car_item_spec year"><?php echo $year; ?></div>
+                    <?php endif; ?>
+                    <div class="car_item_spec mileage">45 000</div>
+                    <?php if ($engines): ?>
+                      <div class="car_item_spec engin"><?php echo $engines; ?></div>
+                    <?php endif; ?>
+                  </div>
+                  <div class="car_item_price">2 750 000 ₽</div>
+                </a>
+              </div>
           <?php endwhile;
-            // Пагинация
-            // echo paginate_links([
-            //   'total'     => $cars_query->max_num_pages,
-            //   'current'   => max(1, get_query_var('paged')),
-            //   'add_args'  => $_GET,
-            // ]);
           else : echo '<p>Автомобили не найдены.</p>';
           endif; wp_reset_postdata(); ?>
         </div>
