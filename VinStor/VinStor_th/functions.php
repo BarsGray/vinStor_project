@@ -155,6 +155,9 @@ function create_filter_range_field($field) {
   $max = 0;
   $prefix = '';
 
+  $check_values_min = isset($_GET[$field.'_min']) ? $_GET[$field.'_min'] : '';
+  $check_values_max = isset($_GET[$field.'_max']) ? $_GET[$field.'_max'] : '';
+
   if ($field === 'year') {
     $values = $wpdb->get_row("SELECT MIN(CAST(pm.meta_value AS UNSIGNED)) AS min, MAX(CAST(pm.meta_value AS UNSIGNED)) AS max FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '{$field}' AND pm.meta_value REGEXP '^[0-9]+$' AND p.post_type = 'cars' AND p.post_status = 'publish'");
     $min = (int) $values->min;
@@ -169,13 +172,18 @@ function create_filter_range_field($field) {
   } ?>
   
   <div class="multi_select_elem_grup">
-    <?php for ($i = 0; $i < 2; $i++): ?>
+    <?php for ($i = 0; $i < 2; $i++):
+        $full = '';
+        if ($i === 0 && $check_values_min) $full = 'full';
+        elseif ($i === 1 && $check_values_max) $full = 'full';
+      ?>
+
       <div class="multi_select_elem <?php echo $field; ?>">
         <?php if ($field === 'year'): ?>
-          <div class="multi_select_input"><span class="select_input_name"><?php echo ($i === 0) ? 'Год <span>выпуска</span> от' : 'до'; ?></span><input class="select_input_field" type="text"></div>
+          <div class="multi_select_input <?php echo $full;?>"><span class="select_input_name"><?php echo ($i === 0) ? 'Год <span>выпуска</span> от' : 'до'; ?></span><input class="select_input_field" type="text" <?php if ($i === 0 && $check_values_min) echo "placeholder=\"{$check_values_min}\""; elseif ($i === 1 && $check_values_max) echo "placeholder=\"{$check_values_max}\""; ?>></div>
         <?php endif; ?>
         <?php if ($field === 'volume'): ?>
-          <div class="multi_select_input"><span class="select_input_name"><?php echo ($i === 0) ? 'Объём от, л' : 'до'; ?></span><input class="select_input_field" type="text"></div>
+          <div class="multi_select_input <?php echo $full;?>"><span class="select_input_name"><?php echo ($i === 0) ? 'Объём от, л' : 'до'; ?></span><input class="select_input_field" type="text" <?php if ($i === 0 && $check_values_min) echo "placeholder=\"{$check_values_min} л\""; elseif ($i === 1 && $check_values_max) echo "placeholder=\"{$check_values_max} л\""; ?>></div>
         <?php endif; ?>
         <div class="multi_select_list_wrap">
           <div class="multi_select_list_head">
@@ -191,10 +199,13 @@ function create_filter_range_field($field) {
           </div>
           <ul class="multi_select_list">
             <li class="select_input_clear">Сбросить</li>
-            <?php for ($value = $min; $value <= $max; $value += $step) echo '<li class="multi_select_option" data-value="'.$value.'">'.$value.$prefix.'</li>'; ?>
+            <?php
+              $from_get_value = ($i === 0) ? $check_values_min : $check_values_max;
+              for ($value = $min; $value <= $max; $value += $step) echo '<li class="multi_select_option'.((string) $from_get_value === (string) $value ? ' active' :'').'" data-value="'.$value.'">'.$value.$prefix.'</li>';
+            ?>
           </ul>
         </div>
-        <input type="hidden" name="<?php echo ($i === 0) ? "{$field}_min" : "{$field}_max"; ?>">
+        <input type="hidden" name="<?php echo ($i === 0) ? "{$field}_min" : "{$field}_max"; ?>" <?php echo ($i === 0) ? "value=\"{$check_values_min}\"":"value=\"{$check_values_max}\""; ?>>
       </div>
     <?php endfor; ?>
   </div>
@@ -301,15 +312,15 @@ function show_catalog() { ?>
 
       function cars_add_numeric_filter(&$meta_query, $key, $min, $max) {
 
-        $min = ($min !== '' && is_numeric($min)) ? (float) $min : '';
-        $max = ($max !== '' && is_numeric($max)) ? (float) $max : '';
+        $min = ($min !== '' && is_numeric(str_replace(',', '.', $min))) ? (float) str_replace(',', '.', $min) : '';
+        $max = ($max !== '' && is_numeric(str_replace(',', '.', $max))) ? (float) str_replace(',', '.', $max) : '';
 
         if ($min !== '' && $max !== '')
-          $meta_query[] = ['key' => $key,'value' => [$min, $max],'type' => 'NUMERIC','compare' => 'BETWEEN',];
+          $meta_query[] = ['key' => $key, 'value' => [$min, $max], 'type' => 'DECIMAL(10,2)', 'compare' => 'BETWEEN'];
         elseif ($min !== '')
-          $meta_query[] = ['key' => $key,'value' => $min,'type' => 'NUMERIC','compare' => '>=',];
+          $meta_query[] = ['key' => $key, 'value' => $min, 'type' => 'DECIMAL(10,2)', 'compare' => '>='];
         elseif ($max !== '')
-          $meta_query[] = ['key' => $key,'value' => $max,'type' => 'NUMERIC','compare' => '<=',];
+          $meta_query[] = ['key' => $key, 'value' => $max, 'type' => 'DECIMAL(10,2)', 'compare' => '<='];
       }
 
       $meta_query = ['relation' => 'AND'];
