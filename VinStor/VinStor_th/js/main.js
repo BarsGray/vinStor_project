@@ -224,7 +224,6 @@ function closeMultiSelectList() {
     }
     input.value = '';
   });
-  document.querySelectorAll('.multi_select_option').forEach(option => {option.hidden = false;});
   document.querySelectorAll('.select_input_field_mob').forEach(inputMob => {inputMob.value = '';});
   if (filterCount) updateFilterCount();
 }

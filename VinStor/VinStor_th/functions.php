@@ -236,10 +236,11 @@ function create_filter_cat_field($params = []) {
         <li class="select_input_clear">Сбросить</li>
         <?php
           if ($is_model) {
+            $check_marka = isset($_GET['marka']) ? $_GET['marka'] : '';
             foreach($terms as $term) {
               $models = get_terms(['taxonomy' => 'cars_marka_model','hide_empty' => true,'parent' => $term->term_id,]);
               foreach($models as $model) { ?>
-                <li class="multi_select_option <?php echo in_array($model->name, $arr_values) ? 'active':''; ?>" data-value="<?php echo $model->name; ?>" data-brand="<?php echo $term->term_id; ?>" hidden><?php echo $model->name; ?></li>
+                <li class="multi_select_option <?php echo in_array($model->name, $arr_values) ? 'active':''; ?>" data-value="<?php echo $model->name; ?>" data-brand="<?php echo $term->term_id; ?>" <?php echo ($check_marka !== $term->name) ? ' hidden ':''; ?>><?php echo $model->name; ?></li>
               <?php }
             }
           } else {
