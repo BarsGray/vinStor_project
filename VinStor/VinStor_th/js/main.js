@@ -223,6 +223,20 @@ jQuery(function ($) {
       const sliceChers = inputBox.clientWidth > 300 ? 8 : 5;
       
       inputField.placeholder = values.length ? values.slice(0, remainingCount).map(value => (value.length > sliceChers && !inputField.closest('.marka')) ? value.slice(0, sliceChers) + '..' : inputField.closest('.volume') ? value + ' л' : value ).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
+
+
+        // const remainingCount = inputBox.clientWidth > 250 ? 3 : 1;
+        // const remaining = selected.length - remainingCount;
+        // const sliceChers = inputBox.clientWidth > 300 ? 8 : 5;
+
+        // if (filterTab) {
+        //   if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) rangeValues();
+        //   else filterTab.textContent = selected.length ? selected.slice(0, 1).join(', ') + (selected.length > 1 ? ` +${selected.length - 1}` : '') : inputTypeNames[filterTypeInp];
+        // }
+        
+        // field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => (value.length > sliceChers && !field.closest('.marka')) ? value.slice(0, sliceChers) + '..' : field.closest('.volume') ? value + ' л' : value ).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
+
+      
     });
   }
   procesPlaceholders();
