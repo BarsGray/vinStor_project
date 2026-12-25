@@ -244,7 +244,8 @@ jQuery(function ($) {
     const multiSelectElemsTextInput = document.querySelectorAll('.multi_select_elem.text_input');
     multiSelectElemsTextInput.forEach(elem => {
       const hiddenInput = elem.querySelector('input[type="hidden"]');
-      
+      const inputName = hiddenInput.name.replace(/_(min|max)$/, '');
+
       console.log(hiddenInput.name.replace(/_(min|max)$/, ''));
 
 
@@ -259,6 +260,7 @@ jQuery(function ($) {
 
       const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
       const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
+      
       filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
     }
     // let pref = '';
