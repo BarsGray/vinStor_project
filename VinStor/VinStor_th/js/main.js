@@ -206,6 +206,10 @@ function filterModels(brandId) {
     option.style.display = (option.dataset.brand === brandId) ? '' : 'none';
   });
 }
+// Обработка заполнителя
+function procesPlaceholders() {
+
+}
 // Закрытие всех селектов
 function closeMultiSelectList() {
   multiSelectInput.forEach(inputBox => {
@@ -393,10 +397,10 @@ multiSelectElem.forEach(selectElem => {
       const remaining = selected.length - remainingCount;
       const sliceChers = inputBox.clientWidth > 300 ? 8 : 5;
 
-      if (filterTab) {
-        if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) rangeValues();
-        else filterTab.textContent = selected.length ? selected.slice(0, 1).join(', ') + (selected.length > 1 ? ` +${selected.length - 1}` : '') : inputTypeNames[filterTypeInp];
-      }
+      // if (filterTab) {
+      //   if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) rangeValues();
+      //   else filterTab.textContent = selected.length ? selected.slice(0, 1).join(', ') + (selected.length > 1 ? ` +${selected.length - 1}` : '') : inputTypeNames[filterTypeInp];
+      // }
       
       field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => (value.length > sliceChers && !field.closest('.marka')) ? value.slice(0, sliceChers) + '..' : field.closest('.volume') ? value + ' л' : value ).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
 

@@ -476,12 +476,16 @@ function show_catalog() { ?>
                     <?php if ($year = get_field('year')): ?>
                       <div class="car_item_spec year"><?php echo $year; ?></div>
                     <?php endif; ?>
-                    <div class="car_item_spec mileage">45 000</div>
+                    <?php if ($mileage = get_field('mileage')): ?>
+                      <div class="car_item_spec mileage"><?php echo number_format((int) $mileage, 0, '', ' '); ?></div>
+                    <?php endif; ?>
                     <?php if ($engines): ?>
                       <div class="car_item_spec engin"><?php echo $engines; ?></div>
                     <?php endif; ?>
                   </div>
-                  <div class="car_item_price">2 750 000 ₽</div>
+                  <?php if ($price = get_field('price')): ?>
+                    <div class="car_item_price"><?php echo number_format((int) $price, 0, '', ' '); ?> ₽</div>
+                  <?php endif; ?>
                 </a>
               </div>
           <?php endwhile;

@@ -1604,6 +1604,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .form_box form {gap: 16px;max-width: unset;}
   .product_main_pagination {display: flex;margin: 0 auto;max-width: fit-content;}
   .product_thumb_slider {display: none;margin-bottom: 12px;}
+  .catalog_cars {grid-template-columns: repeat(2,1fr);}
   .footer_top_inner {grid-template-columns: 1fr;gap: 30px;}
   .footer_mid {grid-column: unset;}
   .footer_mid nav>ul {flex-direction: column;gap: 30px;}
@@ -1651,7 +1652,6 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .guarantees_title {margin-bottom: 20px;}
   .accordion_item {padding: 20px;border-radius: 20px;}
   .buy_on_img {flex: 1 1 280px;}
-  .catalog_cars {grid-template-columns: repeat(2,1fr);}
   .footer {margin-top: 160px;}
   .footer_copy_inner {padding-bottom: 30px;padding-top: 30px;}
   .footer_top_inner {padding-top: 20px;padding-bottom: 30px;}
@@ -1702,6 +1702,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .buy_on_content {margin-right: unset;margin-bottom: calc(var(--buy_on_padding) * -1);}
   .buy_on_img::before {width: 100%;height: 100%;}
   .buy_on_content {flex: unset;}
+  .catalog_cars {grid-template-columns: 1fr;}
 }
 @media (max-width: 480px) {
   .h_social_link {width: 16px;height: 16px;padding: 0;}
@@ -1719,7 +1720,6 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
     height: 197px;
   }
   .tg_preview_img {background: url('img/png-car-vehicle-road-white-background_1_480.png') left bottom / contain no-repeat;}
-  .catalog_cars {grid-template-columns: 1fr;}
   .select_input_name span {display: none;}
   .filter_cat_top {grid-template-columns: 1fr;}
   .filter_data {grid-column: span 1;}
