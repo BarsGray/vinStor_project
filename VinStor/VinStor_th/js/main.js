@@ -240,6 +240,38 @@ jQuery(function ($) {
     });
   }
   procesPlaceholders();
+  function procesPlaceholdInput() {
+    const multiSelectElemsTextInput = document.querySelectorAll('.multi_select_elem.text_input');
+    multiSelectElemsTextInput.forEach(elem => {
+      const hiddenInput = elem.querySelector('input[type="hidden"]');
+      
+      console.log(hiddenInput.name.replace(/_(min|max)$/, ''));
+
+
+      // const filterTypeInp = hiddenInput.name.replace(/_(min|max)$/, '');
+      // if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) {
+    });
+    
+    function rangeValues() {
+      let pref = '';
+      if (filterTypeInp === 'price') pref =  ' ₽';
+      if (filterTypeInp === 'mileage') pref = ' км';
+
+      const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
+      const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
+      filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
+    }
+    // let pref = '';
+    // if (filterTypeInp === 'price') pref =  ' ₽';
+    // if (filterTypeInp === 'mileage') pref = ' км';
+    // if (filterTypeInp === 'volume') pref = ' л';
+
+    // const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
+    // const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
+    // filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
+  }
+  procesPlaceholdInput();
+  
   // Закрытие всех селектов
   function closeMultiSelectList() {
     multiSelectInput.forEach(inputBox => {
@@ -338,7 +370,7 @@ jQuery(function ($) {
               let isEmptyField = 0;
               minMaxInputs.forEach( item => { if (item.value) isEmptyField++; });
               if (isEmptyField > 0) {
-                rangeValues();
+                // rangeValues();
               } else {
                 filterTab.classList.remove('full');
                 filterTab.textContent = inputTypeNames[filterTypeInp];
@@ -358,16 +390,16 @@ jQuery(function ($) {
         return;
       }
       
-      function rangeValues() {
-        let pref = '';
-        if (filterTypeInp === 'price') pref =  ' ₽';
-        if (filterTypeInp === 'mileage') pref = ' км';
-        if (filterTypeInp === 'volume') pref = ' л';
+      // function rangeValues() {
+      //   let pref = '';
+      //   if (filterTypeInp === 'price') pref =  ' ₽';
+      //   if (filterTypeInp === 'mileage') pref = ' км';
+      //   if (filterTypeInp === 'volume') pref = ' л';
 
-        const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
-        const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
-        filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
-      }
+      //   const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
+      //   const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
+      //   filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
+      // }
 
       const clearBtn = e.target.closest('.select_input_clear') || e.target.closest('.multi_select_list_clear') ? true : false;
       if (clearBtn) {
@@ -445,13 +477,13 @@ jQuery(function ($) {
         activeField.value = activeField.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
         hiddenInput.value = activeField.value.replace(/\D/g, '');
 
-        let pref = '';
-        if (filterTypeInp === 'price') pref =  ' ₽';
-        if (filterTypeInp === 'mileage') pref = ' км';
+        // let pref = '';
+        // if (filterTypeInp === 'price') pref =  ' ₽';
+        // if (filterTypeInp === 'mileage') pref = ' км';
 
-        const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
-        const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
-        filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
+        // const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
+        // const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
+        // filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
       }
     }
     // Обработка blur
