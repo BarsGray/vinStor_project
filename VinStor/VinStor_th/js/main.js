@@ -182,12 +182,13 @@ jQuery(function ($) {
   // ================================================================================
   const multiSelectInput = document.querySelectorAll('.multi_select_input');
   const multiSelectElem = document.querySelectorAll('.multi_select_elem');
-  
+
   const inputsHidden = document.querySelectorAll('.multi_select_elem input[type="hidden"]');
   const filterCount = document.querySelector('.filter_count');
   const inputTypeNames = {marka:'Марка',model:'Модель',engine:'Двигатель',volume:'Объём',price:'Цена',year:'Год выпуска',mileage:'Пробег',transmission:'Коробка',body:'Кузов',}
 
   function updateFilterCount() {
+    if (!filterCount) return;
     let inputNames = [];
     inputsHidden.forEach(e => { if (e.value && !inputNames.includes(e.name.replace(/_(min|max)$/))) inputNames.push(e.name.replace(/_(min|max)$/)); });
     const i = inputNames.length;
@@ -209,7 +210,7 @@ jQuery(function ($) {
   }
   const elemMarka = document.querySelector('.multi_select_elem.marka');
   const elemMarkaOption = elemMarka.querySelector('.multi_select_option.active');
-  filterModels(elemMarkaOption.dataset.brand);
+  filterModels(elemMarkaOption ? elemMarkaOption.dataset.brand : '');
   // Обработка заполнителя
   function procesPlaceholders() {
     const multiSelectElems = document.querySelectorAll('.multi_select_elem');
@@ -262,7 +263,7 @@ jQuery(function ($) {
   // Закрытие всех селектов
   function closeMultiSelectList() {
     multiSelectInput.forEach(inputBox => {
-      const nameFields = ['price','mileage','volume'];
+      const nameFields = ['price','mileage'];
       
       inputBox.classList.remove('active');
       const input = inputBox.querySelector('.select_input_field');
@@ -276,18 +277,17 @@ jQuery(function ($) {
         return;
       }
       input.value = '';
+      inputBox.parentElement.querySelector('.select_input_field_mob').value = '';
     });
-    document.querySelectorAll('.select_input_field_mob').forEach(inputMob => {inputMob.value = '';});
     if (filterCount) updateFilterCount();
   }
   closeMultiSelectList();
-  // сброс модели
-  function filterModelClear() {
-    const multiSelectElemModel = document.querySelector('.multi_select_elem.model');
-    const inputBox = multiSelectElemModel.querySelector('.multi_select_input');
-    const field = multiSelectElemModel.querySelector('.select_input_field');
-    const items = multiSelectElemModel.querySelectorAll('.multi_select_option');
-    const hiddenInput = multiSelectElemModel.querySelector('input[type="hidden"]');
+  // сброс элемента
+  function clearElem(selectElem) {
+    const inputBox = selectElem.querySelector('.multi_select_input');
+    const field = selectElem.querySelector('.select_input_field');
+    const items = selectElem.querySelectorAll('.multi_select_option');
+    const hiddenInput = selectElem.querySelector('input[type="hidden"]');
 
     hiddenInput.value = '';
     field.value = '';
@@ -300,25 +300,11 @@ jQuery(function ($) {
       item.hidden = false;
     });
   }
+  // сброс модели
+  function filterModelClear() {clearElem(document.querySelector('.multi_select_elem.model'))}
   // сброс фильтра
   function filter_clear() {
-    multiSelectElem.forEach(selectElem => {
-      const inputBox = selectElem.querySelector('.multi_select_input');
-      const field = selectElem.querySelector('.select_input_field');
-      const items = selectElem.querySelectorAll('.multi_select_option');
-      const hiddenInput = selectElem.querySelector('input[type="hidden"]');
-
-      hiddenInput.value = '';
-      field.value = '';
-      field.placeholder = '';
-
-      inputBox.classList.remove('full');
-
-      items.forEach(item => {
-        item.classList.remove('active');
-        item.hidden = false;
-      });
-    });
+    multiSelectElem.forEach(selectElem => {clearElem(selectElem)});
 
     const filterTabs = document.querySelectorAll('[data-filter-type]');
     filterTabs.forEach(filterTabItem => {
