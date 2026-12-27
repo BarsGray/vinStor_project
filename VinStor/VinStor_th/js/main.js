@@ -311,11 +311,10 @@ jQuery(function ($) {
       filterTabItem.classList.remove('full');
       filterTabItem.textContent = inputTypeNames[filterTabItem.dataset.filterType];
     });
-
     filterModels();
   }
   const filterReset = document.querySelector('.filter_reset');
-  if(filterReset) filterReset.addEventListener('click', filter_clear);
+  if (filterReset) filterReset.addEventListener('click', filter_clear);
 
   multiSelectElem.forEach(selectElem => {
     let selected = [];
