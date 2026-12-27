@@ -196,6 +196,7 @@ jQuery(function ($) {
     filterCount.style.display = i ? 'flex' : 'none';
     filterCount.textContent = i;
   }
+  updateFilterCount();
   // Фильтрация моделей
   const modelElem = document.querySelector('.multi_select_elem.model');
   const data_filter_model = document.querySelector('[data-filter-type="model"]');
@@ -209,10 +210,12 @@ jQuery(function ($) {
   }
   // Обработка заполнителя
   function procesPlaceholders() {
-    const multiSelectElems = document.querySelectorAll('.multi_select_elem:not(.text_input)');
+    const multiSelectElems = document.querySelectorAll('.multi_select_elem');
     multiSelectElems.forEach(multiSelectElem => {
       const inputBox = multiSelectElem.querySelector('.multi_select_input');
       const hiddenInput = multiSelectElem.querySelector('input[type="hidden"]');
+      const filterNameInp = hiddenInput.name.replace(/_(min|max)$/, '')
+      const filterTab = document.querySelector(`[data-filter-type="${filterNameInp}"]`);
       const inputField = multiSelectElem.querySelector('.select_input_field');
       
       let values = [];
@@ -225,55 +228,27 @@ jQuery(function ($) {
       inputField.placeholder = values.length ? values.slice(0, remainingCount).map(value => (value.length > sliceChers && !inputField.closest('.marka')) ? value.slice(0, sliceChers) + '..' : inputField.closest('.volume') ? value + ' л' : value ).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
 
 
-        // const remainingCount = inputBox.clientWidth > 250 ? 3 : 1;
-        // const remaining = selected.length - remainingCount;
-        // const sliceChers = inputBox.clientWidth > 300 ? 8 : 5;
+      if (filterTab) {
+        if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) {
+          let pref = '';
+          if (filterNameInp === 'price') pref =  ' ₽';
+          if (filterNameInp === 'mileage') pref = ' км';
+          if (filterNameInp === 'volume') pref = ' л';
 
-        // if (filterTab) {
-        //   if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) rangeValues();
-        //   else filterTab.textContent = selected.length ? selected.slice(0, 1).join(', ') + (selected.length > 1 ? ` +${selected.length - 1}` : '') : inputTypeNames[filterTypeInp];
-        // }
-        
-        // field.placeholder = selected.length ? selected.slice(0, remainingCount).map(value => (value.length > sliceChers && !field.closest('.marka')) ? value.slice(0, sliceChers) + '..' : field.closest('.volume') ? value + ' л' : value ).join(', ') + (remaining > 0 ? ` +${remaining}` : '') : '';
-
-      
+          const min = document.querySelector(`input[name="${filterNameInp}_min"]`)?.value;
+          const max = document.querySelector(`input[name="${filterNameInp}_max"]`)?.value;
+          
+          filterTab.classList.toggle('full',min || max);
+          filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterNameInp];
+        }
+        else {
+          filterTab.classList.toggle('full',values.length);
+          filterTab.textContent = values.length ? values.slice(0, 1).join(', ') + (values.length > 1 ? ` +${values.length - 1}` : '') : inputTypeNames[filterNameInp];
+        }
+      }
     });
   }
   procesPlaceholders();
-  function procesPlaceholdInput() {
-    const multiSelectElemsTextInput = document.querySelectorAll('.multi_select_elem.text_input');
-    multiSelectElemsTextInput.forEach(elem => {
-      const hiddenInput = elem.querySelector('input[type="hidden"]');
-      const inputName = hiddenInput.name.replace(/_(min|max)$/, '');
-
-      console.log(hiddenInput.name.replace(/_(min|max)$/, ''));
-
-
-      // const filterTypeInp = hiddenInput.name.replace(/_(min|max)$/, '');
-      // if (hiddenInput.name.endsWith('_min') || hiddenInput.name.endsWith('_max')) {
-    });
-    
-    function rangeValues() {
-      let pref = '';
-      if (filterTypeInp === 'price') pref =  ' ₽';
-      if (filterTypeInp === 'mileage') pref = ' км';
-
-      const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
-      const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
-      
-      filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
-    }
-    // let pref = '';
-    // if (filterTypeInp === 'price') pref =  ' ₽';
-    // if (filterTypeInp === 'mileage') pref = ' км';
-    // if (filterTypeInp === 'volume') pref = ' л';
-
-    // const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
-    // const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
-    // filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
-  }
-  procesPlaceholdInput();
-  
   // Закрытие всех селектов
   function closeMultiSelectList() {
     multiSelectInput.forEach(inputBox => {
@@ -372,7 +347,6 @@ jQuery(function ($) {
               let isEmptyField = 0;
               minMaxInputs.forEach( item => { if (item.value) isEmptyField++; });
               if (isEmptyField > 0) {
-                // rangeValues();
               } else {
                 filterTab.classList.remove('full');
                 filterTab.textContent = inputTypeNames[filterTypeInp];
@@ -391,17 +365,6 @@ jQuery(function ($) {
 
         return;
       }
-      
-      // function rangeValues() {
-      //   let pref = '';
-      //   if (filterTypeInp === 'price') pref =  ' ₽';
-      //   if (filterTypeInp === 'mileage') pref = ' км';
-      //   if (filterTypeInp === 'volume') pref = ' л';
-
-      //   const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
-      //   const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
-      //   filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
-      // }
 
       const clearBtn = e.target.closest('.select_input_clear') || e.target.closest('.multi_select_list_clear') ? true : false;
       if (clearBtn) {
@@ -478,14 +441,6 @@ jQuery(function ($) {
       } else {
         activeField.value = activeField.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
         hiddenInput.value = activeField.value.replace(/\D/g, '');
-
-        // let pref = '';
-        // if (filterTypeInp === 'price') pref =  ' ₽';
-        // if (filterTypeInp === 'mileage') pref = ' км';
-
-        // const min = document.querySelector(`input[name="${filterTypeInp}_min"]`)?.value;
-        // const max = document.querySelector(`input[name="${filterTypeInp}_max"]`)?.value;
-        // filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterTypeInp];
       }
     }
     // Обработка blur
@@ -527,6 +482,7 @@ jQuery(function ($) {
     filterData.addEventListener('click', (e) => {
       if (!e.target.classList.contains('filter_data_item') || e.target.classList.contains('disabled')) return;
       filterCatBot.classList.add('active');
+      
       if (!e.target.classList.contains('filter_open')) {
         const activefilter = document.querySelector(`input[name="${e.target.dataset.filterType}"]`);
         if (activefilter) activefilter.closest('.multi_select_elem').querySelector('.multi_select_input').classList.add('active');
