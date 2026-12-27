@@ -180,10 +180,10 @@ function create_filter_range_field($field) {
 
       <div class="multi_select_elem <?php echo $field; ?>">
         <?php if ($field === 'year'): ?>
-          <div class="multi_select_input <?php echo $full;?>"><span class="select_input_name"><?php echo ($i === 0) ? 'Год <span>выпуска</span> от' : 'до'; ?></span><input class="select_input_field" type="text"></div>
+          <div class="multi_select_input <?php echo $full;?>"><span class="select_input_name"><?php echo ($i === 0) ? 'Год <span>выпуска</span> от' : 'до'; ?></span><input class="select_input_field" type="text" <?php echo ($i === 0) ? "placeholder=\"{$check_values_min}\"":"placeholder=\"{$check_values_max}\""; ?>></div>
         <?php endif; ?>
         <?php if ($field === 'volume'): ?>
-          <div class="multi_select_input <?php echo $full;?>"><span class="select_input_name"><?php echo ($i === 0) ? 'Объём от, л' : 'до'; ?></span><input class="select_input_field" type="text"></div>
+          <div class="multi_select_input <?php echo $full;?>"><span class="select_input_name"><?php echo ($i === 0) ? 'Объём от, л' : 'до'; ?></span><input class="select_input_field" type="text" <?php echo ($i === 0) ? "placeholder=\"{$check_values_min}{$prefix}\"":"placeholder=\"{$check_values_max}{$prefix}\""; ?>></div>
         <?php endif; ?>
         <div class="multi_select_list_wrap">
           <div class="multi_select_list_head">
@@ -206,6 +206,7 @@ function create_filter_range_field($field) {
           </ul>
         </div>
         <input type="hidden" name="<?php echo ($i === 0) ? "{$field}_min" : "{$field}_max"; ?>" <?php echo ($i === 0) ? "value=\"{$check_values_min}\"":"value=\"{$check_values_max}\""; ?>>
+        <input type="text" <?php echo ($i === 0) ? "value=\"{$check_values_min}\"":"value=\"{$check_values_max}\""; ?>>
       </div>
     <?php endfor; ?>
   </div>
