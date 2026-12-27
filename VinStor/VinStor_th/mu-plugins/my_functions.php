@@ -161,3 +161,5 @@ function register_rewiews() {
 	register_post_type('rewiews', $post_args);
 }
 add_action('init', 'register_rewiews');
+
+add_action('template_redirect', function () {if (is_page(19)) nocache_headers();});

@@ -206,11 +206,11 @@ function create_filter_range_field($field) {
           </ul>
         </div>
         <input type="hidden" name="<?php echo ($i === 0) ? "{$field}_min" : "{$field}_max"; ?>" <?php echo ($i === 0) ? "value=\"{$check_values_min}\"":"value=\"{$check_values_max}\""; ?>>
-        <input type="text" <?php echo ($i === 0) ? "value=\"{$check_values_min}\"":"value=\"{$check_values_max}\""; ?>>
       </div>
     <?php endfor; ?>
   </div>
 <?php }
+
 
 function create_filter_cat_field($params = []) {
   $params = array_merge(['taxonomy' => '','mod_class' => '','name_field' => '','name_input' => ''], $params);

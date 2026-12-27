@@ -245,17 +245,15 @@ jQuery(function ($) {
           filterTab.textContent = min || max ? `от ${min ? min + pref : '...'} до ${max ? max + pref : '...'}` : inputTypeNames[filterNameInp];
         }
         else {
-          // inputBox.classList.toggle('full',values.length);
           filterTab.classList.toggle('full',values.length);
           filterTab.textContent = values.length ? values.slice(0, 1).join(', ') + (values.length > 1 ? ` +${values.length - 1}` : '') : inputTypeNames[filterNameInp];
-
-          if (!values.length) {
-            multiSelectElem.querySelectorAll('.multi_select_option').forEach(item => {
-              item.classList.remove('active');
-              item.hidden = false;
-            });
-          }
         }
+      }
+      if (!values.length) {
+        multiSelectElem.querySelectorAll('.multi_select_option').forEach(item => {
+          item.classList.remove('active');
+          item.hidden = false;
+        });
       }
     });
   }
