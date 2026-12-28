@@ -4,35 +4,41 @@
   <div class="section_product">
     <div class="container">
       <div class="product_template">
-        <div class="product_gallery">
-          <div class="product_main_slider swiper">
-            <div class="swiper-wrapper">
-              <div class="swiper-slide"><a href="img/product_gallery/0.jpg"><img src="img/product_gallery/0.jpg"></a></div>
-              <div class="swiper-slide"><a href="img/product_gallery/1.jpg"><img src="img/product_gallery/1.jpg"></a></div>
-              <div class="swiper-slide"><a href="img/product_gallery/2.jpg"><img src="img/product_gallery/2.jpg"></a></div>
-              <div class="swiper-slide"><a href="img/product_gallery/3.jpg"><img src="img/product_gallery/3.jpg"></a></div>
-              <div class="swiper-slide"><a href="img/product_gallery/4.jpg"><img src="img/product_gallery/4.jpg"></a></div>
-              <div class="swiper-slide"><a href="img/product_gallery/1.jpg"><img src="img/product_gallery/1.jpg"></a></div>
-              <div class="swiper-slide"><a href="img/product_gallery/2.jpg"><img src="img/product_gallery/2.jpg"></a></div>
-              <div class="swiper-slide"><a href="img/product_gallery/3.jpg"><img src="img/product_gallery/3.jpg"></a></div>
-              <div class="swiper-slide"><a href="img/product_gallery/4.jpg"><img src="img/product_gallery/4.jpg"></a></div>
+        <?php
+          $gallery = get_field('gallery');
+          $has_thumbnail = has_post_thumbnail();
+          $has_gallery = !empty($gallery) && is_array($gallery);
+
+          if($has_gallery || $has_thumbnail): 
+        ?>
+          <div class="product_gallery">
+            <div class="product_main_slider swiper">
+              <div class="swiper-wrapper">
+                <?php if($has_thumbnail): ?>
+                  <div class="swiper-slide"><a href="<?php echo esc_url(get_the_post_thumbnail_url(get_the_ID(), 'full')); ?>"><?php the_post_thumbnail(); ?></a></div>
+                <?php endif;
+                if ($has_gallery):
+                  foreach($gallery as $item): ?>
+                    <div class="swiper-slide"><a href="<?php echo $item['url']; ?>"><img src="<?php echo $item['url']; ?>" alt="<?php echo $item['alt']; ?>"></a></div>
+                  <?php endforeach;
+                endif; ?>
+              </div>
+            </div>
+            <div class="product_main_pagination"></div>
+            <div class="product_thumb_slider swiper">
+              <div class="swiper-wrapper">
+                <?php if($has_thumbnail): ?>
+                  <div class="swiper-slide"><?php the_post_thumbnail('size_400_400'); ?></div>
+                <?php endif;
+                if ($has_gallery):
+                  foreach($gallery as $item): ?>
+                  <div class="swiper-slide"><img src="<?php echo $item['sizes']['size_400_400']; ?>" alt="<?php echo $item['alt']; ?>"></div>
+                  <?php endforeach;
+                endif; ?>
+              </div>
             </div>
           </div>
-          <div class="product_main_pagination"></div>
-          <div class="product_thumb_slider swiper">
-            <div class="swiper-wrapper">
-              <div class="swiper-slide"><img src="img/product_gallery/0.jpg"></div>
-              <div class="swiper-slide"><img src="img/product_gallery/1.jpg"></div>
-              <div class="swiper-slide"><img src="img/product_gallery/2.jpg"></div>
-              <div class="swiper-slide"><img src="img/product_gallery/3.jpg"></div>
-              <div class="swiper-slide"><img src="img/product_gallery/4.jpg"></div>
-              <div class="swiper-slide"><img src="img/product_gallery/1.jpg"></div>
-              <div class="swiper-slide"><img src="img/product_gallery/2.jpg"></div>
-              <div class="swiper-slide"><img src="img/product_gallery/3.jpg"></div>
-              <div class="swiper-slide"><img src="img/product_gallery/4.jpg"></div>
-            </div>
-          </div>
-        </div>
+        <?php endif; ?>
         <div class="prod_main_box">
           <?php if ($price = get_field('price')): ?>
             <p class="prod_main_price"><?php echo number_format((int) $price, 0, '', ' '); ?> ₽</p>
@@ -51,11 +57,11 @@
               </p>
             <?php endif;
 
-              $engin_params = [];
-              if ($volume = get_field('volume')) $engin_params[] = $volume.' л';
-              if ($power = get_field('power')) $engin_params[] = $power.' л.c.';
-              $engines = get_car_param_tax('cars_engine');
-              if ($engines) $engin_params[] = $engines;
+            $engin_params = [];
+            if ($volume = get_field('volume')) $engin_params[] = $volume.' л';
+            if ($power = get_field('power')) $engin_params[] = $power.' л.c.';
+            $engines = get_car_param_tax('cars_engine');
+            if ($engines) $engin_params[] = $engines;
 
             if (!empty($engin_params)): ?>
               <p class="prod_main_param">

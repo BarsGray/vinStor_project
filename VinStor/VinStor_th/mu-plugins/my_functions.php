@@ -24,6 +24,8 @@ add_filter('wp_img_tag_add_auto_sizes','__return_false');
 add_action('after_setup_theme', function() { add_theme_support( 'html5', [ 'script', 'style' ] ); } );
 
 add_theme_support('post-thumbnails');
+add_image_size('size_400_400', 400, 400, true);
+add_image_size('size_600_600', 600, 600, true);
 register_nav_menus();
 
 add_action('wp_enqueue_scripts', 'vinstor_th_scripts_style');

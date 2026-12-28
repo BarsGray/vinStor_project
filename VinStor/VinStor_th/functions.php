@@ -470,7 +470,7 @@ function show_catalog() { ?>
           ?>
               <div class="car_item">
                 <a class="car_item_link" href="<?php the_permalink(); ?>">
-                  <div class="car_item_foto"><?php the_post_thumbnail(); ?></div>
+                  <div class="car_item_foto"><?php the_post_thumbnail('size_600_600'); ?></div>
                   <p class="car_item_title"><?php the_title(); ?></p>
                   <p class="car_item_desc"><?php echo $engines ? "{$engines}, " :''; ?>комплектация Laser Ultra+</p>
                   <div class="car_item_specs">
