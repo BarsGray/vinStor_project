@@ -535,8 +535,19 @@ function show_catalog() { ?>
 
 
 
-
-
+function show_prod_params(string $option_type) {
+  $options = get_field($option_type);
+  if (empty($options)) return;
+  $option_type_names = ['comfort' => 'Комфорт','safety' => 'Безопасность','salon' => 'Салон','equipment' => 'Оснащение']; ?>
+  <div class="prod_params">
+    <p class="prod_params_title comfort"><?php echo $option_type_names[$option_type]; ?></p>
+    <ul class="prod_params_list">
+      <?php foreach($options as $option): ?>
+        <li class="prod_params_list_item"><?php echo $option['comfort_item']; ?></li>
+      <?php endforeach; ?>
+    </ul>
+  </div>
+<?php }
 
 function show_does_this_work() { ?>
   <div class="section_title"><div class="container"><p class="main_title">Как это работает</p></div></div>
