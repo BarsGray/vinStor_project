@@ -469,7 +469,7 @@ function show_catalog() { ?>
               $engines = ($engines && !is_wp_error($engines)) ? implode(', ', wp_list_pluck($engines, 'name')) : '';
           ?>
               <div class="car_item">
-                <a class="car_item_link" href="#">
+                <a class="car_item_link" href="<?php the_permalink(); ?>">
                   <div class="car_item_foto"><?php the_post_thumbnail(); ?></div>
                   <p class="car_item_title"><?php the_title(); ?></p>
                   <p class="car_item_desc"><?php echo $engines ? "{$engines}, " :''; ?>комплектация Laser Ultra+</p>

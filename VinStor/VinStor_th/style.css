@@ -647,11 +647,11 @@ li.select_input_clear::before {
 .carusel_btn_more path {transition: stroke var(--transition_02s);}
 .car_item {width: 25%;padding: 8px;}
 .car_item_foto,.car_item_title,.car_item_desc,.car_item_specs {margin-bottom: 8px;}
-.car_item_foto {width: 100%;overflow: hidden;border-radius: 20px;margin-bottom: 8px;transition: box-shadow var(--transition_02s)}
+.car_item_foto {width: 100%;overflow: hidden;border-radius: 20px;transition: box-shadow var(--transition_02s)}
 .car_item_foto img {width: 100%;height: 100%;object-fit: cover;transition: transform .3s ease-in-out;aspect-ratio: 156/119;}
-.car_item_title {font-size: var(--text_size_medium);color: var(--text_color_main);margin-bottom: 8px;}
-.car_item_desc {font-size: var(--text_size_small);margin-bottom: 8px;color: #787878;}
-.car_item_specs {display: flex;gap: 14px;align-items: center;margin-bottom: 8px;}
+.car_item_title {font-size: var(--text_size_medium);color: var(--text_color_main);}
+.car_item_desc {font-size: var(--text_size_small);color: #787878;margin-top: auto;}
+.car_item_specs {display: flex;gap: 14px;align-items: center;}
 .car_item_spec {font-size: var(--text_size_small);color: #787878;padding-left: 22px;position: relative;}
 .car_item_spec::before {
   content: "";
@@ -1171,6 +1171,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
 /* ================================================= catalog_cars ================================================== */
 .catalog_cars {display: grid;grid-template-columns: repeat(3,1fr);column-gap: 30px;row-gap: 40px;}
 .catalog_cars .car_item {width: 100%;}
+.catalog_cars .car_item_link {display: flex;flex-direction: column;height: 100%;}
 /* ================================================= catalog_form ================================================== */
 .catalog_form {
   max-width: 330px;

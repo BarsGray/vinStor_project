@@ -209,7 +209,7 @@ jQuery(function ($) {
     });
   }
   const elemMarka = document.querySelector('.multi_select_elem.marka');
-  const elemMarkaOption = elemMarka.querySelector('.multi_select_option.active');
+  const elemMarkaOption = elemMarka ? elemMarka.querySelector('.multi_select_option.active'):'';
   filterModels(elemMarkaOption ? elemMarkaOption.dataset.brand : '');
   // Обработка заполнителя
   function procesPlaceholders() {

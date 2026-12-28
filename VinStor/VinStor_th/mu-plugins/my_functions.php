@@ -125,7 +125,7 @@ function register_cars() {
 				'search_items'  => 'Поиск: ' . mb_strtolower($labels['name']),
 				'not_found'     => 'Ничего не найдено',
 			],
-			'public'            => true,
+			'public'            => false,
 			'hierarchical'      => true,
 			'show_ui'           => true,
 			'show_admin_column' => true,
@@ -163,3 +163,16 @@ function register_rewiews() {
 add_action('init', 'register_rewiews');
 
 add_action('template_redirect', function () {if (is_page(19)) nocache_headers();});
+
+function get_car_param_tax($tax) {
+	$terms = get_the_terms(get_the_ID(), $tax);
+	return ($terms && !is_wp_error($terms)) ? implode(', ', wp_list_pluck($terms, 'name')) : '';
+}
+
+add_action('admin_head-post.php', 'cars_hide_parent_categories');
+add_action('admin_head-post-new.php', 'cars_hide_parent_categories');
+function cars_hide_parent_categories() {
+    $screen = get_current_screen();
+    if (!$screen || $screen->post_type !== 'cars') return;
+    echo '<style>#newcars_engine_parent,#newcars_body_parent,#newcars_transmission_parent,#newcars_condition_parent { display: none; }</style>';
+}
