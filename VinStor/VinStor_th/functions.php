@@ -146,7 +146,46 @@ function show_rewiews() { ?>
     </div>
   </div>
 <?php wp_reset_postdata(); endif; }
-
+function show_car_item() {
+  $engines = get_car_param_tax('cars_engine'); ?>
+  <div class="car_item">
+    <a class="car_item_link" href="<?php the_permalink(); ?>">
+      <div class="car_item_foto"><?php the_post_thumbnail('size_600_600'); ?></div>
+      <p class="car_item_title"><?php the_title(); ?></p>
+      <p class="car_item_desc"><?php echo ($equipment_name = get_field('equipment_name')) ? 'Комплектация '.$equipment_name :''; ?></p>
+      <div class="car_item_specs">
+        <?php if ($year = get_field('year')): ?>
+          <div class="car_item_spec year"><?php echo $year; ?></div>
+        <?php endif; ?>
+        <?php if ($mileage = get_field('mileage')): ?>
+          <div class="car_item_spec mileage"><?php echo number_format((int) $mileage, 0, '', ' '); ?></div>
+        <?php endif; ?>
+        <?php if ($engines): ?>
+          <div class="car_item_spec engin"><?php echo $engines; ?></div>
+        <?php endif; ?>
+      </div>
+      <?php if ($price = get_field('price')): ?>
+        <div class="car_item_price"><?php echo number_format((int) $price, 0, '', ' '); ?> ₽</div>
+      <?php endif; ?>
+    </a>
+  </div>
+<?php }
+function show_prod_params() {
+  $option_types = ['comfort','safety','salon','equipment'];
+  foreach($option_types as $option_type) {
+    $options = get_field($option_type);
+    if (empty($options)) continue;
+    $option_type_names = ['comfort' => 'Комфорт','safety' => 'Безопасность','salon' => 'Салон','equipment' => 'Оснащение']; ?>
+    <div class="prod_params">
+      <p class="prod_params_title comfort"><?php echo $option_type_names[$option_type]; ?></p>
+      <ul class="prod_params_list">
+        <?php foreach($options as $option): ?>
+          <li class="prod_params_list_item"><?php echo $option[$option_type.'_item']; ?></li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+<?php }
+}
 function create_filter_range_field($field) {
   global $wpdb;
   $values = '';
@@ -462,34 +501,13 @@ function show_catalog() { ?>
           <div class="treidin_pagination"></div>
         </div>
         
+
+        
         <div class="catalog_cars">
           <?php if ($cars_query->have_posts()) :
             while ($cars_query->have_posts()) : $cars_query->the_post();
-              $engines = get_the_terms(get_the_ID(), 'cars_engine');
-              $engines = ($engines && !is_wp_error($engines)) ? implode(', ', wp_list_pluck($engines, 'name')) : '';
-          ?>
-              <div class="car_item">
-                <a class="car_item_link" href="<?php the_permalink(); ?>">
-                  <div class="car_item_foto"><?php the_post_thumbnail('size_600_600'); ?></div>
-                  <p class="car_item_title"><?php the_title(); ?></p>
-                  <p class="car_item_desc"><?php echo $engines ? "{$engines}, " :''; ?>комплектация Laser Ultra+</p>
-                  <div class="car_item_specs">
-                    <?php if ($year = get_field('year')): ?>
-                      <div class="car_item_spec year"><?php echo $year; ?></div>
-                    <?php endif; ?>
-                    <?php if ($mileage = get_field('mileage')): ?>
-                      <div class="car_item_spec mileage"><?php echo number_format((int) $mileage, 0, '', ' '); ?></div>
-                    <?php endif; ?>
-                    <?php if ($engines): ?>
-                      <div class="car_item_spec engin"><?php echo $engines; ?></div>
-                    <?php endif; ?>
-                  </div>
-                  <?php if ($price = get_field('price')): ?>
-                    <div class="car_item_price"><?php echo number_format((int) $price, 0, '', ' '); ?> ₽</div>
-                  <?php endif; ?>
-                </a>
-              </div>
-          <?php endwhile;
+              show_car_item();
+            endwhile;
           else : echo '<p>Автомобили не найдены.</p>';
           endif; wp_reset_postdata(); ?>
         </div>
@@ -535,19 +553,11 @@ function show_catalog() { ?>
 
 
 
-function show_prod_params(string $option_type) {
-  $options = get_field($option_type);
-  if (empty($options)) return;
-  $option_type_names = ['comfort' => 'Комфорт','safety' => 'Безопасность','salon' => 'Салон','equipment' => 'Оснащение']; ?>
-  <div class="prod_params">
-    <p class="prod_params_title comfort"><?php echo $option_type_names[$option_type]; ?></p>
-    <ul class="prod_params_list">
-      <?php foreach($options as $option): ?>
-        <li class="prod_params_list_item"><?php echo $option['comfort_item']; ?></li>
-      <?php endforeach; ?>
-    </ul>
-  </div>
-<?php }
+
+
+
+
+
 
 function show_does_this_work() { ?>
   <div class="section_title"><div class="container"><p class="main_title">Как это работает</p></div></div>
