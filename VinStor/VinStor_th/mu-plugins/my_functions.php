@@ -108,6 +108,7 @@ function register_cars() {
 	register_post_type('cars', $post_args);
 
 	$taxonomies = [
+		'cars_region' => ['name' => 'Регион','add'  => 'Добавить',],
 		'cars_marka_model' => ['name' => 'Марка и модель','add'  => 'Добавить марку или модель',],
 		'cars_engine' => ['name' => 'Двигатель','add'  => 'Добавить двигатель',],
 		'cars_body' => ['name' => 'Кузов','add'  => 'Добавить кузов',],
@@ -176,5 +177,5 @@ add_action('admin_head-post-new.php', 'cars_hide_parent_categories');
 function cars_hide_parent_categories() {
     $screen = get_current_screen();
     if (!$screen || $screen->post_type !== 'cars') return;
-    echo '<style>#newcars_engine_parent,#newcars_body_parent,#newcars_transmission_parent,#newcars_condition_parent { display: none; }</style>';
+    echo '<style>#newcars_engine_parent,#newcars_body_parent,#newcars_transmission_parent,#newcars_condition_parent,#newcars_region_parent { display: none; }</style>';
 }

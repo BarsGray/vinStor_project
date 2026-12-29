@@ -8,13 +8,9 @@ function main_bunner() { ?>
         <?php endif; ?>
         <?php if ($bunner_subtext = get_field('bunner_subtext',58)): ?>
           <p class="main_bunner_desc"><?php echo $bunner_subtext; ?></p>
-        <?php endif; ?>
-        <div class="main_bunner_cats">
-          <a class="bunner_cat xit" href="#">ХИТЫ</a>
-          <a class="bunner_cat eu" href="#">Европа</a>
-          <a class="bunner_cat ch" href="#">Китай</a>
-          <a class="bunner_cat kr" href="#">Корея</a>
-        </div>
+        <?php endif;
+          show_cat_links();
+        ?>
       </div>
       <?php
         $bunner_slider = get_field('bunner_slider',58);
@@ -42,6 +38,12 @@ function main_bunner() { ?>
       <?php endif; ?>
     </div>
   </div>
+<?php }
+function show_cat_links() {
+  $cat_pages = [24 => ['eu','Европа'],21 => ['kr','Корея'], 26 => ['ch','Китай']];
+  $cat_links = '';
+  foreach($cat_pages as $k => $v) if ($link = get_permalink($k)) $cat_links .= "<a class=\"bunner_cat {$v[0]}\" href=\"{$link}\">{$v[1]}</a>";
+  if ($cat_links): ?><div class="main_bunner_cats"><a class="bunner_cat xit" href="#">ХИТЫ</a><?php echo $cat_links; ?></div><?php endif; ?>
 <?php }
 function show_contacts() { ?>
   <div class="section_contacts">
@@ -299,6 +301,7 @@ function show_catalog() { ?>
   <div class="section_catalog">
     <div class="container">
     <?php
+    
       // echo '<pre>';
       // print_r($_GET);
       // echo '</pre>';
@@ -325,7 +328,6 @@ function show_catalog() { ?>
       $transmission = cars_get_filter_array('transmission');
       $body         = cars_get_filter_array('body');
       // Числовые диапазоны
-      $util        = cars_get_filter_value('util');
       $volume_min  = cars_get_filter_value('volume_min');
       $volume_max  = cars_get_filter_value('volume_max');
       $price_min   = cars_get_filter_value('price_min');
@@ -334,6 +336,15 @@ function show_catalog() { ?>
       $year_max    = cars_get_filter_value('year_max');
       $mileage_min = cars_get_filter_value('mileage_min');
       $mileage_max = cars_get_filter_value('mileage_max');
+
+      // Утильсбор
+      $util = cars_get_filter_value('util');
+      // Регион
+      $cars_page = '/vse-avtomobili/';
+      $region = '';
+      if (is_page('avto-iz-kitaya')) {$region = 'kitaj'; $cars_page = 'avto-iz-kitaya';}
+      elseif (is_page('avto-iz-evropy')) {$region = 'evropa'; $cars_page = 'avto-iz-evropy';}
+      elseif (is_page('avto-iz-korei')) {$region = 'koreya'; $cars_page = 'avto-iz-korei';}
 
       // ==============================================
       $tax_query = ['relation' => 'AND'];
@@ -347,8 +358,9 @@ function show_catalog() { ?>
       // Кузов
       if ($body) $tax_query[] = ['taxonomy' => 'cars_body','field' => 'name','terms' => $body,'operator' => 'IN',];
       // Состояние
-      if ($condition !== 'all') $tax_query[] = [ 'taxonomy' => 'cars_condition', 'field' => 'slug', 'terms' => $condition, ];
-
+      if ($condition !== 'all') $tax_query[] = ['taxonomy' => 'cars_condition', 'field' => 'slug', 'terms' => $condition,];
+      // Регион
+      if ($region) $tax_query[] = ['taxonomy' => 'cars_region', 'field' => 'slug', 'terms' => $region,];
       // ==============================================
 
       function cars_add_numeric_filter(&$meta_query, $key, $min, $max) {
@@ -396,7 +408,7 @@ function show_catalog() { ?>
     ?>
       <div class="catalog_template">
         <div class="catalog_filter">
-          <form class="filter_on_catalog" method='get' action="/vse-avtomobili/">
+          <form class="filter_on_catalog" method='get' action="<?php echo $cars_page; ?>">
             <div class="filter_cat_top">
               <div class="condition">
                 <?php
