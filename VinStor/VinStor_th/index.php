@@ -108,6 +108,8 @@
     </div>
   </div>
 
+  <?php show_carusel(['taxonomy' => 'cars_region','field' => 'slug','terms' => 'evropa']); ?>
+
   <div class="tg_preview_blok">
     <div class="container">
       <div class="tg_preview_inner">

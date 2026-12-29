@@ -646,7 +646,7 @@ li.select_input_clear::before {
 .carusel_btn_left.swiper-button-disabled path,.carusel_btn_right.swiper-button-disabled path {stroke: #787878;}
 .carusel_btn_more {margin-left: auto;display: flex;align-items: center;gap: 8px;transition: color var(--transition_02s);}
 .carusel_btn_more path {transition: stroke var(--transition_02s);}
-.car_item {width: 25%;padding: 8px;}
+.car_item {width: 25%;padding: 8px;position: relative;}
 .car_item_foto,.car_item_title,.car_item_desc,.car_item_specs {margin-bottom: 8px;}
 .car_item_foto {width: 100%;overflow: hidden;border-radius: 20px;transition: box-shadow var(--transition_02s)}
 .car_item_foto img {width: 100%;height: 100%;object-fit: cover;transition: transform .3s ease-in-out;aspect-ratio: 156/119;}
