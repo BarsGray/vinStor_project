@@ -152,8 +152,8 @@ endif; }
 
 
 
-function show_carusel($tax_query) {
-  if ($tax_query) return;
+function show_carusel($tax_query = []) {
+  if (empty($tax_query)) return;
 
   $args = ['post_type' => 'cars','post_status' => 'publish','posts_per_page' => 10,'tax_query' => [$tax_query]];
 
