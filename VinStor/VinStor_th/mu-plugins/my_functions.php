@@ -101,7 +101,12 @@ function register_cars() {
 		'add_new'       => 'Добавить новый',
 		'add_new_item'  => 'Добавить новый автомобиль',
 		'edit_item'     => 'Редактировать',
-		'menu_name'     => 'Автомобили'
+		'menu_name'     => 'Автомобили',
+
+    'featured_image'        => 'Основное фото',
+    'set_featured_image'    => 'Установить фото автомобиля',
+    'remove_featured_image' => 'Удалить фото автомобиля',
+    'use_featured_image'    => 'Использовать как фото автомобиля',
 	];
 	$post_args = [
 		'labels'        => $post_labels,
