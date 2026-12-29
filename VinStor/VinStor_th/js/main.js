@@ -28,11 +28,11 @@ jQuery(function ($) {
   });
   // ===================================== carusel_avto =====================================
   const mediaQuery = window.matchMedia('(min-width: 611px)');
-  let autopark_swiper_eu;
-  let autopark_swiper_ch;
+  let autopark_swiper;
   function handleBreakpointCaruselAvto(e) {
     if (e.matches) { // Desktop — создаём Swiper
-      const args = {
+      if (!autopark_swiper) {
+        autopark_swiper = new Swiper('.carusel', {
           loop:true,
           slidesPerView: 2,
           spaceBetween: 12,
@@ -43,17 +43,12 @@ jQuery(function ($) {
             1100: {slidesPerView: 4,spaceBetween: 30,scrollbar: {enabled: false}},
             840: {slidesPerView: 3,scrollbar: {enabled: false}}
           },
-        }
-      if (!autopark_swiper_eu) autopark_swiper_eu = new Swiper('.carusel.eu', args);
-      if (!autopark_swiper_ch) autopark_swiper_ch = new Swiper('.carusel.eu', args);
-    } else { // Mobile — уничтожаем Swiper
-      if (autopark_swiper_eu) {
-        autopark_swiper_eu.destroy(true, true);
-        autopark_swiper_eu = null;
+        });
       }
-      if (autopark_swiper_ch) {
-        autopark_swiper_ch.destroy(true, true);
-        autopark_swiper_ch = null;
+    } else { // Mobile — уничтожаем Swiper
+      if (autopark_swiper) {
+        autopark_swiper.destroy(true, true);
+        autopark_swiper = null;
       }
     }
   }
