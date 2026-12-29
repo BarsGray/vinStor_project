@@ -29,6 +29,11 @@ add_image_size('size_600_600', 600, 600, true);
 register_nav_menus();
 
 add_action('wp_enqueue_scripts', 'vinstor_th_scripts_style');
+function sh_print($item) {
+	echo '<pre>';
+	print_r($item);
+	echo '</pre>';
+}
 function vinstor_th_scripts_style() {
 	wp_enqueue_script('swiper', TEMPLATE_URL . '/js/swiper-bundle.min.js', array('jquery'), null, true);
 	wp_enqueue_script('fancybox', TEMPLATE_URL . '/js/fancybox.umd.js', array('jquery'), null, true);

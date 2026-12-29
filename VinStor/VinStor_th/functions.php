@@ -15,32 +15,32 @@ function main_bunner() { ?>
       <?php
         $bunner_slider = get_field('bunner_slider',58);
         if ($bunner_slider): ?>
-        <div class="bunner_slider swiper">
-          <div class="swiper-wrapper">
-            <?php foreach($bunner_slider as $item): ?>
-              <div class="bunner_slider_slide swiper-slide">
-                <a <?php echo $item['bun_avto_link'] ? 'href="'.$item['bun_avto_link'].'"': ''  ?>>
-                  <?php if ($item['bun_avto_name'] || $item['bun_avto_price']): ?>
-                    <div class="bunner_info">
-                      <p class="bunner_info_name"><?php echo $item['bun_avto_name']; ?></p>
-                      <p class="bunner_info_price"><?php echo $item['bun_avto_price']; ?></p>
-                    </div>
-                  <?php endif; ?>
-                  <?php if($item['bun_avto_foto']): ?>
-                    <img src="<?php echo $item['bun_avto_foto']['url']; ?>" alt="<?php echo $item['bun_avto_foto']['alt']; ?>">
-                  <?php endif; ?>
-                </a>
-              </div>
-            <?php endforeach; ?>
+          <div class="bunner_slider swiper">
+            <div class="swiper-wrapper">
+              <?php foreach($bunner_slider as $item): ?>
+                <div class="bunner_slider_slide swiper-slide">
+                  <a <?php echo $item['bun_avto_link'] ? 'href="'.$item['bun_avto_link'].'"': ''  ?>>
+                    <?php if ($item['bun_avto_name'] || $item['bun_avto_price']): ?>
+                      <div class="bunner_info">
+                        <p class="bunner_info_name"><?php echo $item['bun_avto_name']; ?></p>
+                        <p class="bunner_info_price"><?php echo $item['bun_avto_price']; ?></p>
+                      </div>
+                    <?php endif; ?>
+                    <?php if($item['bun_avto_foto']): ?>
+                      <img src="<?php echo $item['bun_avto_foto']['url']; ?>" alt="<?php echo $item['bun_avto_foto']['alt']; ?>">
+                    <?php endif; ?>
+                  </a>
+                </div>
+              <?php endforeach; ?>
+            </div>
+            <div class="bunner_pagination"></div>
           </div>
-          <div class="bunner_pagination"></div>
-        </div>
       <?php endif; ?>
     </div>
   </div>
 <?php }
 function show_cat_links() {
-  $cat_pages = [24 => ['eu','Европа'],21 => ['kr','Корея'], 26 => ['ch','Китай']];
+  $cat_pages = [24 => ['eu','Европа'], 26 => ['ch','Китай'],21 => ['kr','Корея']];
   $cat_links = '';
   foreach($cat_pages as $k => $v) if ($link = get_permalink($k)) $cat_links .= "<a class=\"bunner_cat {$v[0]}\" href=\"{$link}\">{$v[1]}</a>";
   if ($cat_links): ?><div class="main_bunner_cats"><a class="bunner_cat xit" href="#">ХИТЫ</a><?php echo $cat_links; ?></div><?php endif; ?>
@@ -59,7 +59,7 @@ function show_contacts() { ?>
       <ul class="contacts_list">
         <?php if ($phone_main): ?>
         <li class="contacts_item">
-          <a href="tel:<?php echo $phone_main; ?>" class="contacts_link cont_phone">
+          <a href="tel:<?php echo merge_numbers($phone_main); ?>" class="contacts_link cont_phone">
             <div class="contacts_icon"></div>
             <p class="contacts_name">Телефон</p>
             <p class="contacts_value"><?php echo $phone_main; ?></p>
@@ -124,30 +124,73 @@ function show_form() { ?>
   </div>
 <?php }
 function show_rewiews() { ?>
-  <?php
+<?php
   $query = new WP_Query(['post_type' => 'rewiews', 'posts_per_page' => -1]);
   if($query->have_posts()): ?>
-  <div class="section_title"><div class="container"><p class="main_title">Отзывы</p></div></div>
-  <div class="section_reviews">
+    <div class="section_title"><div class="container"><p class="main_title">Отзывы</p></div></div>
+    <div class="section_reviews">
+      <div class="container">
+        <ul class="reviews_list">
+          <?php while($query->have_posts()): $query->the_post(); ?>
+          <?php $avto_name = get_field('avto_name'); ?>
+            <li class="reviews_item">
+              <p class="rewiews_item_name"><?php the_title(); ?></p>
+              <div class="rewiews_item_text"><?php the_content(); ?></div>
+              <div class="reviews_item_bottom_row">
+                <?php if ($avto_name): ?>
+                  <p class="rewiews_item_name_car"><?php echo $avto_name; ?></p>
+                <?php endif; ?>
+                <p class="rewiews_item_date"><?php echo get_the_date('d.m.Y'); ?></p>
+              </div>
+            </li>
+          <?php endwhile; ?>
+        </ul>
+      </div>
+    </div>
+  <?php wp_reset_postdata();
+endif; }
+
+
+
+
+function show_carusel() { ?>
+  <div class="section_carusel">
     <div class="container">
-      <ul class="reviews_list">
-        <?php while($query->have_posts()): $query->the_post(); ?>
-        <?php $avto_name = get_field('avto_name'); ?>
-          <li class="reviews_item">
-            <p class="rewiews_item_name"><?php the_title(); ?></p>
-            <div class="rewiews_item_text"><?php the_content(); ?></div>
-            <div class="reviews_item_bottom_row">
-              <?php if ($avto_name): ?>
-                <p class="rewiews_item_name_car"><?php echo $avto_name; ?></p>
-              <?php endif; ?>
-              <p class="rewiews_item_date"><?php echo get_the_date('d.m.Y'); ?></p>
-            </div>
-          </li>
-        <?php endwhile; ?>
-      </ul>
+      <div class="carusel_top_row">
+        <p class="carusel_title"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#stroke0_172_10851" fill="url(#paint0_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint1_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint2_linear_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint3_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint4_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint5_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint6_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint7_radial_172_10851)"/><g filter="url(#filter0_i_172_10851)"><use xlink:href="#stroke1_172_10851" fill="url(#paint8_radial_172_10851)"/><use xlink:href="#stroke1_172_10851" fill="url(#paint9_radial_172_10851)"/><use xlink:href="#stroke1_172_10851" fill="url(#paint10_radial_172_10851)"/></g><use xlink:href="#stroke2_172_10851" fill="url(#paint11_linear_172_10851)"/><use xlink:href="#stroke2_172_10851" fill="url(#paint12_radial_172_10851)"/><g filter="url(#filter1_f_172_10851)"><path d="M16.2722 16.4301C19.4559 11.7689 21.3178 6.72666 21.8863 5.48242C21.0572 11.8553 18.641 16.5211 14.0929 22.5298C10.4545 27.3367 9.79752 31.4518 9.82911 32.4533C8.69209 24.8059 12.2927 22.2567 16.2722 16.4301Z" fill="url(#paint13_linear_172_10851)"/></g><g filter="url(#filter2_f_172_10851)"><path d="M13.5244 11.3901C11.7369 13.6089 8.18372 19.7633 8.2717 26.6305C10.0337 19.5872 14.1508 17.3676 13.5244 11.3901Z" fill="url(#paint14_linear_172_10851)"/></g><defs><filter id="filter0_i_172_10851" x="13.0771" y="16.502" width="20.6914" height="25.3047" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dx="1.40625"/><feGaussianBlur stdDeviation="0.703125"/><feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 0.952941 0 0 0 0 0.615686 0 0 0 0 0.364706 0 0 0 1 0"/><feBlend mode="normal" in2="shape" result="effect1_innerShadow_172_10851"/></filter><filter id="filter1_f_172_10851" x="6.10059" y="1.9668" width="19.3018" height="34.002" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="1.75781" result="effect1_foregroundBlur_172_10851"/></filter><filter id="filter2_f_172_10851" x="4.05176" y="7.17188" width="13.7559" height="23.6777" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.10938" result="effect1_foregroundBlur_172_10851"/></filter><radialGradient id="paint0_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32.9198 27.5885) rotate(-179.474) scale(23.5108 35.4559)"><stop stop-color="#FF953D"/><stop offset="1" stop-color="#FF5141"/></radialGradient><radialGradient id="paint1_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(14.1788 21.999) rotate(-157.937) scale(14.2232 24.543)"><stop stop-color="#CE5327"/><stop offset="1" stop-color="#CE5327" stop-opacity="0"/></radialGradient><linearGradient id="paint2_linear_172_10851" x1="25.1292" y1="41.6465" x2="25.1292" y2="34.6361" gradientUnits="userSpaceOnUse"><stop stop-color="#FF7583"/><stop offset="1" stop-color="#FF7583" stop-opacity="0"/></linearGradient><radialGradient id="paint3_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(6.73279 20.2617) rotate(24.0149) scale(4.2689 35.3362)"><stop stop-color="#FFAA7B"/><stop offset="1" stop-color="#FFAA7B" stop-opacity="0"/></radialGradient><radialGradient id="paint4_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12.7184 9.06858) rotate(77.3196) scale(5.28049 6.58883)"><stop stop-color="#FF5E47"/><stop offset="1" stop-color="#FF5E47" stop-opacity="0"/></radialGradient><radialGradient id="paint5_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(22.5066 2.35156) rotate(87.8819) scale(13.9389 12.9019)"><stop stop-color="#FF2F3C"/><stop offset="1" stop-color="#FF2F3C" stop-opacity="0"/></radialGradient><radialGradient id="paint6_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(19.0292 7.0723) rotate(25.3285) scale(3.16105 6.34359)"><stop stop-color="#FF846C"/><stop offset="1" stop-color="#FF846C" stop-opacity="0"/></radialGradient><radialGradient id="paint7_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(17.046 11.7617) rotate(113.224) scale(3.13276 0.717909)"><stop stop-color="#FFA682"/><stop offset="1" stop-color="#FFA682" stop-opacity="0"/></radialGradient><radialGradient id="paint8_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(29.1849 34.0817) rotate(-168.558) scale(13.79 17.1725)"><stop stop-color="#FFDA2F"/><stop offset="1" stop-color="#FF8E41"/></radialGradient><radialGradient id="paint9_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(17.0804 12.3794) rotate(69.0442) scale(19.4459 16.8959)"><stop stop-color="#FD5639"/><stop offset="1" stop-color="#FE5533" stop-opacity="0"/></radialGradient><radialGradient id="paint10_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26.4823 28.9292) rotate(174.239) scale(13.4732 32.9881)"><stop offset="0.627719" stop-color="#D7812D" stop-opacity="0"/><stop offset="1" stop-color="#D7812D"/></radialGradient><linearGradient id="paint11_linear_172_10851" x1="22.7197" y1="15.1562" x2="22.7197" y2="20.1713" gradientUnits="userSpaceOnUse"><stop stop-color="#F95131"/><stop offset="1" stop-color="#F95131" stop-opacity="0"/></linearGradient><radialGradient id="paint12_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(31.634 26.4177) rotate(143.063) scale(22.075 15.9739)"><stop offset="0.772305" stop-color="#F18A52" stop-opacity="0"/><stop offset="1" stop-color="#F18A52"/></radialGradient><linearGradient id="paint13_linear_172_10851" x1="20.6476" y1="6.41558" x2="10.5548" y2="31.821" gradientUnits="userSpaceOnUse"><stop stop-color="#FF7558"/><stop offset="1" stop-color="#F38758"/></linearGradient><linearGradient id="paint14_linear_172_10851" x1="13.1495" y1="11.7606" x2="7.70602" y2="27.347" gradientUnits="userSpaceOnUse"><stop stop-color="#FF815B"/><stop offset="1" stop-color="#FF9C6D"/></linearGradient><path id="stroke0_172_10851" d="M17.3853 12.4362C18.8127 10.1604 19.8289 8.01604 20.5223 6.21714C21.1564 4.57195 23.3611 3.88698 24.6134 5.12814C32.9077 13.3484 35.7016 19.8372 36.2845 27.2734C36.7356 34.8789 32.9974 41.6465 22.9642 41.6465C13.5444 41.6465 6.59295 35.0723 7.53821 24.6523C7.99636 19.6021 9.67522 15.5273 11.3259 12.661C12.4136 10.7724 14.9802 10.7374 16.4001 12.3908L16.4934 12.4994C16.7374 12.7836 17.1863 12.7535 17.3853 12.4362Z"/><path id="stroke1_172_10851" d="M14.0236 27.8952C15.5356 24.2971 18.3904 20.3751 20.7361 17.7014C22.0945 16.1532 24.422 16.095 25.8481 17.5812C29.5821 21.4725 30.8556 25.1065 31.9525 29.2702C33.2173 34.0713 31.9525 41.807 22.4354 41.807C14.2393 41.807 11.4001 34.1385 14.0236 27.8952Z"/><path id="stroke2_172_10851" d="M14.0236 27.8952C15.5356 24.2971 18.3904 20.3751 20.7361 17.7014C22.0945 16.1532 24.422 16.095 25.8481 17.5812C29.5821 21.4725 30.8556 25.1065 31.9525 29.2702C33.2173 34.0713 31.9525 41.807 22.4354 41.807C14.2393 41.807 11.4001 34.1385 14.0236 27.8952Z"/></defs></svg>Выбор покупателей</p>
+        <div class="carusel_nav_box">
+          <div class="carusel_btn_left"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.1992 4.80078L8.70633 11.2937C8.3158 11.6842 8.3158 12.3174 8.70633 12.7079L15.1992 19.2008" stroke-width="2" stroke="#383838"/></svg></div>
+          <div class="carusel_btn_right"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.7998 4.80078L15.2927 11.2937C15.6832 11.6842 15.6832 12.3174 15.2927 12.7079L8.7998 19.2008" stroke-width="2" stroke="#383838"/></svg></div>
+        </div>
+        <a class="carusel_btn_more" href="#">Смотреть всё<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3L11.2929 7.29289C11.6834 7.68342 11.6834 8.31658 11.2929 8.70711L7 13" stroke-width="2" stroke-linecap="round" stroke="#383838"/></svg></a>
+      </div>
+      <div class="carusel swiper">
+        <div class="carusel_wrapper swiper-wrapper">
+          <div class="car_item swiper-slide">
+            <a class="car_item_link" href="#">
+              <div class="car_item_foto"><img src="<?php echo TEMPLATE_URL ?>/img/carusel_avto/img(1).jpg" alt=""></div>
+              <p class="car_item_title">Changan Qiyuan A06</p>
+              <p class="car_item_desc">Гибрид, комплектация Laser Ultra+</p>
+              <div class="car_item_specs">
+                <div class="car_item_spec year">2026</div>
+                <div class="car_item_spec mileage">45 000</div>
+                <div class="car_item_spec engin">Бензин</div>
+              </div>
+              <div class="car_item_price">2 750 000 ₽</div>
+              <div class="xit_mark"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#stroke0_172_10851" fill="url(#paint0_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint1_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint2_linear_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint3_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint4_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint5_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint6_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint7_radial_172_10851)"/><g filter="url(#filter0_i_172_10851)"><use xlink:href="#stroke1_172_10851" fill="url(#paint8_radial_172_10851)"/><use xlink:href="#stroke1_172_10851" fill="url(#paint9_radial_172_10851)"/><use xlink:href="#stroke1_172_10851" fill="url(#paint10_radial_172_10851)"/></g><use xlink:href="#stroke2_172_10851" fill="url(#paint11_linear_172_10851)"/><use xlink:href="#stroke2_172_10851" fill="url(#paint12_radial_172_10851)"/><g filter="url(#filter1_f_172_10851)"><path d="M16.2722 16.4301C19.4559 11.7689 21.3178 6.72666 21.8863 5.48242C21.0572 11.8553 18.641 16.5211 14.0929 22.5298C10.4545 27.3367 9.79752 31.4518 9.82911 32.4533C8.69209 24.8059 12.2927 22.2567 16.2722 16.4301Z" fill="url(#paint13_linear_172_10851)"/></g><g filter="url(#filter2_f_172_10851)"><path d="M13.5244 11.3901C11.7369 13.6089 8.18372 19.7633 8.2717 26.6305C10.0337 19.5872 14.1508 17.3676 13.5244 11.3901Z" fill="url(#paint14_linear_172_10851)"/></g><defs><filter id="filter0_i_172_10851" x="13.0771" y="16.502" width="20.6914" height="25.3047" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dx="1.40625"/><feGaussianBlur stdDeviation="0.703125"/><feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 0.952941 0 0 0 0 0.615686 0 0 0 0 0.364706 0 0 0 1 0"/><feBlend mode="normal" in2="shape" result="effect1_innerShadow_172_10851"/></filter><filter id="filter1_f_172_10851" x="6.10059" y="1.9668" width="19.3018" height="34.002" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="1.75781" result="effect1_foregroundBlur_172_10851"/></filter><filter id="filter2_f_172_10851" x="4.05176" y="7.17188" width="13.7559" height="23.6777" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.10938" result="effect1_foregroundBlur_172_10851"/></filter><radialGradient id="paint0_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32.9198 27.5885) rotate(-179.474) scale(23.5108 35.4559)"><stop stop-color="#FF953D"/><stop offset="1" stop-color="#FF5141"/></radialGradient><radialGradient id="paint1_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(14.1788 21.999) rotate(-157.937) scale(14.2232 24.543)"><stop stop-color="#CE5327"/><stop offset="1" stop-color="#CE5327" stop-opacity="0"/></radialGradient><linearGradient id="paint2_linear_172_10851" x1="25.1292" y1="41.6465" x2="25.1292" y2="34.6361" gradientUnits="userSpaceOnUse"><stop stop-color="#FF7583"/><stop offset="1" stop-color="#FF7583" stop-opacity="0"/></linearGradient><radialGradient id="paint3_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(6.73279 20.2617) rotate(24.0149) scale(4.2689 35.3362)"><stop stop-color="#FFAA7B"/><stop offset="1" stop-color="#FFAA7B" stop-opacity="0"/></radialGradient><radialGradient id="paint4_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12.7184 9.06858) rotate(77.3196) scale(5.28049 6.58883)"><stop stop-color="#FF5E47"/><stop offset="1" stop-color="#FF5E47" stop-opacity="0"/></radialGradient><radialGradient id="paint5_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(22.5066 2.35156) rotate(87.8819) scale(13.9389 12.9019)"><stop stop-color="#FF2F3C"/><stop offset="1" stop-color="#FF2F3C" stop-opacity="0"/></radialGradient><radialGradient id="paint6_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(19.0292 7.0723) rotate(25.3285) scale(3.16105 6.34359)"><stop stop-color="#FF846C"/><stop offset="1" stop-color="#FF846C" stop-opacity="0"/></radialGradient><radialGradient id="paint7_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(17.046 11.7617) rotate(113.224) scale(3.13276 0.717909)"><stop stop-color="#FFA682"/><stop offset="1" stop-color="#FFA682" stop-opacity="0"/></radialGradient><radialGradient id="paint8_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(29.1849 34.0817) rotate(-168.558) scale(13.79 17.1725)"><stop stop-color="#FFDA2F"/><stop offset="1" stop-color="#FF8E41"/></radialGradient><radialGradient id="paint9_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(17.0804 12.3794) rotate(69.0442) scale(19.4459 16.8959)"><stop stop-color="#FD5639"/><stop offset="1" stop-color="#FE5533" stop-opacity="0"/></radialGradient><radialGradient id="paint10_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26.4823 28.9292) rotate(174.239) scale(13.4732 32.9881)"><stop offset="0.627719" stop-color="#D7812D" stop-opacity="0"/><stop offset="1" stop-color="#D7812D"/></radialGradient><linearGradient id="paint11_linear_172_10851" x1="22.7197" y1="15.1562" x2="22.7197" y2="20.1713" gradientUnits="userSpaceOnUse"><stop stop-color="#F95131"/><stop offset="1" stop-color="#F95131" stop-opacity="0"/></linearGradient><radialGradient id="paint12_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(31.634 26.4177) rotate(143.063) scale(22.075 15.9739)"><stop offset="0.772305" stop-color="#F18A52" stop-opacity="0"/><stop offset="1" stop-color="#F18A52"/></radialGradient><linearGradient id="paint13_linear_172_10851" x1="20.6476" y1="6.41558" x2="10.5548" y2="31.821" gradientUnits="userSpaceOnUse"><stop stop-color="#FF7558"/><stop offset="1" stop-color="#F38758"/></linearGradient><linearGradient id="paint14_linear_172_10851" x1="13.1495" y1="11.7606" x2="7.70602" y2="27.347" gradientUnits="userSpaceOnUse"><stop stop-color="#FF815B"/><stop offset="1" stop-color="#FF9C6D"/></linearGradient><path id="stroke0_172_10851" d="M17.3853 12.4362C18.8127 10.1604 19.8289 8.01604 20.5223 6.21714C21.1564 4.57195 23.3611 3.88698 24.6134 5.12814C32.9077 13.3484 35.7016 19.8372 36.2845 27.2734C36.7356 34.8789 32.9974 41.6465 22.9642 41.6465C13.5444 41.6465 6.59295 35.0723 7.53821 24.6523C7.99636 19.6021 9.67522 15.5273 11.3259 12.661C12.4136 10.7724 14.9802 10.7374 16.4001 12.3908L16.4934 12.4994C16.7374 12.7836 17.1863 12.7535 17.3853 12.4362Z"/><path id="stroke1_172_10851" d="M14.0236 27.8952C15.5356 24.2971 18.3904 20.3751 20.7361 17.7014C22.0945 16.1532 24.422 16.095 25.8481 17.5812C29.5821 21.4725 30.8556 25.1065 31.9525 29.2702C33.2173 34.0713 31.9525 41.807 22.4354 41.807C14.2393 41.807 11.4001 34.1385 14.0236 27.8952Z"/><path id="stroke2_172_10851" d="M14.0236 27.8952C15.5356 24.2971 18.3904 20.3751 20.7361 17.7014C22.0945 16.1532 24.422 16.095 25.8481 17.5812C29.5821 21.4725 30.8556 25.1065 31.9525 29.2702C33.2173 34.0713 31.9525 41.807 22.4354 41.807C14.2393 41.807 11.4001 34.1385 14.0236 27.8952Z"/></defs></svg><span>ХИТ</span></div>
+            </a>
+          </div>
+        </div>
+        <div class="swiper-scrollbar"></div>
+        <a class="carusel_mobile_btn_more main_btn" href="#">Смотреть всё<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3L11.2929 7.29289C11.6834 7.68342 11.6834 8.31658 11.2929 8.70711L7 13" stroke-width="2" stroke-linecap="round" stroke="#383838"/></svg></a>
+      </div>
     </div>
   </div>
-<?php wp_reset_postdata(); endif; }
+<?php }
+
+
+
+
 function show_car_item() {
   $engines = get_car_param_tax('cars_engine'); ?>
   <div class="car_item">
@@ -186,7 +229,7 @@ function show_prod_params() {
         <?php endforeach; ?>
       </ul>
     </div>
-<?php }
+  <?php }
 }
 function create_filter_range_field($field) {
   global $wpdb;
@@ -251,8 +294,6 @@ function create_filter_range_field($field) {
     <?php endfor; ?>
   </div>
 <?php }
-
-
 function create_filter_cat_field($params = []) {
   $params = array_merge(['taxonomy' => '','mod_class' => '','name_field' => '','name_input' => ''], $params);
   $terms = get_terms(['taxonomy' => $params['taxonomy'],'hide_empty' => true,'parent' => 0]);
@@ -287,7 +328,7 @@ function create_filter_cat_field($params = []) {
             }
           } else {
             foreach($terms as $term) { ?>
-              <li class="multi_select_option <?php echo in_array($term->name, $arr_values) ? 'active':''; ?>" <?php echo ($params['name_input'] === 'marka') ? "data-brand=\"{$term->term_id}\"":''; ?>" data-value="<?php echo $term->name; ?>"><?php echo $term->name; ?></li>
+              <li class="multi_select_option <?php echo in_array($term->name, $arr_values) ? 'active':''; ?>" <?php echo ($params['name_input'] === 'marka') ? "data-brand=\"{$term->term_id}\"":''; ?> data-value="<?php echo $term->name; ?>"><?php echo $term->name; ?></li>
           <?php }
           } ?>
       </ul>
@@ -301,11 +342,7 @@ function show_catalog() { ?>
   <div class="section_catalog">
     <div class="container">
     <?php
-    
-      // echo '<pre>';
-      // print_r($_GET);
-      // echo '</pre>';
-
+      // sh_print($_GET);
       // Получение одного значения
       function cars_get_filter_value($key, $default = '') {
         if (!isset($_GET[$key])) return $default;
@@ -340,13 +377,14 @@ function show_catalog() { ?>
       // Утильсбор
       $util = cars_get_filter_value('util');
       // Регион
-      $cars_page = '/vse-avtomobili/';
+      $cars_page = get_permalink(19);
       $region = '';
-      if (is_page('avto-iz-kitaya')) {$region = 'kitaj'; $cars_page = 'avto-iz-kitaya';}
-      elseif (is_page('avto-iz-evropy')) {$region = 'evropa'; $cars_page = 'avto-iz-evropy';}
-      elseif (is_page('avto-iz-korei')) {$region = 'koreya'; $cars_page = 'avto-iz-korei';}
+      if (is_page(26)) {$region = 'kitaj'; $cars_page = get_permalink(26);}
+      elseif (is_page(24)) {$region = 'evropa'; $cars_page = get_permalink(24);}
+      elseif (is_page(21)) {$region = 'koreya'; $cars_page = get_permalink(21);}
 
       // ==============================================
+
       $tax_query = ['relation' => 'AND'];
       // Марка и модель
       if ($marka) $tax_query[] = [ 'taxonomy' => 'cars_marka_model', 'field' => 'name', 'terms' => $marka, ];
@@ -361,6 +399,7 @@ function show_catalog() { ?>
       if ($condition !== 'all') $tax_query[] = ['taxonomy' => 'cars_condition', 'field' => 'slug', 'terms' => $condition,];
       // Регион
       if ($region) $tax_query[] = ['taxonomy' => 'cars_region', 'field' => 'slug', 'terms' => $region,];
+
       // ==============================================
 
       function cars_add_numeric_filter(&$meta_query, $key, $min, $max) {
@@ -402,6 +441,7 @@ function show_catalog() { ?>
       // Метаполя
       if (count($meta_query) > 1) $args['meta_query'] = $meta_query;
 
+      // sh_print($args);
       $cars_query = new WP_Query($args);
 
       // ==============================================

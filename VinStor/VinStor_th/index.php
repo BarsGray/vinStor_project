@@ -1,7 +1,7 @@
 <?php /* Template Name: Главная */ get_header(); ?>
   <div class="section_filter_on_main">
     <div class="container">
-      <form class="filter_on_main" method="get" action="/vse-avtomobili/">
+      <form class="filter_on_main" method="get" action="<?php the_permalink(19); ?>">
         <?php create_filter_cat_field(['taxonomy' => 'cars_marka_model','name_input' => 'marka','mod_class' => 'marka','name_field' => 'Марка']); ?>
         <?php create_filter_cat_field(['taxonomy' => 'cars_marka_model','name_input' => 'model','mod_class' => 'model','name_field' => 'Модель']); ?>
         <?php create_filter_cat_field(['taxonomy' => 'cars_engine','name_input' => 'engine','name_field' => 'Двигатель']); ?>
