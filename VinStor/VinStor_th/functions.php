@@ -172,7 +172,7 @@ function show_carusel($tax_query = []) {
           </div>
           <a class="carusel_btn_more" href="#">Смотреть всё<?php echo SVG_ARROW_ALL; ?></a>
         </div>
-        <div class="carusel swiper">
+        <div class="carusel eu swiper">
           <div class="carusel_wrapper swiper-wrapper">
             <?php while($query->have_posts()): $query->the_post();
               show_car_item('swiper');
