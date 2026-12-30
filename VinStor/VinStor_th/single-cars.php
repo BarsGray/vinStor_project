@@ -15,11 +15,11 @@
             <div class="product_main_slider swiper">
               <div class="swiper-wrapper">
                 <?php if($has_thumbnail): ?>
-                  <div class="swiper-slide"><a href="<?php echo esc_url(get_the_post_thumbnail_url(get_the_ID(), 'full')); ?>"><?php the_post_thumbnail(); ?></a></div>
+                  <div class="swiper-slide"><a href="<?php echo esc_url(get_the_post_thumbnail_url(get_the_ID(), 'full')); ?>" data-fancybox="gallery_foto"><?php the_post_thumbnail(); ?></a></div>
                 <?php endif;
                 if ($has_gallery):
                   foreach($gallery as $item): ?>
-                    <div class="swiper-slide"><a href="<?php echo $item['url']; ?>"><img src="<?php echo $item['url']; ?>" alt="<?php echo $item['alt']; ?>"></a></div>
+                    <div class="swiper-slide"><a href="<?php echo $item['url']; ?>" data-fancybox="gallery_foto"><img src="<?php echo $item['url']; ?>" alt="<?php echo $item['alt']; ?>"></a></div>
                   <?php endforeach;
                 endif; ?>
               </div>
@@ -152,12 +152,12 @@
               <li class="buy_on_list_item">Одобрение банков-партнеров за пару минут.</li>
             </ul>
           </div>
-          <div class="buy_on_img">
-            
-          </div>
+          <div class="buy_on_img"></div>
         </div>
       </div>
     </div>
   </div>
-
-<?php get_footer();
+<?php
+  show_carusel();
+  show_form('section_form');
+  get_footer();

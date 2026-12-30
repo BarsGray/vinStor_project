@@ -14,49 +14,6 @@ jQuery(function ($) {
       // pauseOnMouseEnter: true // Пауза при наведении
     },
   });
-  // =================================== catalog_treidin =====================================
-  const catalog_treidin = new Swiper('.catalog_treidin', {
-    loop:true,
-    slidesPerView: 1,
-    spaceBetween: 8,
-    pagination: {
-      el: ".treidin_pagination",
-      // clickable: true,
-      // dynamicBullets: true,
-      // dynamicMainBullets: 3,
-    },
-  });
-  // ===================================== carusel_avto =====================================
-  const mediaQuery = window.matchMedia('(min-width: 611px)');
-  const carusels = document.querySelectorAll('.carusel');
-  function handleBreakpointCaruselAvto(e) {
-    carusels.forEach((carusel) => {
-      const slides = carusel.querySelectorAll('.swiper-wrapper > .swiper-slide');
-      const section = carusel.closest('.section_carusel');
-      if (e.matches) { // Desktop — создаём Swiper
-        if (!carusel.swiper) {
-          new Swiper(carusel, {
-            loop: false,
-            watchOverflow: true,
-            slidesPerView: 2,
-            spaceBetween: 12,
-            normalizeSlideIndex: false,
-            navigation: {nextEl: section.querySelector('.carusel_btn_right'),prevEl: section.querySelector('.carusel_btn_left')},
-            scrollbar: {el: section.querySelector('.swiper-scrollbar')},
-            breakpoints: {
-              840: {slidesPerView: 3,scrollbar: { enabled: false },},
-              1100: {slidesPerView: 4,spaceBetween: 30,scrollbar: { enabled: false }}
-            }
-          });
-        }
-      } else { // Mobile — уничтожаем Swiper
-        if (carusel.swiper) carusel.swiper.destroy(true, true);
-      }
-    });
-  }
-  mediaQuery.addEventListener('change', handleBreakpointCaruselAvto);
-  // Проверяем при первой загрузке
-  handleBreakpointCaruselAvto(mediaQuery);
   // ======================= swiper_product ==========================
   const mediaQuerySwiperProduct = window.matchMedia('(min-width: 851px)');
 
@@ -118,6 +75,56 @@ jQuery(function ($) {
     // Переключение при изменении breakpoint
     mediaQuerySwiperProduct.addEventListener('change', (e) => {initGallery(e.matches);});
   });
+  // =================================== catalog_treidin =====================================
+  const catalog_treidin = new Swiper('.catalog_treidin', {
+    loop:true,
+    slidesPerView: 1,
+    spaceBetween: 8,
+    pagination: {
+      el: ".treidin_pagination",
+      // clickable: true,
+      // dynamicBullets: true,
+      // dynamicMainBullets: 3,
+    },
+  });
+  // ===================================== carusel_avto =====================================
+  const mediaQuery = window.matchMedia('(min-width: 611px)');
+  const carusels = document.querySelectorAll('.carusel');
+  function handleBreakpointCaruselAvto(e) {
+    carusels.forEach((carusel) => {
+      const slides = carusel.querySelectorAll('.swiper-wrapper > .swiper-slide');
+      const section = carusel.closest('.section_carusel');
+      if (e.matches) { // Desktop — создаём Swiper
+        if (!carusel.swiper) {
+          new Swiper(carusel, {
+            loop: false,
+            watchOverflow: true,
+            slidesPerView: 2,
+            spaceBetween: 12,
+            normalizeSlideIndex: false,
+            navigation: {nextEl: section.querySelector('.carusel_btn_right'),prevEl: section.querySelector('.carusel_btn_left')},
+            scrollbar: {el: section.querySelector('.swiper-scrollbar')},
+            breakpoints: {
+              840: {slidesPerView: 3,scrollbar: { enabled: false },},
+              1100: {slidesPerView: 4,spaceBetween: 30,scrollbar: { enabled: false }}
+            }
+          });
+        }
+      } else { // Mobile — уничтожаем Swiper
+        if (carusel.swiper) carusel.swiper.destroy(true, true);
+      }
+    });
+  }
+  mediaQuery.addEventListener('change', handleBreakpointCaruselAvto);
+  // Проверяем при первой загрузке
+  handleBreakpointCaruselAvto(mediaQuery);
+  // ========================== fancybox ===========================
+  const fancyMainParams = {
+    placeFocusBack: false,
+    Carousel: {Toolbar: {display: {left: [],middle: [],right: ['close']}}}
+  }
+  Fancybox.bind('[data-fancybox="gallery_foto"]', fancyMainParams);
+  Fancybox.bind('[data-popup_box]', {type: 'inline'});
   // ===================================== menu =====================================
     const menuButton = document.querySelector('.menu_btn');
     const svgMenuButton = document.querySelector('.menu_btn .ham');
