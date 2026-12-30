@@ -642,9 +642,9 @@ li.select_input_clear::before {
 .carusel_title {font-size: var(--title_size_h2);line-height: 1.2;display: flex;align-items: center;gap: 8px;}
 .carusel_nav_box {display: flex;align-items: center;gap: 16px;}
 .carusel_btn_left,.carusel_btn_right {display: flex;align-items: center;justify-content: center;cursor: pointer;width: 26px;height: 26px;}
-.carusel_btn_left.swiper-button-disabled,.carusel_btn_right.swiper-button-disabled {display: none;}
+.carusel_btn_left.swiper-button-lock,.carusel_btn_right.swiper-button-lock {display: none;}
 .carusel_btn_left path,.carusel_btn_right path {transition: stroke var(--transition_02s);}
-.carusel_btn_left.swiper-button-disabled path,.carusel_btn_right.swiper-button-disabled path {stroke: #787878;}
+.carusel_btn_left.swiper-button-disabled path,.carusel_btn_right.swiper-button-disabled path {stroke: #b6b6b6;}
 .carusel_btn_more {margin-left: auto;display: flex;align-items: center;gap: 8px;transition: color var(--transition_02s);}
 .carusel_btn_more path {transition: stroke var(--transition_02s);}
 .car_item {width: 25%;padding: 8px;position: relative;}
@@ -1308,7 +1308,7 @@ form input[type='text']:focus,form input[type='tel']:focus {border-color: var(--
   .select_button:hover {color: var(--akcent_color);background-color: #fff;}
   .select_button:hover path {stroke: var(--akcent_color);}
   .carusel_mobile_btn_more:hover path {stroke: #fff;}
-  .carusel_btn_left:hover path,.carusel_btn_right:hover path {stroke: var(--akcent_color);}
+  .carusel_btn_left:not(.swiper-button-disabled):hover path,.carusel_btn_right:not(.swiper-button-disabled):hover path {stroke: var(--akcent_color);}
   .carusel_btn_more:hover {color: var(--akcent_color);}
   .carusel_btn_more:hover path {stroke: var(--akcent_color);}
   .car_item_link:hover .car_item_title {color: var(--akcent_color);}

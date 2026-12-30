@@ -36,15 +36,15 @@ jQuery(function ($) {
       if (e.matches) { // Desktop — создаём Swiper
         if (!carusel.swiper) {
           new Swiper(carusel, {
-            loop: slides.length <= 4 ? false : true,
-            watchOverflow: slides.length <= 4 ? true : false,
+            loop: false,
+            watchOverflow: true,
             slidesPerView: 2,
             spaceBetween: 12,
             normalizeSlideIndex: false,
             navigation: {nextEl: section.querySelector('.carusel_btn_right'),prevEl: section.querySelector('.carusel_btn_left')},
             scrollbar: {el: section.querySelector('.swiper-scrollbar')},
             breakpoints: {
-              840: {slidesPerView: 3,scrollbar: { enabled: false }},
+              840: {slidesPerView: 3,scrollbar: { enabled: false },},
               1100: {slidesPerView: 4,spaceBetween: 30,scrollbar: { enabled: false }}
             }
           });
@@ -57,7 +57,6 @@ jQuery(function ($) {
   mediaQuery.addEventListener('change', handleBreakpointCaruselAvto);
   // Проверяем при первой загрузке
   handleBreakpointCaruselAvto(mediaQuery);
-
   // ======================= swiper_product ==========================
   const mediaQuerySwiperProduct = window.matchMedia('(min-width: 851px)');
 

@@ -26,35 +26,73 @@ jQuery(function ($) {
       // dynamicMainBullets: 3,
     },
   });
-  // ===================================== carusel_avto =====================================
+  // // ===================================== carusel_avto =====================================
+  // const mediaQuery = window.matchMedia('(min-width: 611px)');
+  // let autopark_swiper;
+  // function handleBreakpointCaruselAvto(e) {
+  //   if (e.matches) { // Desktop — создаём Swiper
+  //     if (!autopark_swiper) {
+  //       autopark_swiper = new Swiper('.carusel', {
+  //         loop:true,
+  //         slidesPerView: 2,
+  //         spaceBetween: 12,
+  //         normalizeSlideIndex: false,
+  //         navigation: {nextEl: ".carusel_btn_right",prevEl: ".carusel_btn_left"},
+  //         scrollbar: {el: ".carusel .swiper-scrollbar"},
+  //         breakpoints: {
+  //           1100: {slidesPerView: 4,spaceBetween: 30,scrollbar: {enabled: false}},
+  //           840: {slidesPerView: 3,scrollbar: {enabled: false}}
+  //         },
+  //       });
+  //     }
+  //   } else { // Mobile — уничтожаем Swiper
+  //     if (autopark_swiper) {
+  //       autopark_swiper.destroy(true, true);
+  //       autopark_swiper = null;
+  //     }
+  //   }
+  // }
+  // mediaQuery.addEventListener('change', handleBreakpointCaruselAvto);
+  // // Проверяем при первой загрузке
+  // handleBreakpointCaruselAvto(mediaQuery);
+    // ===================================== carusel_avto =====================================
   const mediaQuery = window.matchMedia('(min-width: 611px)');
-  let autopark_swiper;
+  const carusels = document.querySelectorAll('.carusel');
   function handleBreakpointCaruselAvto(e) {
-    if (e.matches) { // Desktop — создаём Swiper
-      if (!autopark_swiper) {
-        autopark_swiper = new Swiper('.carusel', {
-          loop:true,
-          slidesPerView: 2,
-          spaceBetween: 12,
-          normalizeSlideIndex: false,
-          navigation: {nextEl: ".carusel_btn_right",prevEl: ".carusel_btn_left"},
-          scrollbar: {el: ".carusel .swiper-scrollbar"},
-          breakpoints: {
-            1100: {slidesPerView: 4,spaceBetween: 30,scrollbar: {enabled: false}},
-            840: {slidesPerView: 3,scrollbar: {enabled: false}}
-          },
-        });
+    carusels.forEach((carusel) => {
+      const slides = carusel.querySelectorAll('.swiper-wrapper > .swiper-slide');
+      const section = carusel.closest('.section_carusel');
+      if (e.matches) { // Desktop — создаём Swiper
+        if (!carusel.swiper) {
+          new Swiper(carusel, {
+            loop: false,
+            watchOverflow: true,
+            // loop: slides.length <= 2 ? false : true,
+            // watchOverflow: slides.length <= 2 ? true : false,
+            slidesPerView: 2,
+            spaceBetween: 12,
+            normalizeSlideIndex: false,
+            navigation: {nextEl: section.querySelector('.carusel_btn_right'),prevEl: section.querySelector('.carusel_btn_left')},
+            scrollbar: {el: section.querySelector('.swiper-scrollbar')},
+            breakpoints: {
+              840: {slidesPerView: 3,scrollbar: { enabled: false },},
+              1100: {slidesPerView: 4,spaceBetween: 30,scrollbar: { enabled: false }}
+            }
+            // breakpoints: {
+            //   840: {loop: slides.length <= 3 ? false : true,watchOverflow: slides.length <= 3 ? true : false,slidesPerView: 3,scrollbar: { enabled: false },},
+            //   1100: {loop: slides.length <= 4 ? false : true,watchOverflow: slides.length <= 4 ? true : false,slidesPerView: 4,spaceBetween: 30,scrollbar: { enabled: false }}
+            // }
+          });
+        }
+      } else { // Mobile — уничтожаем Swiper
+        if (carusel.swiper) carusel.swiper.destroy(true, true);
       }
-    } else { // Mobile — уничтожаем Swiper
-      if (autopark_swiper) {
-        autopark_swiper.destroy(true, true);
-        autopark_swiper = null;
-      }
-    }
+    });
   }
   mediaQuery.addEventListener('change', handleBreakpointCaruselAvto);
   // Проверяем при первой загрузке
   handleBreakpointCaruselAvto(mediaQuery);
+
   // ======================= swiper_product ==========================
   const mediaQuerySwiperProduct = window.matchMedia('(min-width: 851px)');
 

@@ -153,18 +153,12 @@ endif; }
 
 
 function show_carusel($tax_query = []) {
-  // if (empty($tax_query)) return;
-
-  // $args = ['post_type' => 'cars','post_status' => 'publish','posts_per_page' => 10,'tax_query' => [$tax_query]];
   $args = ['post_type' => 'cars','post_status' => 'publish','posts_per_page' => 10];
   if (!empty($tax_query)) $args['tax_query'] = [$tax_query];
 
-
   $query = new WP_Query($args);
 
-  if ($query->have_posts()):
-
-  ?>
+  if ($query->have_posts()): ?>
     <div class="section_carusel">
       <div class="container">
         <div class="carusel_top_row">
@@ -188,10 +182,6 @@ function show_carusel($tax_query = []) {
     </div>
   <?php endif;
 }
-
-
-
-
 function show_car_item($mod = '') {
   $engines = get_car_param_tax('cars_engine'); ?>
   <div class="car_item <?php echo $mod; ?>">
