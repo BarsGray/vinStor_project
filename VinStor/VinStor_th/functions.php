@@ -39,11 +39,11 @@ function main_bunner() { ?>
     </div>
   </div>
 <?php }
-function show_cat_links() {
+function show_cat_links($mod = '') {
   $cat_pages = [177 => ['xit','ХИТЫ'],24 => ['eu','Европа'], 26 => ['ch','Китай'],21 => ['kr','Корея']];
   $cat_links = '';
-  foreach($cat_pages as $k => $v) if ($link = get_permalink($k)) $cat_links .= "<a class=\"bunner_cat {$v[0]}\" href=\"{$link}\">{$v[1]}</a>";
-  if ($cat_links): ?><div class="main_bunner_cats"><?php echo $cat_links; ?></div><?php endif; ?>
+  foreach($cat_pages as $k => $v) if ($link = get_permalink($k)) $cat_links .= "<a class=\"bunner_cat {$v[0]} ".(is_page($k) ? 'active':'')."\" href=\"{$link}\">{$v[1]}</a>";
+  if ($cat_links): ?><div class="main_bunner_cats <?php echo $mod; ?>"><?php echo $cat_links; ?></div><?php endif; ?>
 <?php }
 function show_contacts() { ?>
   <div class="section_contacts">
@@ -446,6 +446,7 @@ function show_catalog() { ?>
     ?>
       <div class="catalog_template">
         <div class="catalog_filter">
+          <?php show_cat_links('catalog'); ?>
           <form class="filter_on_catalog" method='get' action="<?php echo $cars_page; ?>">
             <div class="filter_cat_top">
               <div class="condition">
