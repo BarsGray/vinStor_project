@@ -40,10 +40,10 @@ function main_bunner() { ?>
   </div>
 <?php }
 function show_cat_links() {
-  $cat_pages = [24 => ['eu','Европа'], 26 => ['ch','Китай'],21 => ['kr','Корея']];
+  $cat_pages = [177 => ['xit','ХИТЫ'],24 => ['eu','Европа'], 26 => ['ch','Китай'],21 => ['kr','Корея']];
   $cat_links = '';
   foreach($cat_pages as $k => $v) if ($link = get_permalink($k)) $cat_links .= "<a class=\"bunner_cat {$v[0]}\" href=\"{$link}\">{$v[1]}</a>";
-  if ($cat_links): ?><div class="main_bunner_cats"><a class="bunner_cat xit" href="#">ХИТЫ</a><?php echo $cat_links; ?></div><?php endif; ?>
+  if ($cat_links): ?><div class="main_bunner_cats"><?php echo $cat_links; ?></div><?php endif; ?>
 <?php }
 function show_contacts() { ?>
   <div class="section_contacts">
@@ -155,19 +155,30 @@ endif; }
 function show_carusel($tax_query = []) {
   $args = ['post_type' => 'cars','post_status' => 'publish','posts_per_page' => 10];
   if (!empty($tax_query)) $args['tax_query'] = [$tax_query];
-
+  $tax_types_arr = [
+    'hit'     => ['title' => SVG_FIRE.'Выбор покупателей','link' => get_permalink(177)],
+    'evropa'  => ['title' => 'Автомобили из Европы','link' => get_permalink(24)],
+    'kitaj'   => ['title' => 'Автомобили из Китая','link' => get_permalink(26)],
+    'koreya'  => ['title' => 'Автомобили из Кореи','link' => get_permalink(21)],
+    'default' => ['title' => 'Рекомендуем','link' => get_permalink(19)]
+  ];
+  $carusel_title = !empty($tax_query['terms']) ? $tax_types_arr[$tax_query['terms']]['title'] : $tax_types_arr['default']['title'];
+  $carusel_link  = !empty($tax_query['terms']) ? $tax_types_arr[$tax_query['terms']]['link'] : $tax_types_arr['default']['link'];
+  
   $query = new WP_Query($args);
 
-  if ($query->have_posts()): ?>
+  if ($query->have_posts()): 
+    $hit = has_term('hit', 'cars_actions');
+  ?>
     <div class="section_carusel">
       <div class="container">
         <div class="carusel_top_row">
-          <p class="carusel_title"><?php echo SVG_FIRE; ?>Выбор покупателей</p>
+          <p class="carusel_title"><?php echo $carusel_title; ?></p>
           <div class="carusel_nav_box">
             <div class="carusel_btn_left"><?php echo SVG_CARUSEL_ARR_LEFT; ?></div>
             <div class="carusel_btn_right"><?php echo SVG_CARUSEL_ARR_RIGHT; ?></div>
           </div>
-          <a class="carusel_btn_more" href="#">Смотреть всё<?php echo SVG_ARROW_ALL; ?></a>
+          <a class="carusel_btn_more" href="<?php echo $carusel_link; ?>">Смотреть всё<?php echo SVG_ARROW_ALL; ?></a>
         </div>
         <div class="carusel swiper">
           <div class="carusel_wrapper swiper-wrapper">
@@ -176,14 +187,16 @@ function show_carusel($tax_query = []) {
             endwhile; ?>
           </div>
           <div class="swiper-scrollbar"></div>
-          <a class="carusel_mobile_btn_more main_btn" href="#">Смотреть всё<?php echo SVG_ARROW_ALL; ?></a>
+          <a class="carusel_mobile_btn_more main_btn" href="<?php echo $carusel_link; ?>">Смотреть всё<?php echo SVG_ARROW_ALL; ?></a>
         </div>
       </div>
     </div>
-  <?php endif;
-}
+  <?php wp_reset_postdata();
+endif; }
 function show_car_item($mod = '') {
-  $engines = get_car_param_tax('cars_engine'); ?>
+  $engines = get_car_param_tax('cars_engine');
+  $hit = has_term('hit', 'cars_actions');
+?>
   <div class="car_item <?php echo $mod; ?>">
     <a class="car_item_link" href="<?php the_permalink(); ?>">
       <div class="car_item_foto"><?php the_post_thumbnail('size_600_600'); ?></div>
@@ -203,7 +216,9 @@ function show_car_item($mod = '') {
       <?php if ($price = get_field('price')): ?>
         <div class="car_item_price"><?php echo number_format((int) $price, 0, '', ' '); ?> ₽</div>
       <?php endif; ?>
-      <!-- <div class="xit_mark"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#stroke0_172_10851" fill="url(#paint0_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint1_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint2_linear_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint3_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint4_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint5_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint6_radial_172_10851)"/><use xlink:href="#stroke0_172_10851" fill="url(#paint7_radial_172_10851)"/><g filter="url(#filter0_i_172_10851)"><use xlink:href="#stroke1_172_10851" fill="url(#paint8_radial_172_10851)"/><use xlink:href="#stroke1_172_10851" fill="url(#paint9_radial_172_10851)"/><use xlink:href="#stroke1_172_10851" fill="url(#paint10_radial_172_10851)"/></g><use xlink:href="#stroke2_172_10851" fill="url(#paint11_linear_172_10851)"/><use xlink:href="#stroke2_172_10851" fill="url(#paint12_radial_172_10851)"/><g filter="url(#filter1_f_172_10851)"><path d="M16.2722 16.4301C19.4559 11.7689 21.3178 6.72666 21.8863 5.48242C21.0572 11.8553 18.641 16.5211 14.0929 22.5298C10.4545 27.3367 9.79752 31.4518 9.82911 32.4533C8.69209 24.8059 12.2927 22.2567 16.2722 16.4301Z" fill="url(#paint13_linear_172_10851)"/></g><g filter="url(#filter2_f_172_10851)"><path d="M13.5244 11.3901C11.7369 13.6089 8.18372 19.7633 8.2717 26.6305C10.0337 19.5872 14.1508 17.3676 13.5244 11.3901Z" fill="url(#paint14_linear_172_10851)"/></g><defs><filter id="filter0_i_172_10851" x="13.0771" y="16.502" width="20.6914" height="25.3047" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dx="1.40625"/><feGaussianBlur stdDeviation="0.703125"/><feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 0.952941 0 0 0 0 0.615686 0 0 0 0 0.364706 0 0 0 1 0"/><feBlend mode="normal" in2="shape" result="effect1_innerShadow_172_10851"/></filter><filter id="filter1_f_172_10851" x="6.10059" y="1.9668" width="19.3018" height="34.002" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="1.75781" result="effect1_foregroundBlur_172_10851"/></filter><filter id="filter2_f_172_10851" x="4.05176" y="7.17188" width="13.7559" height="23.6777" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.10938" result="effect1_foregroundBlur_172_10851"/></filter><radialGradient id="paint0_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32.9198 27.5885) rotate(-179.474) scale(23.5108 35.4559)"><stop stop-color="#FF953D"/><stop offset="1" stop-color="#FF5141"/></radialGradient><radialGradient id="paint1_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(14.1788 21.999) rotate(-157.937) scale(14.2232 24.543)"><stop stop-color="#CE5327"/><stop offset="1" stop-color="#CE5327" stop-opacity="0"/></radialGradient><linearGradient id="paint2_linear_172_10851" x1="25.1292" y1="41.6465" x2="25.1292" y2="34.6361" gradientUnits="userSpaceOnUse"><stop stop-color="#FF7583"/><stop offset="1" stop-color="#FF7583" stop-opacity="0"/></linearGradient><radialGradient id="paint3_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(6.73279 20.2617) rotate(24.0149) scale(4.2689 35.3362)"><stop stop-color="#FFAA7B"/><stop offset="1" stop-color="#FFAA7B" stop-opacity="0"/></radialGradient><radialGradient id="paint4_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12.7184 9.06858) rotate(77.3196) scale(5.28049 6.58883)"><stop stop-color="#FF5E47"/><stop offset="1" stop-color="#FF5E47" stop-opacity="0"/></radialGradient><radialGradient id="paint5_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(22.5066 2.35156) rotate(87.8819) scale(13.9389 12.9019)"><stop stop-color="#FF2F3C"/><stop offset="1" stop-color="#FF2F3C" stop-opacity="0"/></radialGradient><radialGradient id="paint6_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(19.0292 7.0723) rotate(25.3285) scale(3.16105 6.34359)"><stop stop-color="#FF846C"/><stop offset="1" stop-color="#FF846C" stop-opacity="0"/></radialGradient><radialGradient id="paint7_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(17.046 11.7617) rotate(113.224) scale(3.13276 0.717909)"><stop stop-color="#FFA682"/><stop offset="1" stop-color="#FFA682" stop-opacity="0"/></radialGradient><radialGradient id="paint8_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(29.1849 34.0817) rotate(-168.558) scale(13.79 17.1725)"><stop stop-color="#FFDA2F"/><stop offset="1" stop-color="#FF8E41"/></radialGradient><radialGradient id="paint9_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(17.0804 12.3794) rotate(69.0442) scale(19.4459 16.8959)"><stop stop-color="#FD5639"/><stop offset="1" stop-color="#FE5533" stop-opacity="0"/></radialGradient><radialGradient id="paint10_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26.4823 28.9292) rotate(174.239) scale(13.4732 32.9881)"><stop offset="0.627719" stop-color="#D7812D" stop-opacity="0"/><stop offset="1" stop-color="#D7812D"/></radialGradient><linearGradient id="paint11_linear_172_10851" x1="22.7197" y1="15.1562" x2="22.7197" y2="20.1713" gradientUnits="userSpaceOnUse"><stop stop-color="#F95131"/><stop offset="1" stop-color="#F95131" stop-opacity="0"/></linearGradient><radialGradient id="paint12_radial_172_10851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(31.634 26.4177) rotate(143.063) scale(22.075 15.9739)"><stop offset="0.772305" stop-color="#F18A52" stop-opacity="0"/><stop offset="1" stop-color="#F18A52"/></radialGradient><linearGradient id="paint13_linear_172_10851" x1="20.6476" y1="6.41558" x2="10.5548" y2="31.821" gradientUnits="userSpaceOnUse"><stop stop-color="#FF7558"/><stop offset="1" stop-color="#F38758"/></linearGradient><linearGradient id="paint14_linear_172_10851" x1="13.1495" y1="11.7606" x2="7.70602" y2="27.347" gradientUnits="userSpaceOnUse"><stop stop-color="#FF815B"/><stop offset="1" stop-color="#FF9C6D"/></linearGradient><path id="stroke0_172_10851" d="M17.3853 12.4362C18.8127 10.1604 19.8289 8.01604 20.5223 6.21714C21.1564 4.57195 23.3611 3.88698 24.6134 5.12814C32.9077 13.3484 35.7016 19.8372 36.2845 27.2734C36.7356 34.8789 32.9974 41.6465 22.9642 41.6465C13.5444 41.6465 6.59295 35.0723 7.53821 24.6523C7.99636 19.6021 9.67522 15.5273 11.3259 12.661C12.4136 10.7724 14.9802 10.7374 16.4001 12.3908L16.4934 12.4994C16.7374 12.7836 17.1863 12.7535 17.3853 12.4362Z"/><path id="stroke1_172_10851" d="M14.0236 27.8952C15.5356 24.2971 18.3904 20.3751 20.7361 17.7014C22.0945 16.1532 24.422 16.095 25.8481 17.5812C29.5821 21.4725 30.8556 25.1065 31.9525 29.2702C33.2173 34.0713 31.9525 41.807 22.4354 41.807C14.2393 41.807 11.4001 34.1385 14.0236 27.8952Z"/><path id="stroke2_172_10851" d="M14.0236 27.8952C15.5356 24.2971 18.3904 20.3751 20.7361 17.7014C22.0945 16.1532 24.422 16.095 25.8481 17.5812C29.5821 21.4725 30.8556 25.1065 31.9525 29.2702C33.2173 34.0713 31.9525 41.807 22.4354 41.807C14.2393 41.807 11.4001 34.1385 14.0236 27.8952Z"/></defs></svg><span>ХИТ</span></div> -->
+      <?php if ($hit): ?>
+        <div class="xit_mark"><?php echo SVG_FIRE; ?><span>ХИТ</span></div>
+      <?php endif; ?>
     </a>
   </div>
 <?php }
@@ -371,9 +386,11 @@ function show_catalog() { ?>
       // Регион
       $cars_page = get_permalink(19);
       $region = '';
+      $popular = '';
       if (is_page(26)) {$region = 'kitaj'; $cars_page = get_permalink(26);}
       elseif (is_page(24)) {$region = 'evropa'; $cars_page = get_permalink(24);}
       elseif (is_page(21)) {$region = 'koreya'; $cars_page = get_permalink(21);}
+      elseif (is_page(177)) {$popular = 'hit'; $cars_page = get_permalink(177);}
 
       // ==============================================
 
@@ -391,6 +408,8 @@ function show_catalog() { ?>
       if ($condition !== 'all') $tax_query[] = ['taxonomy' => 'cars_condition', 'field' => 'slug', 'terms' => $condition,];
       // Регион
       if ($region) $tax_query[] = ['taxonomy' => 'cars_region', 'field' => 'slug', 'terms' => $region,];
+      // Хиты
+      if ($popular) $tax_query[] = ['taxonomy' => 'cars_actions', 'field' => 'slug', 'terms' => $popular,];
 
       // ==============================================
 

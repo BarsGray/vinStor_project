@@ -128,6 +128,7 @@ function register_cars() {
 		'cars_body' => ['name' => 'Кузов','add'  => 'Добавить кузов',],
 		'cars_transmission' => ['name' => 'Коробка передач','add'  => 'Добавить коробку передач',],
 		'cars_condition' => ['name' => 'Состояние','add'  => 'Добавить состояние',],
+		'cars_actions' => ['name' => 'Популярность','add'  => 'Добавить',],
 	];
 	foreach ($taxonomies as $taxonomy => $labels) {
 		register_taxonomy($taxonomy, ['cars'], [
@@ -135,7 +136,7 @@ function register_cars() {
 				'name'          => $labels['name'],
 				'singular_name' => $labels['name'],
 				'menu_name'     => $labels['name'],
-				'all_items'     => 'Все: ' . mb_strtolower($labels['name']),
+				'all_items'     => 'Все',
 				'add_new_item'  => $labels['add'],
 				'edit_item'     => 'Редактировать',
 				'update_item'   => 'Обновить',
@@ -191,5 +192,11 @@ add_action('admin_head-post-new.php', 'cars_hide_parent_categories');
 function cars_hide_parent_categories() {
     $screen = get_current_screen();
     if (!$screen || $screen->post_type !== 'cars') return;
-    echo '<style>#newcars_engine_parent,#newcars_body_parent,#newcars_transmission_parent,#newcars_condition_parent,#newcars_region_parent { display: none; }</style>';
+		// Скрываем из редактирование автомобиля: Добавление родительской категории, Добавить категорию, Табы выбора "Все, Часто используемые"
+    echo '<style>
+			#newcars_engine_parent,#newcars_body_parent,#newcars_transmission_parent,#newcars_condition_parent,#newcars_region_parent,
+			#cars_actions-adder,#cars_condition-adder,
+			#cars_actions-tabs,#cars_condition-tabs
+			{ display: none; }
+		</style>';
 }
