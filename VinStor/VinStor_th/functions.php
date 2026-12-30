@@ -153,9 +153,12 @@ endif; }
 
 
 function show_carusel($tax_query = []) {
-  if (empty($tax_query)) return;
+  // if (empty($tax_query)) return;
 
-  $args = ['post_type' => 'cars','post_status' => 'publish','posts_per_page' => 10,'tax_query' => [$tax_query]];
+  // $args = ['post_type' => 'cars','post_status' => 'publish','posts_per_page' => 10,'tax_query' => [$tax_query]];
+  $args = ['post_type' => 'cars','post_status' => 'publish','posts_per_page' => 10];
+  if (!empty($tax_query)) $args['tax_query'] = [$tax_query];
+
 
   $query = new WP_Query($args);
 
@@ -172,10 +175,10 @@ function show_carusel($tax_query = []) {
           </div>
           <a class="carusel_btn_more" href="#">Смотреть всё<?php echo SVG_ARROW_ALL; ?></a>
         </div>
-        <div class="carusel eu swiper">
+        <div class="carusel swiper">
           <div class="carusel_wrapper swiper-wrapper">
             <?php while($query->have_posts()): $query->the_post();
-              show_car_item('swiper');
+              show_car_item('swiper-slide');
             endwhile; ?>
           </div>
           <div class="swiper-scrollbar"></div>
@@ -191,7 +194,7 @@ function show_carusel($tax_query = []) {
 
 function show_car_item($mod = '') {
   $engines = get_car_param_tax('cars_engine'); ?>
-  <div class="car_item <?php echo $mod; ?></div>">
+  <div class="car_item <?php echo $mod; ?>">
     <a class="car_item_link" href="<?php the_permalink(); ?>">
       <div class="car_item_foto"><?php the_post_thumbnail('size_600_600'); ?></div>
       <p class="car_item_title"><?php the_title(); ?></p>

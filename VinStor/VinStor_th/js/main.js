@@ -31,11 +31,13 @@ jQuery(function ($) {
   const carusels = document.querySelectorAll('.carusel');
   function handleBreakpointCaruselAvto(e) {
     carusels.forEach((carusel) => {
+      const slides = carusel.querySelectorAll('.swiper-wrapper > .swiper-slide');
       const section = carusel.closest('.section_carusel');
       if (e.matches) { // Desktop — создаём Swiper
         if (!carusel.swiper) {
           new Swiper(carusel, {
-            loop: true,
+            loop: slides.length <= 4 ? false : true,
+            watchOverflow: slides.length <= 4 ? true : false,
             slidesPerView: 2,
             spaceBetween: 12,
             normalizeSlideIndex: false,

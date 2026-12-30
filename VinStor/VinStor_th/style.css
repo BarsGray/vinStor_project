@@ -642,6 +642,7 @@ li.select_input_clear::before {
 .carusel_title {font-size: var(--title_size_h2);line-height: 1.2;display: flex;align-items: center;gap: 8px;}
 .carusel_nav_box {display: flex;align-items: center;gap: 16px;}
 .carusel_btn_left,.carusel_btn_right {display: flex;align-items: center;justify-content: center;cursor: pointer;width: 26px;height: 26px;}
+.carusel_btn_left.swiper-button-disabled,.carusel_btn_right.swiper-button-disabled {display: none;}
 .carusel_btn_left path,.carusel_btn_right path {transition: stroke var(--transition_02s);}
 .carusel_btn_left.swiper-button-disabled path,.carusel_btn_right.swiper-button-disabled path {stroke: #787878;}
 .carusel_btn_more {margin-left: auto;display: flex;align-items: center;gap: 8px;transition: color var(--transition_02s);}
