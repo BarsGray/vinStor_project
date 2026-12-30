@@ -29,5 +29,5 @@
   show_carusel(['taxonomy' => 'cars_region','field' => 'slug','terms' => 'kitaj']);
   show_carusel();
 
-  show_form();
+  show_form('section_form');
   get_footer();

@@ -98,30 +98,23 @@ function show_contacts() { ?>
   </div>
 <?php }
 function show_map() { if ($map = get_field('map',58)): ?><p class="map"><?php echo $map; ?></p><?php endif; }
-function show_form() { ?>
-  <div class="section_form">
-    <div class="container">
-      <div class="form_box">
-        <div class="action_box">
-          <p class="action_title">Не знаете, с чего начать?</p>
-          <p class="action_text">Оставьте заявку, и мы подберем автомобиль под ваш бюджет, вкусы и технические требования.</p>
+function show_form($mod = '') {
+  if ($mod === 'section_form') echo '<div class="section_form"><div class="container">'; ?>
+    <div class="<?php echo $mod === 'section_form' ? 'form_box' : 'catalog_form'; ?>">
+      <div class="action_box">
+        <p class="action_title">Не знаете, с чего начать?</p>
+        <p class="action_text">Оставьте заявку, и мы подберем автомобиль под ваш бюджет, вкусы и технические требования.</p>
+        <?php if ($mod === 'section_form'): ?>
           <ul>
             <li>Найдем редкую комплектацию или цвет под заказ</li>
             <li>Предложим 3-5 выгодных вариантов с ценами под ключ</li>
             <li>Проверим юридическую чистоту и техническое состояние</li>
           </ul>
-        </div>
-        <div class="wpcf7 js" id="wpcf7-f6-o1" lang="ru-RU" dir="ltr" data-wpcf7-id="6">
-          <form action="/o-kompanii/#wpcf7-f6-o1" method="post" class="wpcf7-form init" aria-label="Контактная форма" novalidate="novalidate" data-status="init">
-            <p><span class="wpcf7-form-control-wrap" data-name="your-name"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" autocomplete="name" aria-required="true" aria-invalid="false" placeholder="Ваше имя" value="" type="text" name="your-name"></span></p>
-            <p><span class="wpcf7-form-control-wrap" data-name="your-email"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-tel wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-tel" autocomplete="tel" aria-required="true" aria-invalid="false" placeholder="Номер телефона" value="" type="tel" name="your-email"></span></p>
-            <p><span class="wpcf7-form-control-wrap" data-name="acceptance-999"><span class="wpcf7-form-control wpcf7-acceptance"><span class="wpcf7-list-item"><label><input type="checkbox" name="acceptance-999" value="1" aria-invalid="false"><span class="wpcf7-list-item-label">Нажимая на кнопку, вы даете <a href="/soglasie-na-obrabotku-personalnyh-dannyh/">согласие на обработку своих персональных данных</a> и соглашаетесь с <a href="/privacy-policy/">политикой конфиденциальности</a>.</span></label></span></span></span></p>
-            <p><button type="submit" disabled="">Отправить<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3L11.2929 7.29289C11.6834 7.68342 11.6834 8.31658 11.2929 8.70711L7 13" stroke-width="2" stroke-linecap="round" stroke="#383838"></path></svg></button></p>
-          </form>
-        </div>
+        <?php endif; ?>
       </div>
+      <?php echo do_shortcode('[contact-form-7 id="a34ebdd"]');?>
     </div>
-  </div>
+  <?php if ($mod === 'section_form') echo '</div></div>'; ?>
 <?php }
 function show_rewiews() { ?>
 <?php
@@ -349,7 +342,6 @@ function show_catalog() { ?>
   <div class="section_catalog">
     <div class="container">
     <?php
-      // sh_print($_GET);
       // Получение одного значения
       function cars_get_filter_value($key, $default = '') {
         if (!isset($_GET[$key])) return $default;
@@ -384,10 +376,11 @@ function show_catalog() { ?>
       // Утильсбор
       $util = cars_get_filter_value('util');
       // Регион
-      $cars_page = get_permalink(19);
+      $cars_page = '';
       $region = '';
       $popular = '';
-      if (is_page(26)) {$region = 'kitaj'; $cars_page = get_permalink(26);}
+      if (is_page(19)) {$cars_page = get_permalink(19);}
+      elseif (is_page(26)) {$region = 'kitaj'; $cars_page = get_permalink(26);}
       elseif (is_page(24)) {$region = 'evropa'; $cars_page = get_permalink(24);}
       elseif (is_page(21)) {$region = 'koreya'; $cars_page = get_permalink(21);}
       elseif (is_page(177)) {$popular = 'hit'; $cars_page = get_permalink(177);}
@@ -412,7 +405,6 @@ function show_catalog() { ?>
       if ($popular) $tax_query[] = ['taxonomy' => 'cars_actions', 'field' => 'slug', 'terms' => $popular,];
 
       // ==============================================
-
       function cars_add_numeric_filter(&$meta_query, $key, $min, $max) {
 
         $min = ($min !== '' && is_numeric(str_replace(',', '.', $min))) ? (float) str_replace(',', '.', $min) : '';
@@ -434,9 +426,7 @@ function show_catalog() { ?>
 
       // Утильсбор
       if ($util !== '') $meta_query[] = ['key' => 'util','value' => '"' . $util . '"','compare' => 'LIKE'];
-
       // ==============================================
-
       $args = [
         'post_type'      => 'cars',
         'post_status'    => 'publish',
@@ -446,15 +436,12 @@ function show_catalog() { ?>
         'orderby'        => 'date',
         'order'          => 'DESC',
       ];
-
       // Таксономии
       if (count($tax_query) > 1) $args['tax_query'] = $tax_query;
       // Метаполя
       if (count($meta_query) > 1) $args['meta_query'] = $meta_query;
-
-      // sh_print($args);
+      
       $cars_query = new WP_Query($args);
-
       // ==============================================
     ?>
       <div class="catalog_template">
@@ -538,8 +525,6 @@ function show_catalog() { ?>
           </form>
         </div>
 
-
-
         <div class="catalog_treidin swiper">
           <div class="treidin_wrap swiper-wrapper">
             <div class="treidin_slide swiper-slide" style="background-image: url('<?php echo bloginfo('template_url'); ?>/img/treidin.png');">
@@ -563,9 +548,7 @@ function show_catalog() { ?>
           </div>
           <div class="treidin_pagination"></div>
         </div>
-        
 
-        
         <div class="catalog_cars">
           <?php if ($cars_query->have_posts()) :
             while ($cars_query->have_posts()) : $cars_query->the_post();
@@ -574,22 +557,7 @@ function show_catalog() { ?>
           else : echo '<p>Автомобили не найдены.</p>';
           endif; wp_reset_postdata(); ?>
         </div>
-
-        <div class="catalog_form">
-          <div class="action_box">
-            <p class="action_title">Не знаете, с чего начать?</p>
-            <p class="action_text">Оставьте заявку, и мы подберем автомобиль под ваш бюджет, вкусы и технические требования.</p>
-          </div>
-          <div class="wpcf7 js" id="wpcf7-f6-o1" lang="ru-RU" dir="ltr" data-wpcf7-id="6">
-            <form action="/o-kompanii/#wpcf7-f6-o1" method="post" class="wpcf7-form init" aria-label="Контактная форма" novalidate="novalidate" data-status="init">
-              <p><span class="wpcf7-form-control-wrap" data-name="your-name"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" autocomplete="name" aria-required="true" aria-invalid="false" placeholder="Ваше имя" value="" type="text" name="your-name"></span></p>
-              <p><span class="wpcf7-form-control-wrap" data-name="your-email"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-tel wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-tel" autocomplete="tel" aria-required="true" aria-invalid="false" placeholder="Номер телефона" value="" type="tel" name="your-email"></span></p>
-              <p><span class="wpcf7-form-control-wrap" data-name="acceptance-999"><span class="wpcf7-form-control wpcf7-acceptance"><span class="wpcf7-list-item"><label><input type="checkbox" name="acceptance-999" value="1" aria-invalid="false"><span class="wpcf7-list-item-label">Нажимая на кнопку, вы даете <a href="/soglasie-na-obrabotku-personalnyh-dannyh/">согласие на обработку своих персональных данных</a> и соглашаетесь с <a href="/privacy-policy/">политикой конфиденциальности</a>.</span></label></span></span></span></p>
-              <p><button type="submit" disabled="">Отправить<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3L11.2929 7.29289C11.6834 7.68342 11.6834 8.31658 11.2929 8.70711L7 13" stroke-width="2" stroke-linecap="round" stroke="#383838"></path></svg></button></p>
-            </form>
-          </div>
-        </div>
-
+        <?php show_form(); ?>
       </div>
 		  <?php wp_pagenavi(['query' => $cars_query]); ?>
     </div>
@@ -724,30 +692,6 @@ function show_does_this_work() { ?>
             <p class="accordion_item_text">Личная охрана помогает защитить жизнь, здоровье и имущество в ситуациях повышенного риска. Профессиональные телохранители обеспечивают безопасность при встречах, поездках и в повседневной жизни.</p>
           </li>
         </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="section_form">
-    <div class="container">
-      <div class="form_box">
-        <div class="action_box">
-          <p class="action_title">Не знаете, с чего начать?</p>
-          <p class="action_text">Оставьте заявку, и мы подберем автомобиль под ваш бюджет, вкусы и технические требования.</p>
-          <ul>
-            <li>Найдем редкую комплектацию или цвет под заказ</li>
-            <li>Предложим 3-5 выгодных вариантов с ценами под ключ</li>
-            <li>Проверим юридическую чистоту и техническое состояние</li>
-          </ul>
-        </div>
-        <div class="wpcf7 js" id="wpcf7-f6-o1" lang="ru-RU" dir="ltr" data-wpcf7-id="6">
-          <form action="/o-kompanii/#wpcf7-f6-o1" method="post" class="wpcf7-form init" aria-label="Контактная форма" novalidate="novalidate" data-status="init">
-            <p><span class="wpcf7-form-control-wrap" data-name="your-name"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" autocomplete="name" aria-required="true" aria-invalid="false" placeholder="Ваше имя" value="" type="text" name="your-name"></span></p>
-            <p><span class="wpcf7-form-control-wrap" data-name="your-email"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-tel wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-tel" autocomplete="tel" aria-required="true" aria-invalid="false" placeholder="Номер телефона" value="" type="tel" name="your-email"></span></p>
-            <p><span class="wpcf7-form-control-wrap" data-name="acceptance-999"><span class="wpcf7-form-control wpcf7-acceptance"><span class="wpcf7-list-item"><label><input type="checkbox" name="acceptance-999" value="1" aria-invalid="false"><span class="wpcf7-list-item-label">Нажимая на кнопку, вы даете <a href="/soglasie-na-obrabotku-personalnyh-dannyh/">согласие на обработку своих персональных данных</a> и соглашаетесь с <a href="/privacy-policy/">политикой конфиденциальности</a>.</span></label></span></span></span></p>
-            <p><button type="submit" disabled="">Отправить<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3L11.2929 7.29289C11.6834 7.68342 11.6834 8.31658 11.2929 8.70711L7 13" stroke-width="2" stroke-linecap="round" stroke="#383838"></path></svg></button></p>
-          </form>
-        </div>
       </div>
     </div>
   </div>
